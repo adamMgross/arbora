@@ -1,0 +1,20 @@
+name: arbora
+
+x-servr:
+  contract: 1
+  kind: service
+  port: 8080
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        SERVR_ORIGIN: ${SERVR_ORIGIN:-http://localhost:8080}
+        SERVR_REF: ${SERVR_REF:-}
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/]
+      interval: 5s
+      timeout: 3s
+      retries: 5

@@ -1,0 +1,13 @@
+*
+!astro.config.mjs
+!deploy/
+deploy/*
+!deploy/Dockerfile
+!deploy/nginx.conf
+!integrations/
+!package-lock.json
+!package.json
+!public/
+!scripts/verify-dist.mjs
+!src/
+!tsconfig.json

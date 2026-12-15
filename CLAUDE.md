@@ -29,6 +29,8 @@ npm run parity -- --base <ref> [--no-screenshots] [--allow-missing a,b]
 
 `npm run parity` compares `dist/` to a git ref (default `HEAD~1`) and reports differences in text, head tags, ids, links, computed styles, routes, and screenshots across 9 configurations. It takes about 4 minutes with screenshots and seconds with `--no-screenshots`. `baseline/pre-astro` is the tag of the original hand-written site.
 
+The [servr runbook](deploy/README.md) covers verifying the container and releasing to the private service.
+
 ## Session protocol
 
 Start: read `STATE.md` Current State, run `tk ready`, `tk start <id>`. `tk ready` lists `type: owner` tickets too. Those are the owner's to resolve, so skip them and pick the next one down.

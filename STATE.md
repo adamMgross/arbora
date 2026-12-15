@@ -6,9 +6,9 @@ Read Current State first. The Log is append-only, newest last, and is corrected 
 
 **Phase:** Restructure complete and the site is live. The three reflection decks show the picture first, open the book on request, and draw without a daily limit (decision 0012). All three decks show public-domain pictures (decision 0014): the Wood's 52 American landscape paintings, the Sky's 62 Doré, Flammarion, and Verne engravings with NASA's Island Three, and the Year's 72 Hokusai and Hiroshige prints. Each deck's YAML is the record of its pictures. `docs/research/deck-pictures/` keeps the matches as first approved, and 24 cards now show a different work, listed in the Log for the owner's review (`arb-sevh`).
 
-**Deployed vs main:** Deployed. The owner approved the first push on 2026-10-18, and https://adammgross.github.io/arbora/ serves `main` through the Deploy workflow (run 39210926422 green). Every push to `main` deploys.
+**Deployed vs main:** GitHub Pages serves `main` at https://adammgross.github.io/arbora/ through the Deploy workflow. Every push to `main` deploys to Pages. A verified servr candidate is ready for the separate private deployment. [Release workflow](deploy/README.md)
 
-**What works, verified 2026-10-20:** `npm run ci` passes locally: format check, `astro check` with 0 errors, 139 unit tests, a root-path build of 25 pages plus sitemap, robots, and service worker, `verify:dist` under `/` and `/arbora/`, 8 content-integrity tests, and 60 end-to-end tests at both base paths, across desktop size and the `phone` project at an iPhone 15 viewport. On 2026-10-18 the three decks were walked through in Playwright's WebKit build on iPhone SE, iPhone 15, iPhone 15 Pro Max, and iPhone 15 landscape, and in Chromium on a Galaxy S24, with no console errors, no page errors, and no horizontal overflow.
+**What works, verified 2026-12-15:** `npm run ci` checks format and types, runs 139 unit tests and 8 content-integrity tests, verifies the 25-page builds under `/` and `/arbora/`, and runs 60 Chromium tests at each base path. The servr image passes its HTTP health check and serves the root-path pages, hashed assets, and private-origin metadata in a disposable loopback container. On 2026-10-18 the three decks were walked through in Playwright's WebKit build on iPhone SE, iPhone 15, iPhone 15 Pro Max, and iPhone 15 landscape, and in Chromium on a Galaxy S24, with no console errors, no page errors, and no horizontal overflow.
 
 **Sizes, measured from `dist/`:** main script 4.3 KB gzipped, stylesheet 11,891 bytes gzipped (ceiling 12 KB), scene chunks 4.4 KB (Wood), 9.9 KB (Sky), 3.8 KB (Year) gzipped, loaded only on their pages. The 186 masters are 46 MB in the repository (Wood 8.5, Sky 22, Year 15), and `dist/` is 71 MB with 548 WebP files, largest 508 KB (the Sky's Mars) against the 600 KB budget `verify:dist` enforces. A draw loads one picture, two on the Year.
 
@@ -20,6 +20,7 @@ Read Current State first. The Log is append-only, newest last, and is corrected 
 
 | Assumption | Confidence |
 |---|---|
+| The candidate is reachable through the servr tailnet sidecar | medium, verified on Docker loopback with tailnet activation tracked in servr A02 |
 | The Deploy workflow keeps running green as GitHub retires Node 20 actions and moves `ubuntu-latest` to Ubuntu 26 | medium, green on 2026-10-18 with deprecation warnings (`arb-nlmj`) |
 | Safari and Firefox render the site as Chromium does, including `var()` inside SVG presentation attributes and `transform-box: fill-box` on the Year's needle | medium for the decks in WebKit, checked by hand on 2026-10-18 with Playwright's WebKit build, low for Firefox and for the other pages (`arb-589u`) |
 | A real iPhone behaves like the WebKit build at an iPhone viewport, including `svh` units, the 3D card flip, smooth scrolling, and the tap feedback | medium, not tried on a device |
@@ -189,3 +190,10 @@ Three pairs of Year cards had picked one print, and two more impressions of one 
 
 **Left unfinished:** the owner's review of the 24 substituted Sky and Year works (`arb-sevh`) and the parity flake (`arb-0yit`).
 
+### 2026-12-15 (private servr candidate)
+
+**Done:** Packaged Arbora for servr (`arb-74ki`, decision 0015). A Node build creates the site at `/` with `SERVR_ORIGIN`, then Nginx serves the built files at port 8080. The runbook records local verification, release, and rollback.
+
+**Verification:** `npm run ci` reported 139 unit tests passed, 8 integration tests passed, `ok: dist verified under /`, `ok: dist verified under /arbora/`, and 60 end-to-end tests passed at each base path. `SERVR_ORIGIN=https://arbora.example.ts.net docker compose -f deploy/compose.yaml build app` reported `25 page(s) built`, `ok: dist verified under /`, and `Successfully tagged arbora-app:latest`. The container health check recorded `GET / HTTP/1.1` with status 200. The loopback smoke verified `.html` and slashless routes, the 25 sitemap URLs, hashed CSS, JavaScript and WebP, the service worker, and 404 responses.
+
+**Left unfinished:** Private tailnet deployment and HTTPS verification are tracked in servr A02.
