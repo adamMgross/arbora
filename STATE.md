@@ -6,22 +6,21 @@ Read Current State first. The Log is append-only, newest last, and is corrected 
 
 **Phase:** Restructure complete and the site is live. The three reflection decks show the picture first, open the book on request, and draw without a daily limit (decision 0012). All three decks show public-domain pictures (decision 0014): the Wood's 52 American landscape paintings, the Sky's 62 Doré, Flammarion, and Verne engravings with NASA's Island Three, and the Year's 72 Hokusai and Hiroshige prints. Each deck's YAML is the record of its pictures. `docs/research/deck-pictures/` keeps the matches as first approved, and 24 cards now show a different work, listed in the Log for the owner's review (`arb-sevh`).
 
-**Deployed vs main:** GitHub Pages serves `main` at https://adammgross.github.io/arbora/ through the Deploy workflow. Every push to `main` deploys to Pages. A verified servr candidate is ready for the separate private deployment. [Release workflow](deploy/README.md)
+**Deployed vs main:** The iMac serves https://arbora.tailcf72eb.ts.net/ through Tailscale Funnel. Use `servr ship arbora` for authorized releases from `main`. GitHub runs CI on pushes to `main` and pull requests targeting it. [Release workflow](deploy/README.md)
 
-**What works, verified 2026-12-15:** `npm run ci` checks format and types, runs 139 unit tests and 8 content-integrity tests, verifies the 25-page builds under `/` and `/arbora/`, and runs 60 Chromium tests at each base path. The servr image passes its HTTP health check and serves the root-path pages, hashed assets, and private-origin metadata in a disposable loopback container. On 2026-10-18 the three decks were walked through in Playwright's WebKit build on iPhone SE, iPhone 15, iPhone 15 Pro Max, and iPhone 15 landscape, and in Chromium on a Galaxy S24, with no console errors, no page errors, and no horizontal overflow.
+**What works, verified 2026-12-15:** `npm run ci` checks format and types, runs 139 unit tests and 8 content-integrity tests, verifies the 25-page builds under `/` and `/arbora/`, and runs 60 Chromium tests at each base path. The live service serves the root and nested routes and hashed assets over public HTTPS. On 2026-10-18 the three decks were walked through in Playwright's WebKit build on iPhone SE, iPhone 15, iPhone 15 Pro Max, and iPhone 15 landscape, and in Chromium on a Galaxy S24, with no console errors, no page errors, and no horizontal overflow.
 
 **Sizes, measured from `dist/`:** main script 4.3 KB gzipped, stylesheet 11,891 bytes gzipped (ceiling 12 KB), scene chunks 4.4 KB (Wood), 9.9 KB (Sky), 3.8 KB (Year) gzipped, loaded only on their pages. The 186 masters are 46 MB in the repository (Wood 8.5, Sky 22, Year 15), and `dist/` is 71 MB with 548 WebP files, largest 508 KB (the Sky's Mars) against the 600 KB budget `verify:dist` enforces. A draw loads one picture, two on the Year.
 
-**Blockers:** none. Orphaned pre-rewrite commits on GitHub still hold personal details until the move to a fresh repository (`arb-54cu`, decision 0007). `arb-32io` decides whether the address stays `adammgross.github.io/arbora` or moves to `arbora.site`. The workflow's action majors target the deprecated Node 20 (`arb-nlmj`).
+**Blockers:** none. Orphaned pre-rewrite commits on GitHub still hold personal details until the move to a fresh repository (`arb-54cu`, decision 0007). The workflow's action majors target the deprecated Node 20 (`arb-nlmj`).
 
-**Open questions:** Which wording wins where Today and the canon pages disagree (`arb-g4c9`). Whether `arbora.site` should be the address. Two deck items need people rather than code: the owner's read for tone (`arb-y8k3`) and a reading of the Native-sourced cards by Native readers, with a packet on the ticket (`arb-kbpk`). Which Meditations translation the canon's V.24 passage really is (`arb-w81y`).
+**Open questions:** Which wording wins where Today and the canon pages disagree (`arb-g4c9`). Two deck items need people rather than code: the owner's read for tone (`arb-y8k3`) and a reading of the Native-sourced cards by Native readers, with a packet on the ticket (`arb-kbpk`). Which Meditations translation the canon's V.24 passage really is (`arb-w81y`).
 
 **Untested assumptions:**
 
 | Assumption | Confidence |
 |---|---|
-| The candidate is reachable through the servr tailnet sidecar | medium, verified on Docker loopback with tailnet activation tracked in servr A02 |
-| The Deploy workflow keeps running green as GitHub retires Node 20 actions and moves `ubuntu-latest` to Ubuntu 26 | medium, green on 2026-10-18 with deprecation warnings (`arb-nlmj`) |
+| The CI workflow runs on GitHub after the Pages cutover | medium, the YAML declares push and pull request events and the full test command passed locally (`arb-nlmj`) |
 | Safari and Firefox render the site as Chromium does, including `var()` inside SVG presentation attributes and `transform-box: fill-box` on the Year's needle | medium for the decks in WebKit, checked by hand on 2026-10-18 with Playwright's WebKit build, low for Firefox and for the other pages (`arb-589u`) |
 | A real iPhone behaves like the WebKit build at an iPhone viewport, including `svh` units, the 3D card flip, smooth scrolling, and the tap feedback | medium, not tried on a device |
 | Older Safari still gets a nav blur, since the minifier keeps only the unprefixed `backdrop-filter` | medium, depends on the build's browser targets |
@@ -30,7 +29,6 @@ Read Current State first. The Log is append-only, newest last, and is corrected 
 | No two cards show two impressions of one design | medium, checked by eye on 2026-10-20, while the test compares only source files |
 | Commons keeps serving the recorded sources, which matters only when `npm run art:fetch` reruns | medium, masters are committed so builds never fetch |
 | Parity screenshots are stable across machines | medium, shown on this machine with recorded fonts only, and the deck pages differ even against themselves (`arb-0yit`) |
-| The `adammgross.github.io` user site does not register a worker that collides with `/arbora/` | low, not inspected |
 | The sky model stays within a degree for the current decades | medium, checked against four recorded events in 2000, 2020, and 2026 (`tests/unit/sky-math.test.ts`), not against a full ephemeris |
 | The fixed solar-term dates in `year.yml` are within a day of the true terms every year | medium, true for 2026 by inspection, not computed |
 | The 72 California window names are right for their dates | medium, checked against phenology sources on 2026-10-18, 15 moved or renamed (`arb-skse`) |
@@ -197,3 +195,9 @@ Three pairs of Year cards had picked one print, and two more impressions of one 
 **Verification:** `npm run ci` reported 139 unit tests passed, 8 integration tests passed, `ok: dist verified under /`, `ok: dist verified under /arbora/`, and 60 end-to-end tests passed at each base path. `SERVR_ORIGIN=https://arbora.example.ts.net docker compose -f deploy/compose.yaml build app` reported `25 page(s) built`, `ok: dist verified under /`, and `Successfully tagged arbora-app:latest`. The container health check recorded `GET / HTTP/1.1` with status 200. The loopback smoke verified `.html` and slashless routes, the 25 sitemap URLs, hashed CSS, JavaScript and WebP, the service worker, and 404 responses.
 
 **Left unfinished:** Private tailnet deployment and HTTPS verification are tracked in servr A02.
+
+### 2026-12-15 (public servr release)
+
+**Done:** The owner approved the move to https://arbora.tailcf72eb.ts.net/. Public checks passed for the homepage, nested pages, and hashed assets before GitHub Pages was retired. The old address returned HTTP 404 after retirement. The GitHub CI workflow runs the full test gate on pushes and pull requests targeting `main`. The [release runbook](deploy/README.md) covers shipping to the iMac from either development machine (`arb-wj6m`, servr A04).
+
+**Verification:** `npm run ci` passed 139 unit tests, 8 integration tests, and 60 browser tests at each of the two base paths. Both 25-page builds passed distribution verification. The updated CI workflow has been checked locally and will get its first GitHub-hosted run after landing.

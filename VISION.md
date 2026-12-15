@@ -15,8 +15,8 @@ The owner, reading mostly on a phone in the spare minutes of an ordinary day, an
 1. Every page is readable and navigable on a phone. Touch targets are at least 44 px and typography holds at mobile sizes. The oracle decks are opened almost only on phones, in Safari and Chrome on iOS, so they are designed for the phone first (`docs/decisions/0011`). Pinned for the decks by the `phone` project in `playwright.config.ts`, not yet for the other pages.
 2. Today shows a morning invocation, a reading, and an evening reflection that are the same for a given day and different on the next, and can be shuffled and saved. Pinned by `tests/e2e/behavior.spec.ts` and `tests/unit/daily.test.ts`.
 3. The site works offline after the first visit. Pinned by `tests/e2e/pwa.spec.ts`.
-4. The site is static files on GitHub Pages with no server. Pinned by `npm run ci`, which builds and verifies the deployed base path.
-5. Every URL that existed before the restructure still exists. Pinned by the route check in `npm run parity`.
+4. The iMac serves the site as static files through servr. `npm run ci` verifies the root-path build and exercises subpath support.
+5. Every page path that existed before the restructure still works on the current origin. Pinned by the route check in `npm run parity`.
 6. The canon never closes, but stays lean: three tiers, curated not invented, ancient traditions primary. Reviewed by the owner, not by a test.
 7. Three reflection decks, the Wood, the Sky, and the Year, each drawn in the browser, each showing a picture and a name first with its book opened only on request, each drawable as often as the reader likes, each keeping what the reader writes on the device and returning it later. Pinned by `tests/e2e/decks.spec.ts` and the unit tests for the sky math, the window calendar, and the journal.
 
@@ -40,21 +40,21 @@ Performance targets. Measured 2026-10-18 from `dist/`: stylesheet 41.5 KB raw an
 
 ## Success criteria
 
-- `npm run ci` passes: format, type check, unit, build, root and deployed-path verification, content integrity, and end-to-end tests.
-- The Deploy workflow is green and the site serves from `adammgross.github.io/arbora/`. Blocked on the owner tickets tagged `hosting`.
+- `npm run ci` passes format and type checks, unit tests, build and path checks at the root and under a subpath, content integrity, and end-to-end tests.
+- CI is green and an authorized servr release serves the selected revision at https://arbora.tailcf72eb.ts.net/. [Release runbook](deploy/README.md)
 - The remaining tickets marked `craft` are closed or deliberately declined with a decision record.
 
 ## Horizon
 
-1. **Restructure.** Done locally 2026-10-18, not pushed.
-2. **Hosting.** The owner enables Pages and confirms the address. The first deploy runs.
+1. **Restructure.** Done 2026-10-18. The content, layout, styles, and browser behavior now build with Astro.
+2. **Hosting.** The public site moved to servr on the iMac on 2026-12-15.
 3. **Behavior and content.** Fix the known defects and reconcile drifted text, one ticket and one commit each, with the owner choosing the winning wording.
 4. **Graphics.** Done 2026-10-18: the three reflection decks landed as the first scenes (`docs/decisions/0008`, `0009`). The full decks followed the same day: 52 Wood cards, 31 Sky plates, the window names checked against phenology, every passage verified against its edition, the Sky's opt-in location (`docs/decisions/0010`), and the Rituals page's link to a table draw. What remains is people: the owner's read for tone and a reading of the Native-sourced cards by Native readers.
 
 ## Settled scope
 
-- Astro on GitHub Pages (`docs/decisions/0001`).
-- Page URLs do not change (`docs/decisions/0002`).
+- Astro builds static files, and servr hosts them on the iMac (`docs/decisions/0001`, `docs/decisions/0015`).
+- Page paths stay stable (`docs/decisions/0002`).
 - Refactors are gated by parity (`docs/decisions/0003`).
 - Content lives in collections validated at build time (`docs/decisions/0004`).
 - The stylesheet is plain global CSS from owner files in one order (`docs/decisions/0005`).

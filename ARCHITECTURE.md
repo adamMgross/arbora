@@ -1,6 +1,6 @@
 # Architecture
 
-A static site built by Astro from validated content files. Facts live in YAML and MDX collections, components render them, a handful of typed browser modules add behavior, three lazily loaded scene modules draw the reflection decks, and a build step emits plain HTML, one stylesheet, one script plus one chunk per scene, and a generated service worker. GitHub Pages serves the output from a project subpath.
+A static site built by Astro from validated content files. Facts live in YAML and MDX collections, components render them, a handful of typed browser modules add behavior, three lazily loaded scene modules draw the reflection decks, and a build step emits plain HTML, one stylesheet, one script plus one chunk per scene, and a generated service worker. Nginx serves the production build from the root of https://arbora.tailcf72eb.ts.net/.
 
 ```
  src/content/            canon/*.mdx  pages/*.mdx  passages/*.yml  invocations.yml
@@ -26,9 +26,9 @@ A static site built by Astro from validated content files. Facts live in YAML an
                                              src/scripts/scenes.ts -> import('../scenes/<deck>')
                                              src/scenes/<deck>/{art,index}.ts  (markup, drawing, behavior)
                                              src/assets/decks/<deck>/<id>.jpg -> astro:assets -> _astro/*.webp
-        |
-        v
- .github/workflows/deploy.yml: npm run ci -> upload dist -> deploy to Pages
+
+ GitHub push or PR to main -> .github/workflows/ci.yml -> test root and subpath builds
+ servr ship arbora -> push and deploy selected revision -> Astro build -> Nginx -> Tailscale Funnel
 ```
 
 ## Modules
@@ -65,7 +65,8 @@ Typed values become wire format in four places: HTML (rendered by components), t
 
 | System | Purpose | Auth | Verified | License |
 |---|---|---|---|---|
-| GitHub Pages | Hosting, via `actions/deploy-pages` | repo permissions | not yet deployed | n/a |
+| GitHub Actions | Runs `npm run ci` on pushes and pull requests | read-only repo token | test command verified locally | n/a |
+| servr on iMac | Deploys the Nginx container and exposes it through Tailscale Funnel | owner-authorized deploy, public HTTPS reads | public routes and assets verified 2026-12-15 | n/a |
 | Browser geolocation | The Sky's optional reading of the sky over the reader, asked only on a tap | browser permission | 2026-10-18, through Playwright's emulated geolocation | n/a |
 | Google Fonts | Cormorant Garamond, EB Garamond, Source Sans 3 loaded by the browser at runtime. The deck pages add Cormorant SC (Sky, Year) and IM Fell English (Wood) through a link `Deck.astro` renders | none | 2026-10-18, recorded in the parity HAR | SIL OFL |
 
@@ -80,7 +81,7 @@ Source Sans 3 and the tree page's Source Code Pro are requested and unused (`arb
 | The Sky's ascents | `localStorage` key `arbora-sky`, one journal object | Entries are `{iso, plate, heavens, line, status}` with `status` kept or set. |
 | The reader's place | `localStorage` key `arbora-place`, `{lat, lon}` | Written only when the reader taps "Read the sky over where you are", rounded to a tenth of a degree. An empty value means the California default (`docs/decisions/0010`). |
 | The Year's notebook | `localStorage` key `arbora-year`, one journal object | Entries are `{iso, w, y, text}`, one line per window per year. |
-| Offline cache | Cache Storage, one cache named `arbora-<10 hex>` | Replaced on every deploy. The worker deletes only caches starting with `arbora-` because the origin is shared with other project sites. |
+| Offline cache | Cache Storage, one cache named `arbora-<10 hex>` | Replaced when the build changes. The worker only deletes older caches starting with `arbora-`. |
 
 A journal is `{entries}`. Journals written before `docs/decisions/0012` also carry `lastDay` and `draw`, which are read and dropped. `parseJournal` keeps every field an entry carries, reads a missing field as null, and returns an empty journal for anything it cannot read, so a new field is added beside the old ones and an older page still reads a newer record.
 
@@ -93,7 +94,7 @@ npm run ci             # everything the workflow runs
 npm run parity -- --base <ref>   # compare the build to a git ref, after npm run build:parity
 ```
 
-The workflow builds twice. `npm run quality` builds for the site root and runs every test. `npm run build:prod` then builds for `/arbora/` with `SITE` and `BASE_PATH` set, `npm run verify:prod` checks every link and the sitemap under that path, `npm run test:e2e:prod` runs the browser tests mounted at `/arbora/`, and that `dist/` is what gets published.
+CI builds twice. `npm run quality` builds for the site root and runs the tests. `npm run build:prod` builds for `/arbora/` with `SITE` and `BASE_PATH` set, `npm run verify:prod` checks links and the sitemap under that path, and `npm run test:e2e:prod` runs the browser tests mounted there. For a release, servr builds the selected commit with the production origin and `BASE_PATH=/` on the iMac. [Release runbook](deploy/README.md)
 
 ## Graphics convention
 

@@ -1,6 +1,6 @@
 # Arbora
 
-A syncretic, non-theistic religion of interconnection, deep time, and presence, published as a static Astro site on GitHub Pages. The one rule that matters most: curate from existing traditions, never invent. If the owner's local `CHARTER.md` exists, read its Part 0 and Part 2 before touching any content. It is gitignored and absent from fresh clones, so otherwise work from the content rules in `README.md` and `VISION.md`.
+A syncretic, non-theistic religion of interconnection, deep time, and presence, published as a static Astro site at https://arbora.tailcf72eb.ts.net/. The one rule that matters most: curate from existing traditions, never invent. If the owner's local `CHARTER.md` exists, read its Part 0 and Part 2 before touching any content. It is gitignored and absent from fresh clones, so otherwise work from the content rules in `README.md` and `VISION.md`.
 
 This repo follows `~/.claude/CLAUDE.md` in full. This file adds only what is specific to this repo and not derivable from the code.
 
@@ -19,7 +19,7 @@ Also: `DESIGN.md` (design language, where `src/styles/tokens.css` wins on any va
 ```bash
 npm install
 npm run dev                  # local server
-npm run ci                   # the whole gate, same as the Deploy workflow
+npm run ci                   # same gate as the GitHub CI workflow
 npm test                     # unit tests
 npm run test:integration     # builds temp copies with injected content defects
 npm run test:e2e             # Playwright against dist/, after npm run build
@@ -29,22 +29,20 @@ npm run parity -- --base <ref> [--no-screenshots] [--allow-missing a,b]
 
 `npm run parity` compares `dist/` to a git ref (default `HEAD~1`) and reports differences in text, head tags, ids, links, computed styles, routes, and screenshots across 9 configurations. It takes about 4 minutes with screenshots and seconds with `--no-screenshots`. `baseline/pre-astro` is the tag of the original hand-written site.
 
-The [servr runbook](deploy/README.md) covers verifying the container and releasing to the private service.
-
 ## Session protocol
 
 Start: read `STATE.md` Current State, run `tk ready`, `tk start <id>`. `tk ready` lists `type: owner` tickets too. Those are the owner's to resolve, so skip them and pick the next one down.
 
 End: `tk close <id>` (or `tk add-note <id>` with what remains), append a dated entry to the `STATE.md` Log, refresh Current State, commit. A non-trivial decision gets a record in `docs/decisions/` in the same commit. Anything only the owner can resolve becomes `tk create ... -t owner`.
 
-A push to `main` runs the Deploy workflow, which runs `npm run ci` and publishes the site to https://adammgross.github.io/arbora/. Push only after `npm run ci` passes locally.
+Run `npm run ci` before pushing. GitHub runs the same checks on pushes to `main` and pull requests targeting it. For an authorized public release, run `uv run --project "$SERVR_TOOL" servr ship arbora` from a clean Arbora checkout on `main` to push and deploy to the iMac. The [release runbook](deploy/README.md) gives the checkout paths for both machines and the post-deploy checks.
 
 ## Invariants
 
 Breaking one of these is a defect, not a tradeoff.
 
 - A restructuring commit passes `npm run parity` against the previous version with zero differences. A behavior change is its own commit, and the parity run then shows only the intended differences.
-- Every URL that exists keeps its name (`docs/decisions/0002`).
+- Every page keeps its path on the current origin (`docs/decisions/0002`).
 - Content moves verbatim. Rewording, deduplicating, or normalizing a quotation is a separate commit and, where two copies disagree, the owner's call (`arb-g4c9`).
 - Facts have one home. Adding a quotation, invocation, principle, or Today reading means editing a content file, not markup.
 - Content goes in YAML values and `.mdx`, never `.md`, so the prose hook does not reject its em dashes.

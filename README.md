@@ -2,17 +2,17 @@
 
 A syncretic, non-theistic religion of interconnection, deep time, and presence. This is a living project and the canon is never closed.
 
-The site is static, built with Astro, and published to GitHub Pages. Content lives in `src/content/` as YAML and MDX, validated at build time.
+Astro builds the static site, which the iMac serves at https://arbora.tailcf72eb.ts.net/. Content lives in `src/content/` as YAML and MDX, validated at build time.
 
 ## Run it
 
 ```bash
 npm install
 npm run dev     # local server
-npm run ci      # everything the deploy workflow runs
+npm run ci      # everything the GitHub CI workflow runs
 ```
 
-Node 22.22 or newer. `npm run build` writes `dist/`. `npm run build:prod` builds for the `/arbora/` path that Pages serves.
+Node 22.22 or newer. `npm run build` writes the root-path build to `dist/`. `npm run build:prod` builds for the `/arbora/` subpath that CI also tests.
 
 ## Layout
 
@@ -43,4 +43,4 @@ Key rules for content:
 
 ## Deployment
 
-A push to `main` runs `.github/workflows/deploy.yml`, which runs `npm run ci` and publishes `dist/`. Pages must be enabled with the GitHub Actions source first. See the tickets tagged `hosting`.
+The GitHub CI workflow runs `npm run ci` on pushes to `main` and pull requests targeting it. For an authorized release, use `servr ship arbora` from the laptop or iMac. [Release runbook](deploy/README.md)
