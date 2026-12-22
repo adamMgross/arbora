@@ -66,7 +66,7 @@ Typed values become wire format in four places: HTML (rendered by components), t
 | System | Purpose | Auth | Verified | License |
 |---|---|---|---|---|
 | GitHub Actions | Runs `npm run ci` on pushes and pull requests | read-only repo token | test command verified locally | n/a |
-| servr on iMac | Deploys the Nginx container and exposes it through Tailscale Funnel | owner-authorized deploy, public HTTPS reads | public routes and assets verified 2026-12-15 | n/a |
+| servr on iMac | Deploys the Nginx container and exposes it through Tailscale Funnel | pushes to `main`, public HTTPS reads | public routes and assets verified 2026-12-15 | n/a |
 | Browser geolocation | The Sky's optional reading of the sky over the reader, asked only on a tap | browser permission | 2026-10-18, through Playwright's emulated geolocation | n/a |
 | Google Fonts | Cormorant Garamond, EB Garamond, Source Sans 3 loaded by the browser at runtime. The deck pages add Cormorant SC (Sky, Year) and IM Fell English (Wood) through a link `Deck.astro` renders | none | 2026-10-18, recorded in the parity HAR | SIL OFL |
 

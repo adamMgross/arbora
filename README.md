@@ -43,4 +43,4 @@ Key rules for content:
 
 ## Deployment
 
-The GitHub CI workflow runs `npm run ci` on pushes to `main` and pull requests targeting it. For an authorized release, use `servr ship arbora` from the laptop or iMac. [Release runbook](deploy/README.md)
+The GitHub CI workflow runs `npm run ci` on pushes to `main` and pull requests targeting it. Pushing `main` deploys the public site. [Release runbook](deploy/README.md)

@@ -42,16 +42,10 @@ YAML
 
 ## Release from either development machine
 
-For an authorized public release, run `npm run ci`, commit the release on `main`, and make sure the Arbora checkout is clean. Set `SERVR_TOOL` to the local servr checkout.
-
-| Development machine | Command |
-|---|---|
-| Laptop | `SERVR_TOOL="$HOME/projects/servr"` |
-| iMac | `SERVR_TOOL="$HOME/servr"` |
-
-From the Arbora checkout, ship the commit and verify its revision and public routes. Shipping pushes `main` to GitHub and deploys the same commit on the iMac. GitHub runs CI on pushes to `main` and pull requests targeting it.
+Run `npm run ci`, commit on `main` and push. The iMac deploys the tip within about a minute, and no release approval is needed. To deploy without waiting for the poll, use `ship` from a clean Arbora checkout, then verify the revision and public routes. Shipping pushes `main` to GitHub and deploys the same commit on the iMac. GitHub runs CI on pushes to `main` and pull requests targeting it.
 
 ```sh
+SERVR_TOOL="$HOME/projects/servr"
 uv run --project "$SERVR_TOOL" servr ship arbora
 uv run --project "$SERVR_TOOL" servr status
 ORIGIN=https://arbora.tailcf72eb.ts.net

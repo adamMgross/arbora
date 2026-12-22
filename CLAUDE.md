@@ -35,7 +35,7 @@ Start: read `STATE.md` Current State, run `tk ready`, `tk start <id>`. `tk ready
 
 End: `tk close <id>` (or `tk add-note <id>` with what remains), append a dated entry to the `STATE.md` Log, refresh Current State, commit. A non-trivial decision gets a record in `docs/decisions/` in the same commit. Anything only the owner can resolve becomes `tk create ... -t owner`.
 
-Run `npm run ci` before pushing. GitHub runs the same checks on pushes to `main` and pull requests targeting it. For an authorized public release, run `uv run --project "$SERVR_TOOL" servr ship arbora` from a clean Arbora checkout on `main` to push and deploy to the iMac. The [release runbook](deploy/README.md) gives the checkout paths for both machines and the post-deploy checks.
+Run `npm run ci` before pushing. GitHub runs the same checks on pushes to `main` and pull requests targeting it. Then push `main` without asking. The iMac deploys it to the public site within about a minute, and the owner reviews it there. The [release runbook](deploy/README.md) covers the post-deploy checks and `servr ship arbora`, which deploys without waiting for the poll.
 
 ## Invariants
 

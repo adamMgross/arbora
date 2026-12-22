@@ -41,7 +41,7 @@ Performance targets. Measured 2026-10-18 from `dist/`: stylesheet 41.5 KB raw an
 ## Success criteria
 
 - `npm run ci` passes format and type checks, unit tests, build and path checks at the root and under a subpath, content integrity, and end-to-end tests.
-- CI is green and an authorized servr release serves the selected revision at https://arbora.tailcf72eb.ts.net/. [Release runbook](deploy/README.md)
+- CI is green and servr serves the tip of `main` at https://arbora.tailcf72eb.ts.net/. [Release runbook](deploy/README.md)
 - The remaining tickets marked `craft` are closed or deliberately declined with a decision record.
 
 ## Horizon
