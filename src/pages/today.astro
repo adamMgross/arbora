@@ -1,83 +1,129 @@
 ---
-import { getEntry } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { canonHref } from '../lib/canon';
-import type { TodayPools } from '../lib/today-pools';
+import { canonHref, canonPageOf, labelOf } from '../lib/canon';
+import { inline, plain } from '../lib/inline';
+import { cardPicture, stagePicture, windowPictureId } from '../lib/pictures';
+import { portionProblem, type PortionVoice } from '../lib/portions';
+import type { TodayData, Voice } from '../lib/today-view';
 
 const today = (await getEntry('today', 'today'))!.data;
-const pools: TodayPools = {
-  seasonGreetings: today.seasonGreetings,
-  morningInvocations: today.morningInvocations,
-  readings: today.readings.map(({ text, source, tradition }) => ({
-    text,
-    source,
-    page: canonHref(tradition.id),
-    label: today.traditionLabels[tradition.id],
-  })),
-  eveningReflections: today.eveningReflections,
+const year = (await getEntry('year', 'year'))!.data;
+const passages = new Map((await getCollection('passages')).map(({ id, data }) => [id, data]));
+
+const canon = await getCollection('canon');
+const canonById = new Map(canon.map((entry) => [entry.id, entry]));
+
+const voiceOf = (id: string, pageId?: string): Voice => {
+  const passage = passages.get(id);
+  if (!passage) throw new Error(`Unknown passage id "${id}" on the Today page`);
+  const source = passage.cite ?? passage.attribution ?? '';
+  const page = pageId ? canonById.get(pageId) : canonPageOf(id, canon);
+  return {
+    text: plain(passage.text),
+    source: plain(source),
+    sourceHtml: inline(source),
+    ...(page ? { href: canonHref(page.id), label: labelOf(page) } : {}),
+  };
 };
-const poolsJson = JSON.stringify(pools).replace(/</g, '\\u003c');
+const voice = ({ passage, voice, page }: PortionVoice): Voice => ({ ...voiceOf(passage, page), voice });
+
+const portions = await Promise.all(
+  (await getCollection('portions')).map(async ({ id, data }) => {
+    const flat = ({ passage, page, ...rest }: typeof data.text) => ({ ...rest, passage: passage.id, page: page?.id });
+    const [text, answer] = [flat(data.text), flat(data.answer)];
+    const problem = portionProblem({ id, text, answer }, passages);
+    if (problem) throw new Error(problem);
+    const window = data.window - 1;
+    return {
+      window,
+      ground: data.ground,
+      ink: data.ink,
+      focus: data.focus,
+      picture: await stagePicture(window, year.pictures[window]!),
+      text: voice(text),
+      answer: voice(answer),
+    };
+  }),
+);
+
+const day: TodayData = {
+  terms: year.terms,
+  greetings: today.seasonGreetings,
+  windows: await Promise.all(
+    year.windows.map(async (name, i) => ({
+      name,
+      picture: await cardPicture('year', windowPictureId(i), year.pictures[i]!),
+    })),
+  ),
+  portions,
+  readings: today.readings.map(({ id }) => voiceOf(id)),
+  morning: today.morningInvocations,
+  evening: today.eveningReflections,
+};
+const json = JSON.stringify(day).replace(/</g, '\\u003c');
+const description = 'One ancient text for these five days, an answer from another tradition, and a picture to stand in.';
 ---
 
-<Base
-  title="Today — Arbora"
-  description="Your daily touchpoint — a morning invocation, a reading, and an evening reflection."
-  ogTitle="Today — Arbora"
-  ogDescription="Your daily touchpoint — a morning invocation, a reading, and an evening reflection."
->
-    <header class="page-header" id="main">
-        <h1>Today</h1>
-        <p id="season-greeting"></p>
-    </header>
-
+<Base title="Today — Arbora" description={description} ogTitle="Today — Arbora" ogDescription={description} bodyClass="today">
     <noscript>
         <div class="page-content">
             <div class="container narrow">
-                <h2>Morning</h2>
-                <div class="invocation">
-                    <em>I woke today because others endured before me — through crossings I cannot imagine, in languages I no longer speak. I carry their survival in my body. This morning, with this tea, I remember them.</em>
-                </div>
-                <h2>A Reading</h2>
+                <h1>Today</h1>
                 <blockquote>To every thing there is a season, and a time to every purpose under the heaven: a time to be born, and a time to die; a time to plant, and a time to pluck up that which is planted.<br>— Ecclesiastes 3:1–2</blockquote>
-                <h2>Evening</h2>
-                <div class="invocation">
-                    <em>What did I receive today that I did not earn? Let me name one gift before I sleep.</em>
-                </div>
-                <p style="font-family: var(--font-ui); font-size: 0.8rem; color: var(--branch); margin-top: var(--space-lg); text-align: center;">Enable JavaScript for daily rotating invocations, readings, and reflections.</p>
+                <p>Today's page turns with the calendar and needs JavaScript.</p>
             </div>
         </div>
     </noscript>
 
-    <div class="page-content">
-        <div class="container narrow">
-
-            <h2 id="morning-heading">Morning <button class="shuffle-btn" aria-label="Show a different invocation" data-section="morning">another</button></h2>
-            <div class="invocation" id="morning-invocation">
-                <em id="morning-text"></em>
-            </div>
-
-            <h2 id="reading-heading">A Reading <button class="shuffle-btn" aria-label="Show a different reading" data-section="reading">another</button></h2>
-            <blockquote id="reading-text"></blockquote>
-            <div class="reading-footer">
-                <p class="reading-source" id="reading-source"></p>
-                <div class="reading-actions">
-                    <a href="#" id="reading-canon-link" class="reading-tradition-link"></a>
-                    <button class="reading-bookmark-btn" id="reading-bookmark" aria-label="Save this reading" data-saved="false">save</button>
-                </div>
-            </div>
-
-            <h2 id="evening-heading">Evening <button class="shuffle-btn" aria-label="Show a different reflection" data-section="evening">another</button></h2>
-            <div class="invocation" id="evening-invocation">
-                <em id="evening-text"></em>
-            </div>
-
-            <div id="saved-readings-section" class="saved-section">
-                <h2 class="saved-heading">Saved</h2>
-                <div id="saved-readings-list"></div>
-                <button id="clear-saved" class="clear-saved-btn">clear all</button>
-            </div>
-
+    <div class="day-view" id="day">
+        <div class="day-stage" id="day-stage"><img id="day-picture" alt="" decoding="async" fetchpriority="high"></div>
+        <div class="day-title" aria-hidden="true">
+            <p class="day-title-name" id="day-title-name"></p>
+            <p id="day-title-line"></p>
         </div>
+        <article class="day-page" id="main">
+            <h1 id="day-name"></h1>
+            <p class="day-line" id="day-line"></p>
+
+            <blockquote class="day-words" id="text-words"></blockquote>
+            <p class="day-source" id="text-source"></p>
+            <a class="day-link" id="text-link" href="canon.html"></a>
+
+            <section class="day-answer" id="day-answer">
+                <h2 id="answer-voice"></h2>
+                <blockquote class="day-words" id="answer-words"></blockquote>
+                <p class="day-source" id="answer-source"></p>
+                <a class="day-link" id="answer-link" href="canon.html"></a>
+            </section>
+
+            <div class="day-actions">
+                <button class="day-button" id="day-save" type="button">Save</button>
+                <button class="day-button" id="day-send" type="button">Send to a friend</button>
+            </div>
+
+            <section class="day-notes">
+                <h2>Your line</h2>
+                <div id="day-notes"></div>
+                <form id="day-write">
+                    <label for="day-note">What did you see outside today? It comes back to you here next year.</label>
+                    <textarea id="day-note" rows="2"></textarea>
+                    <button class="day-button" type="submit">Write it on the page</button>
+                </form>
+            </section>
+
+            <section id="day-hour">
+                <h2 id="day-hour-name"></h2>
+                <p class="day-hour-words" id="day-hour-words"></p>
+            </section>
+
+            <section id="day-saved" hidden>
+                <h2>Saved</h2>
+                <ul id="day-saved-list"></ul>
+            </section>
+
+            <p class="day-source">Picture: <a id="day-credit" href="https://commons.wikimedia.org" target="_blank" rel="noopener"></a></p>
+        </article>
     </div>
-<script is:inline type="application/json" slot="scripts" set:html={poolsJson} />
+    <script is:inline type="application/json" id="day-data" slot="scripts" set:html={json} />
 </Base>

@@ -12,12 +12,14 @@ export interface PictureRecord {
 
 const MASTERS = import.meta.glob<{ default: ImageMetadata }>('../assets/decks/*/*.jpg', { eager: true });
 
+const STAGES = import.meta.glob<{ default: ImageMetadata }>('../assets/stage/*.jpg', { eager: true });
+
 export const windowPictureId = (index: number): string => `p${String(index + 1).padStart(2, '0')}`;
 
-async function sized(master: ImageMetadata, record: PictureRecord, widths: number[]): Promise<CardPicture> {
-  const image = await getImage({ src: master, widths, format: 'webp' });
+async function sized(master: ImageMetadata, record: PictureRecord, widths: number[], quality?: number) {
+  const image = await getImage({ src: master, widths, format: 'webp', quality });
   const { title, artist, year, source, alt } = record;
-  return {
+  const picture: CardPicture = {
     src: image.src,
     srcset: image.srcSet.attribute,
     width: master.width,
@@ -28,10 +30,18 @@ async function sized(master: ImageMetadata, record: PictureRecord, widths: numbe
     year,
     source,
   };
+  return picture;
 }
 
 export async function cardPicture(deck: DeckName, id: string, record: PictureRecord): Promise<CardPicture> {
   const master = MASTERS[`../assets/decks/${deck}/${id}.jpg`]?.default;
   if (!master) throw new Error(`No picture for ${deck} card "${id}". Run npm run art:fetch ${deck}.`);
   return sized(master, record, [480, 800, 1200]);
+}
+
+export async function stagePicture(index: number, record: PictureRecord): Promise<CardPicture> {
+  const id = windowPictureId(index);
+  const master = STAGES[`../assets/stage/${id}.jpg`]?.default;
+  if (!master) throw new Error(`No stage picture for window ${index + 1}. Run npm run art:fetch stage.`);
+  return sized(master, record, [Math.round(master.width / 2), master.width], 62);
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { commonsTitle, cropRegion } from '../../scripts/art-fetch.mjs';
+import { commonsTitle, cropRegion, stagePictures } from '../../scripts/art-fetch.mjs';
 
 describe('cropRegion', () => {
   it('keeps the whole picture when nothing is trimmed', () => {
@@ -30,5 +30,16 @@ describe('commonsTitle', () => {
 
   it('rejects a source that is not a Commons file page, since the fetch only knows how to read Commons', () => {
     expect(() => commonsTitle('https://www.metmuseum.org/art/collection/search/10101')).toThrow('Commons');
+  });
+});
+
+describe('stagePictures', () => {
+  it('fetches a large picture only for the windows that have a portion', () => {
+    const year = '- pictures:\n    - title: One\n    - title: Two\n    - title: Three\n';
+    const portions = '- id: a\n  window: 3\n- id: b\n  window: 1\n';
+    expect(stagePictures(year, portions)).toEqual([
+      { id: 'p01', picture: { title: 'One' } },
+      { id: 'p03', picture: { title: 'Three' } },
+    ]);
   });
 });

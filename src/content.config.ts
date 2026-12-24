@@ -9,6 +9,40 @@ const passages = defineCollection({
   schema: z.strictObject({
     text: z.string().min(1),
     attribution: z.string().min(1).optional(),
+    cite: z.string().min(1).optional(),
+    checked: z.url().optional(),
+  }),
+});
+
+const color = z.string().regex(/^#[0-9a-f]{6}$/);
+
+const portionVoice = z.strictObject({
+  passage: reference('passages'),
+  voice: z.string().min(1),
+  tradition: z.enum([
+    'buddhist',
+    'christian',
+    'confucian',
+    'daoist',
+    'greek',
+    'hindu',
+    'jewish',
+    'norse',
+    'stoic',
+    'sufi',
+  ]),
+  page: reference('canon').optional(),
+});
+
+const portions = defineCollection({
+  loader: yamlListLoader('src/content/portions.yml'),
+  schema: z.strictObject({
+    window: z.number().int().min(1).max(72),
+    ground: color,
+    ink: color,
+    focus: z.number().min(0).max(100),
+    text: portionVoice,
+    answer: portionVoice,
   }),
 });
 
@@ -67,10 +101,7 @@ const today = defineCollection({
       winter: z.string().min(1),
     }),
     morningInvocations: z.array(z.string().min(1)).min(1),
-    readings: z
-      .array(z.strictObject({ text: z.string().min(1), source: z.string().min(1), tradition: reference('canon') }))
-      .min(1),
-    traditionLabels: z.record(z.string(), z.string().min(1)),
+    readings: z.array(reference('passages')).min(1),
     eveningReflections: z.array(z.string().min(1)).min(1),
   }),
 });
@@ -178,4 +209,15 @@ const year = defineCollection({
   }),
 });
 
-export const collections = { passages, invocations, canon, pages, today, principles, wood, sky, year };
+export const collections = {
+  passages,
+  portions,
+  invocations,
+  canon,
+  pages,
+  today,
+  principles,
+  wood,
+  sky,
+  year,
+};

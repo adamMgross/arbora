@@ -1,12 +1,15 @@
 - id: fragments-no-man-ever-steps
   text: "\"No man ever steps in the same river twice, for it's not the same river and he's not the same man.\""
   attribution: Fragment 12 (paraphrase, widely attributed)
+  cite: Heraclitus, Fragment 12
 - id: fragments-the-way-up-and
   text: '"The way up and the way down are one and the same."'
   attribution: Fragment 60
+  cite: Heraclitus, Fragment 60 (c. 500 BCE)
 - id: fragments-nature-loves-to-hide
   text: '"Nature loves to hide."'
   attribution: Fragment 123
+  cite: Heraclitus, Fragment 123 (c. 500 BCE)
 - id: fragments-listening-not-to-me
   text: '"Listening not to me but to the Logos, it is wise to agree that all things are one."'
   attribution: Fragment 50 (trans. G.S. Kirk)
@@ -34,6 +37,7 @@
 - id: fragments-we-become-just-by
   text: '"We become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts."'
   attribution: "*Nicomachean Ethics*, Book II, Ch. 1"
+  cite: Aristotle, Nicomachean Ethics II.1
 - id: fragments-the-whole-is-more
   text: '"The whole is more than the sum of its parts."'
   attribution: "*Politics*, 1253a (paraphrase)"
@@ -43,9 +47,11 @@
 - id: fragments-at-fifteen-i-set
   text: "\"At fifteen I set my heart on learning. At thirty I stood firm. At forty I had no doubts. At fifty I understood Heaven's will. At sixty my ear was attuned. At seventy I could follow my heart without transgressing the right.\""
   attribution: "*Analects* 2:4 (trans. D.C. Lau)"
+  cite: Confucius, Analects 2:4
 - id: fragments-he-who-learns-but
   text: '"He who learns but does not think is lost. He who thinks but does not learn is in great danger."'
   attribution: "*Analects* 2:15"
+  cite: Confucius, Analects 2:15
 - id: fragments-the-man-of-virtue
   text: '"The man of virtue, wishing to be established himself, seeks also to establish others; wishing to be enlarged himself, he seeks also to enlarge others. The ability to judge of others by what is nigh in ourselves — this may be called the art of virtue."'
   attribution: "*Analects* 6:28"
@@ -61,6 +67,7 @@
 - id: fragments-cattle-die-kindred-die
   text: '"Cattle die, kindred die, every man is mortal. I know one thing that does not die: the good name of one who has done well."'
   attribution: Stanzas 76–77 (trans. anonymous, widely adapted)
+  cite: Hávamál, stanzas 76–77 (Norse, c. 9th century)
 - id: fragments-the-unwise-man-is
   text: '"The unwise man is awake all night and ponders everything over; when morning comes he is weary in mind, and all is a burden as ever."'
   attribution: Stanza 23
@@ -73,6 +80,7 @@
 - id: fragments-at-every-doorway-before
   text: '"At every doorway before you enter, look carefully around — you never know what enemies may be sitting within."'
   attribution: Stanza 1 (adapted)
+  cite: Hávamál, stanza 1 (Norse, Poetic Edda)
 - id: fragments-a-guest-needs-fire
   text: '"A guest needs fire on entering a cold hall. He needs food, and a dry place to sit, and water. The man who arrives at a strange house knows nothing of the people within until he has sat among them and listened."'
   attribution: Stanza 2–3 (adapted; on hospitality and the obligation of host and guest alike)

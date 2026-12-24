@@ -46,7 +46,10 @@ describe('content integrity', () => {
 
   it('fails the build on a duplicate passage id', () => {
     const dir = freshCopy();
-    appendFileSync(join(dir, 'src/content/passages/stoics.yml'), '- id: stoics-constantly-regard-the-universe\n  text: duplicate\n');
+    appendFileSync(
+      join(dir, 'src/content/passages/stoics.yml'),
+      '- id: stoics-constantly-regard-the-universe\n  text: duplicate\n',
+    );
     const { ok, output } = build(dir);
     rmSync(dir, { recursive: true, force: true });
     expect(ok).toBe(false);
@@ -56,7 +59,10 @@ describe('content integrity', () => {
   it('fails the build when a page references a passage that does not exist', () => {
     const dir = freshCopy();
     const page = join(dir, 'src/content/canon/stoics.mdx');
-    writeFileSync(page, readFileSync(page, 'utf8').replace('id="stoics-constantly-regard-the-universe"', 'id="no-such-passage"'));
+    writeFileSync(
+      page,
+      readFileSync(page, 'utf8').replace('id="stoics-constantly-regard-the-universe"', 'id="no-such-passage"'),
+    );
     const { ok, output } = build(dir);
     rmSync(dir, { recursive: true, force: true });
     expect(ok).toBe(false);

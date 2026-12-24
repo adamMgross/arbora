@@ -22,6 +22,13 @@ export function parsePlace(raw: string | null): Place | null {
   }
 }
 
+const DEFAULT_LATITUDE = 36.8;
+
+export function placeFromClock(now: Date): Place {
+  const offsets = [0, 6].map((month) => new Date(now.getFullYear(), month, 1).getTimezoneOffset());
+  return { lat: DEFAULT_LATITUDE, lon: -Math.max(...offsets) / 4 };
+}
+
 export const coarsen = ({ lat, lon }: Place): Place => ({
   lat: Math.round(lat * 10) / 10,
   lon: Math.round(lon * 10) / 10,

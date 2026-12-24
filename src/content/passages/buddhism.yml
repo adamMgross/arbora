@@ -1,9 +1,11 @@
 - id: buddhism-we-are-what-we
   text: '"We are what we think. All that we are arises with our thoughts. With our thoughts we make the world. Speak or act with an impure mind and trouble will follow you as the wheel follows the ox that draws the cart. Speak or act with a pure mind and happiness will follow you as a shadow that never departs."'
   attribution: Verses 1–2 (trans. Thomas Byrom)
+  cite: Dhammapada, verses 1–2 (trans. Thomas Byrom)
 - id: buddhism-hatred-does-not-cease
   text: '"Hatred does not cease by hatred at any time. Hatred ceases by love. This is an unalterable law."'
   attribution: Verse 5
+  cite: Dhammapada, verse 5
 - id: buddhism-more-than-those-who
   text: '"More than those who hate you, more than all your enemies, an undisciplined mind does greater harm."'
   attribution: Verse 42
@@ -16,6 +18,7 @@
 - id: buddhism-all-conditioned-things-are
   text: '"All conditioned things are impermanent. When one sees this with wisdom, one turns away from suffering. This is the path to purification."'
   attribution: Verse 277
+  cite: Dhammapada, verse 277
 - id: buddhism-avalokiteshvara-bodhisattva-when-practicing
   text: '"Avalokiteshvara Bodhisattva, when practicing deeply the Prajna Paramita, perceived that all five aggregates in their own being are empty and was saved from all suffering. O Shariputra, form does not differ from emptiness; emptiness does not differ from form. That which is form is emptiness, that which is emptiness form. The same is true of feelings, perceptions, mental formations, and consciousness."'
   attribution: (trans. Zen Center of Los Angeles)

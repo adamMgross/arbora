@@ -5,8 +5,8 @@ import { parse } from 'yaml';
 
 const API = 'https://commons.wikimedia.org/w/api.php';
 const AGENT = 'ArboraArtFetch/1.0 (https://github.com/adamMgross/arbora)';
-const SOURCE_WIDTH = 2400;
-const MASTER_EDGE = 1200;
+const CARD = { source: 2400, width: 1200, height: 1200 };
+const STAGE = { source: 3840, width: 2600, height: 1600 };
 
 export function cropRegion(width, height, trim = {}) {
   const { top = 0, right = 0, bottom = 0, left = 0 } = trim;
@@ -26,30 +26,30 @@ export function commonsTitle(source) {
   return decodeURIComponent(match[1]).replace(/_/g, ' ');
 }
 
-async function sourceUrl(source) {
+async function sourceUrl(source, sourceWidth) {
   const query = new URLSearchParams({
     action: 'query',
     format: 'json',
     prop: 'imageinfo',
     iiprop: 'url|size',
-    iiurlwidth: String(SOURCE_WIDTH),
+    iiurlwidth: String(sourceWidth),
     titles: commonsTitle(source),
   });
   const response = await fetch(`${API}?${query}`, { headers: { 'User-Agent': AGENT } });
   const page = Object.values((await response.json()).query.pages)[0];
   const info = page.imageinfo?.[0];
   if (!info) throw new Error(`Commons has no file for ${source}`);
-  return info.width > SOURCE_WIDTH ? info.thumburl : info.url;
+  return info.width > sourceWidth ? info.thumburl : info.url;
 }
 
-async function writeMaster(picture, out) {
-  const response = await fetch(await sourceUrl(picture.source), { headers: { 'User-Agent': AGENT } });
+async function writeMaster(picture, out, size) {
+  const response = await fetch(await sourceUrl(picture.source, size.source), { headers: { 'User-Agent': AGENT } });
   if (!response.ok) throw new Error(`Download failed (${response.status}) for ${picture.source}`);
   const original = sharp(Buffer.from(await response.arrayBuffer())).rotate();
   const { width, height } = await original.metadata();
   await original
     .extract(cropRegion(width, height, picture.trim))
-    .resize({ width: MASTER_EDGE, height: MASTER_EDGE, fit: 'inside', withoutEnlargement: true })
+    .resize({ width: size.width, height: size.height, fit: 'inside', withoutEnlargement: true })
     .flatten({ background: '#ffffff' })
     .toColorspace('srgb')
     .jpeg({ quality: 85, mozjpeg: true })
@@ -64,11 +64,16 @@ export function deckPictures(deck, yamlText) {
   return entries.flatMap((entry) => (entry.picture ? [{ id: entry.id, picture: entry.picture }] : []));
 }
 
-function contactSheet(deck, entries) {
+export function stagePictures(yearYaml, portionsYaml) {
+  const windows = new Set(parse(portionsYaml).map(({ window }) => windowId(window - 1)));
+  return deckPictures('year', yearYaml).filter(({ id }) => windows.has(id));
+}
+
+function contactSheet(dir, deck, entries) {
   const cells = entries
     .map(
       ({ id, picture }) =>
-        `<figure><img src="../src/assets/decks/${deck}/${id}.jpg"><figcaption>${id}<br>${picture.title}</figcaption></figure>`,
+        `<figure><img src="../${dir}/${id}.jpg"><figcaption>${id}<br>${picture.title}</figcaption></figure>`,
     )
     .join('');
   return `<!doctype html><meta charset="utf-8"><title>${deck} masters</title><style>body{font:13px system-ui;display:flex;flex-wrap:wrap;gap:12px}figure{margin:0;width:220px}img{width:100%}</style>${cells}`;
@@ -79,19 +84,23 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const force = args.includes('--force');
   const decks = args.filter((a) => !a.startsWith('--'));
   for (const deck of decks) {
-    const entries = deckPictures(deck, readFileSync(`src/content/decks/${deck}.yml`, 'utf8'));
-    const dir = join('src/assets/decks', deck);
+    const stage = deck === 'stage';
+    const yaml = readFileSync(`src/content/decks/${stage ? 'year' : deck}.yml`, 'utf8');
+    const entries = stage
+      ? stagePictures(yaml, readFileSync('src/content/portions.yml', 'utf8'))
+      : deckPictures(deck, yaml);
+    const dir = stage ? 'src/assets/stage' : join('src/assets/decks', deck);
     mkdirSync(dir, { recursive: true });
     let written = 0;
     for (const { id, picture } of entries) {
       const out = join(dir, `${id}.jpg`);
       if (existsSync(out) && !force) continue;
-      await writeMaster(picture, out);
+      await writeMaster(picture, out, stage ? STAGE : CARD);
       written++;
       console.log(`${deck}: ${id}`);
     }
     mkdirSync('.art', { recursive: true });
-    writeFileSync(join('.art', `${deck}.html`), contactSheet(deck, entries));
+    writeFileSync(join('.art', `${deck}.html`), contactSheet(dir, deck, entries));
     console.log(`${deck}: ${written} written, ${entries.length} in all, contact sheet at .art/${deck}.html`);
   }
 }

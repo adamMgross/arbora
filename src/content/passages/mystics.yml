@@ -13,6 +13,7 @@
     He may be clearing you out
     for some new delight."
   attribution: '"The Guest House" (trans. Coleman Barks)'
+  cite: Rumi, “The Guest House”
 - id: mystics-out-beyond-ideas-of
   text: |-
     "Out beyond ideas of wrongdoing and rightdoing,
@@ -28,6 +29,7 @@
 - id: mystics-you-were-born-with
   text: '"You were born with wings, why prefer to crawl through life?"'
   attribution: (attributed)
+  cite: Rumi
 - id: mystics-even-after-all-this
   text: |-
     "Even after all this time the sun never says to the earth,
@@ -35,6 +37,7 @@
     Look what happens with a love like that —
     it lights the whole sky."
   attribution: (trans. Daniel Ladinsky)
+  cite: Hafiz (trans. Daniel Ladinsky)
 - id: mystics-the-small-man-builds
   text: |-
     "The small man builds cages for everyone he knows.
@@ -42,6 +45,7 @@
     keeps dropping keys all night long
     for the beautiful rowdy prisoners."
   attribution: (trans. Daniel Ladinsky)
+  cite: Hafiz (trans. Daniel Ladinsky)
 - id: mystics-i-have-a-thousand
   text: |-
     "I have a thousand brilliant lies for the question: How are you?
@@ -63,6 +67,7 @@
     Kabir says: Student, tell me, what is God?
     He is the breath inside the breath."
   attribution: (trans. Robert Bly)
+  cite: Kabir
 - id: mystics-i-have-been-thinking
   text: |-
     "I have been thinking of the difference between water and the waves on it. Rising, water's still water, falling back, it is water, will you give me a hint how to tell them apart?
@@ -72,9 +77,11 @@
 - id: mystics-if-the-only-prayer
   text: "\"If the only prayer you ever say in your entire life is 'thank you,' that will be enough.\""
   attribution: (attributed to Meister Eckhart)
+  cite: Meister Eckhart
 - id: mystics-the-eye-through-which
   text: "\"The eye through which I see God is the same eye through which God sees me; my eye and God's eye are one eye, one seeing, one knowing, one love.\""
   attribution: Sermons (trans. Raymond Blakney)
+  cite: Meister Eckhart, Sermons
 - id: mystics-we-are-all-meant
   text: '"We are all meant to be mothers of God. What good is it to me if this eternal birth of the divine Son takes place unceasingly but does not take place within myself?"'
   attribution: Sermons
@@ -106,3 +113,4 @@
     who sustains and governs us,
     and who produces varied fruits with colored flowers and herbs."
   attribution: "*Canticle of the Sun* (c. 1225, trans. Bill Barrett, adapted)"
+  cite: Francis of Assisi, Canticle of the Sun (c. 1225)

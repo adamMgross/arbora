@@ -20,9 +20,12 @@ export interface CanonEntry {
   data: CanonData;
 }
 
+export const canonPageOf = (passageId: string, all: CanonEntry[]) =>
+  all.find(({ id }) => passageId.startsWith(`${id}-`));
+
 export const canonHref = (id: string) => `canon-${id}.html`;
 
-const labelOf = (entry: CanonEntry) => entry.data.label ?? entry.data.heading;
+export const labelOf = (entry: CanonEntry) => entry.data.label ?? entry.data.heading;
 const linkTo = (entry: CanonEntry): PagerLink => ({ label: labelOf(entry), href: canonHref(entry.id) });
 
 export function canonPageProps(entry: CanonEntry, all: CanonEntry[]) {

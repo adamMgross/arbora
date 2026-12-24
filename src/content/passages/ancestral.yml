@@ -4,9 +4,11 @@
 - id: ancestral-just-to-be-is
   text: '"Just to be is a blessing. Just to live is holy."'
   attribution: Abraham Joshua Heschel, *Man Is Not Alone* (1951)
+  cite: Abraham Joshua Heschel, Man Is Not Alone
 - id: ancestral-life-is-routine-and
   text: '"Life is routine and routine is resistance to wonder."'
   attribution: Abraham Joshua Heschel, *Man Is Not Alone*
+  cite: Abraham Joshua Heschel, Man Is Not Alone
 - id: ancestral-wonder-or-radical-amazement
   text: "\"Wonder or radical amazement is the chief characteristic of the religious man's attitude toward history and nature. One attitude is alien to his spirit: taking things for granted, regarding events as a natural course of things.\""
   attribution: Abraham Joshua Heschel, *God in Search of Man* (1955)
@@ -29,6 +31,7 @@
     When you go to bed, when you rise.
     Repeat them to your children."
   attribution: Primo Levi, epigraph to *If This Is a Man* (1947)
+  cite: Primo Levi, epigraph to If This Is a Man (1947)
 - id: ancestral-black-milk-of-daybreak
   text: |-
     "Black milk of daybreak we drink it at evening

@@ -1,149 +1,170 @@
-import { dayOfYear, pickIndex, shuffledIndex } from '../lib/daily';
-import { loadSaved, removeAt, storeSaved, toggleSaved, isSaved, type SavedReading } from '../lib/saved-readings';
-import { seasonOf, timeOfDay } from '../lib/season';
-import type { PoolReading, TodayPools } from '../lib/today-pools';
+import type { CardPicture } from '../lib/decks';
+import { dayOfYear, pickIndex } from '../lib/daily';
+import { greetingSeason, hourOf } from '../lib/hour';
+import { loadJournal, storeJournal, withEntry } from '../lib/journal';
+import { loadPlace, placeFromClock } from '../lib/place';
+import { isSaved, loadSaved, removeAt, storeSaved, toggleSaved, type SavedReading } from '../lib/saved-readings';
+import { dayView, windowFromHash, type TodayData, type Voice } from '../lib/today-view';
+import { YEAR_KEY, notesFor } from '../lib/year-notes';
 import { byId } from './dom';
+import { createStage } from './stage';
 
-const NOW_LABEL =
-  '<span style="font-family: var(--font-ui); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lichen); vertical-align: middle; margin-left: 0.5em;">now</span>';
+function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text: string) {
+  const el = document.createElement(tag);
+  el.className = className;
+  el.textContent = text;
+  return el;
+}
 
-const FADE_MS = 200;
+function showVoice(prefix: string, voice: Voice) {
+  byId(`${prefix}-words`).textContent = voice.text;
+  byId(`${prefix}-source`).innerHTML = voice.sourceHtml;
+  const link = byId<HTMLAnchorElement>(`${prefix}-link`);
+  link.hidden = !voice.href;
+  if (voice.href) link.href = voice.href;
+  link.textContent = voice.label ? `More from ${voice.label}` : '';
+}
 
-function fadeSwap(el: HTMLElement, swap: () => void) {
-  el.style.transition = 'opacity 0.25s';
-  el.style.opacity = '0';
-  setTimeout(() => {
-    swap();
-    el.style.opacity = '1';
-  }, FADE_MS);
+function showPicture(image: HTMLImageElement, picture: CardPicture, sizes: string) {
+  image.sizes = sizes;
+  image.srcset = picture.srcset;
+  image.src = picture.src;
+  image.width = picture.width;
+  image.height = picture.height;
+  image.alt = picture.alt;
+  const credit = byId<HTMLAnchorElement>('day-credit');
+  credit.href = picture.source;
+  credit.textContent = `${picture.title}, ${picture.artist}, ${picture.year}`;
+}
+
+function initSaved(current: () => SavedReading) {
+  const button = byId('day-save');
+  const section = byId('day-saved');
+  const list = byId('day-saved-list');
+  const refresh = () => {
+    const saved = loadSaved(localStorage);
+    const kept = isSaved(saved, current());
+    button.textContent = kept ? 'Saved' : 'Save';
+    button.setAttribute('aria-pressed', String(kept));
+    section.hidden = saved.length === 0;
+    list.replaceChildren(
+      ...saved.map((reading, i) => {
+        const item = document.createElement('li');
+        const remove = element('button', 'day-button', 'Remove');
+        remove.type = 'button';
+        remove.addEventListener('click', () => {
+          storeSaved(localStorage, removeAt(loadSaved(localStorage), i));
+          refresh();
+        });
+        item.append(element('p', 'saved-words', reading.text), element('p', 'day-source', reading.source), remove);
+        return item;
+      }),
+    );
+  };
+  button.addEventListener('click', () => {
+    storeSaved(localStorage, toggleSaved(loadSaved(localStorage), current()));
+    refresh();
+  });
+  return refresh;
+}
+
+function showNotes(shown: number, now: Date, present: number) {
+  const year = now.getFullYear();
+  const notes = notesFor(loadJournal(localStorage, YEAR_KEY), shown);
+  byId('day-notes').replaceChildren(
+    ...notes.map(({ y, text }) => {
+      const line = document.createElement('p');
+      line.append(element('span', 'note-year', String(y)), document.createTextNode(text));
+      return line;
+    }),
+  );
+  byId('day-write').hidden = shown !== present || notes.some((n) => n.y === year);
 }
 
 export function initToday(): void {
-  if (!document.getElementById('reading-text')) return;
+  const page = document.getElementById('day');
+  if (!page) return;
 
-  const pools = JSON.parse(document.querySelector('script[type="application/json"]')!.textContent ?? '') as TodayPools;
-  const { morningInvocations, readings: canonReadings, eveningReflections } = pools;
-
+  const data = JSON.parse(byId('day-data').textContent ?? '') as TodayData;
+  const image = byId<HTMLImageElement>('day-picture');
+  const stage = createStage(page, byId('day-stage'), image);
   const now = new Date();
-  const period = timeOfDay(now.getHours());
-  const today = dayOfYear(now);
-  let morningIndex = pickIndex(today, morningInvocations.length);
-  let readingIndex = pickIndex(today, canonReadings.length);
-  let eveningIndex = pickIndex(today, eveningReflections.length);
+  const hour = hourOf(now, loadPlace(localStorage) ?? placeFromClock(now), data.terms);
+  const day = dayOfYear(now);
+  const shownWindow = () => windowFromHash(location.hash) ?? hour.window;
+  const view = () => dayView(data, shownWindow(), day);
 
-  const morningText = byId('morning-text');
-  const readingText = byId('reading-text');
-  const readingSource = byId('reading-source');
-  const eveningText = byId('evening-text');
-  const canonLink = byId<HTMLAnchorElement>('reading-canon-link');
-  const bookmark = byId('reading-bookmark');
+  const refreshSaved = initSaved(() => view().text);
 
-  byId('season-greeting').textContent = pools.seasonGreetings[seasonOf(now.getMonth())];
-  morningText.textContent = morningInvocations[morningIndex]!;
-  eveningText.textContent = eveningReflections[eveningIndex]!;
+  const pool = { dawn: data.morning, morning: data.morning, afternoon: null, dusk: data.evening, night: data.evening }[
+    hour.part
+  ];
+  byId('day-hour').hidden = !pool;
+  if (pool) {
+    byId('day-hour-name').textContent = pool === data.morning ? 'This morning' : 'This evening';
+    byId('day-hour-words').textContent = pool[pickIndex(day, pool.length)]!;
+  }
 
-  const setReading = (reading: PoolReading) => {
-    readingText.textContent = reading.text;
-    readingSource.textContent = '— ' + reading.source;
-  };
-  setReading(canonReadings[readingIndex]!);
-
-  const setCanonLink = (reading: PoolReading) => {
-    if (reading.page) {
-      canonLink.href = reading.page;
-      canonLink.textContent = 'Explore ' + (reading.label || 'this tradition') + ' →';
-      canonLink.style.display = '';
+  const show = () => {
+    const window = shownWindow();
+    const { name, picture, portion, text } = view();
+    const greeting = data.greetings[greetingSeason(window)];
+    for (const id of ['day-name', 'day-title-name']) byId(id).textContent = name;
+    for (const id of ['day-line', 'day-title-line'])
+      byId(id).textContent = hour.fullMoon && window === hour.window ? `${greeting}\nThe moon is full.` : greeting;
+    const colors = document.body.style;
+    if (portion) {
+      colors.setProperty('--ground', portion.ground);
+      colors.setProperty('--ink', portion.ink);
+      document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = portion.ground;
     } else {
-      canonLink.style.display = 'none';
+      colors.removeProperty('--ground');
+      colors.removeProperty('--ink');
     }
+    showPicture(
+      image,
+      picture,
+      portion ? `(max-width: 700px) ${Math.round((picture.width / picture.height) * 100)}vh, 700px` : '100vw',
+    );
+    stage.show(portion);
+    showVoice('text', text);
+    byId('day-answer').hidden = !portion;
+    if (portion) {
+      byId('answer-voice').textContent = `An answer from ${portion.answer.voice?.replace(/^The /, 'the ')}`;
+      showVoice('answer', portion.answer);
+    }
+    showNotes(window, now, hour.window);
+    refreshSaved();
+    page.classList.add('is-ready');
   };
-  setCanonLink(canonReadings[readingIndex]!);
 
-  const currentReading = (): SavedReading => canonReadings[readingIndex]!;
+  byId('day-write').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const field = byId<HTMLTextAreaElement>('day-note');
+    const text = field.value.trim();
+    if (!text) return;
+    const entry = { iso: new Date().toISOString(), w: hour.window, y: now.getFullYear(), text };
+    storeJournal(localStorage, YEAR_KEY, withEntry(loadJournal(localStorage, YEAR_KEY), entry));
+    field.value = '';
+    showNotes(shownWindow(), now, hour.window);
+  });
 
-  const updateBookmark = () => {
-    const saved = isSaved(loadSaved(localStorage), currentReading());
-    bookmark.textContent = saved ? 'saved ♥' : 'save';
-    bookmark.dataset.saved = saved ? 'true' : 'false';
-  };
-
-  const savedSection = byId('saved-readings-section');
-  const savedList = byId('saved-readings-list');
-
-  const renderSaved = () => {
-    const saved = loadSaved(localStorage);
-    if (saved.length === 0) {
-      savedSection.classList.remove('is-visible');
+  const send = byId<HTMLButtonElement>('day-send');
+  send.addEventListener('click', () => {
+    const url = new URL(`#window-${shownWindow() + 1}`, location.href).href;
+    if (navigator.share) {
+      void navigator.share({ title: view().name, url }).catch(() => undefined);
       return;
     }
-    savedSection.classList.add('is-visible');
-    savedList.innerHTML = '';
-    saved.forEach((reading, i) => {
-      const item = document.createElement('div');
-      item.className = 'saved-item';
-      const quote = document.createElement('p');
-      quote.className = 'saved-item-text';
-      quote.textContent = reading.text;
-      const source = document.createElement('p');
-      source.className = 'saved-item-source';
-      source.textContent = '— ' + reading.source;
-      const remove = document.createElement('button');
-      remove.className = 'saved-remove-btn';
-      remove.textContent = 'remove';
-      remove.addEventListener('click', () => {
-        storeSaved(localStorage, removeAt(loadSaved(localStorage), i));
-        renderSaved();
-        updateBookmark();
-      });
-      item.append(quote, source, remove);
-      savedList.appendChild(item);
-    });
-  };
-
-  updateBookmark();
-  renderSaved();
-
-  bookmark.addEventListener('click', () => {
-    storeSaved(localStorage, toggleSaved(loadSaved(localStorage), currentReading()));
-    updateBookmark();
-    renderSaved();
-  });
-
-  byId('clear-saved').addEventListener('click', () => {
-    storeSaved(localStorage, []);
-    renderSaved();
-    updateBookmark();
-  });
-
-  const headingFor = { morning: 'morning-heading', afternoon: 'reading-heading', evening: 'evening-heading' } as const;
-  byId(headingFor[period]).insertAdjacentHTML('beforeend', NOW_LABEL);
-
-  document.querySelectorAll<HTMLElement>('.shuffle-btn').forEach((button) => {
-    button.addEventListener('click', () => {
-      const section = button.dataset.section;
-      if (section === 'morning') {
-        morningIndex = shuffledIndex(morningIndex, morningInvocations.length, Math.random);
-        const next = morningInvocations[morningIndex]!;
-        fadeSwap(morningText.parentElement!, () => (morningText.textContent = next));
-      } else if (section === 'reading') {
-        readingIndex = shuffledIndex(readingIndex, canonReadings.length, Math.random);
-        const next = canonReadings[readingIndex]!;
-        const faded = [readingText, readingSource, canonLink];
-        for (const el of faded) {
-          el.style.transition = 'opacity 0.25s';
-          el.style.opacity = '0';
-        }
-        setTimeout(() => {
-          setReading(next);
-          setCanonLink(next);
-          updateBookmark();
-          for (const el of faded) el.style.opacity = '1';
-        }, FADE_MS);
-      } else {
-        eveningIndex = shuffledIndex(eveningIndex, eveningReflections.length, Math.random);
-        const next = eveningReflections[eveningIndex]!;
-        fadeSwap(eveningText.parentElement!, () => (eveningText.textContent = next));
-      }
+    void navigator.clipboard.writeText(url).then(() => {
+      send.textContent = 'Link copied';
+      setTimeout(() => (send.textContent = 'Send to a friend'), 1500);
     });
   });
+
+  window.addEventListener('hashchange', () => {
+    show();
+    window.scrollTo(0, 0);
+  });
+  show();
 }
