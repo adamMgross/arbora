@@ -1,0 +1,14 @@
+{
+  "branches": ["main"],
+  "checks": ["npm run ci"],
+  "ignore": [
+    "STATE.md",
+    "README.md",
+    "ARCHITECTURE.md",
+    "VISION.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "docs/**/*.md",
+    "DESIGN.md"
+  ]
+}
