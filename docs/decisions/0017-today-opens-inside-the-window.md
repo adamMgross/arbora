@@ -41,4 +41,4 @@ The seasons on Today now follow the solar terms, so its spring starts on Februar
 - Relighting a painting by the hour. It looked like a photo filter.
 - Splitting a painting into layers for depth. It cut a painted figure in two.
 - The painting on every page. It waits until Today has been lived with.
-- A lamp for the dead. It needs the site to hold names, and an owned domain.
+- A lamp for the dead. The owner declined it.

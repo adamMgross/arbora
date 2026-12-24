@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated 2026-12-23, from the [first principal review](2026-12-23.md). The owner approved every recommendation the same day.
+Last updated 2026-12-23, from the [first principal review](2026-12-23.md). The owner approved the recommendations the same day and later declined the lamp.
 
 Arbora becomes a year that people read together. Each five-day window has a painting, an ancient text, and an answer from another tradition. You arrive inside the picture, and next year the window returns with what you wrote.
 
@@ -15,7 +15,6 @@ flowchart LR
   D --> G[All 72 windows]
   E --> I[Four feasts, then the rites]
   G --> J[Heard aloud, and a book of the year]
-  K[Owned domain] --> L[A lamp for the dead]
 ```
 
 ## Now
@@ -38,7 +37,6 @@ flowchart LR
 | Outcome | Bet | Waiting to learn |
 |---|---|---|
 | Hear the portion in a human voice | Portion | Whose voice |
-| Light a lamp for someone, once a year | Lamp for the Dead | Whether to own a domain |
 | Hold a year of your own lines as a book | Portion | Whether people write lines at all |
 
 ## Shipped
@@ -51,6 +49,13 @@ flowchart LR
 | Thirteen windows have a text and an answer | Portion | [arb-5d8be2](../../.tickets/arb-5d8be2.md) | 2026-12-23 |
 | Today opens inside the window's painting | Painted Hours | [arb-a5c31c](../../.tickets/arb-a5c31c.md) | 2026-12-23 |
 | The spring equinox fits on one folded sheet | Folded Page | [arb-3097f7](../../.tickets/arb-3097f7.md) | 2026-12-23 |
+
+## Declined
+
+The owner turned these down on 2026-12-23. Do not propose them again.
+
+- A Lamp for the Dead, or any other memorial page.
+- Buying a domain, and anything that depends on one. The site stays at its current address.
 
 ## Parked
 

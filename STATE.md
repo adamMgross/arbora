@@ -14,7 +14,7 @@ Read Current State first. The Log is append-only, newest last, and is corrected 
 
 **Blockers:** none. Orphaned pre-rewrite commits on GitHub still hold personal details until the move to a fresh repository (`arb-54cu`, decision 0007). The workflow's action majors target the deprecated Node 20 (`arb-nlmj`).
 
-**Direction:** The owner approved every recommendation in the first principal review. Three of its four bets have shipped a first version, and the lamp waits for an owned domain. [Roadmap](docs/arch-review/roadmap.md)
+**Direction:** Three of the four bets in the first principal review have shipped a first version. The owner declined the fourth, a memorial lamp, and will not buy a domain soon, so nothing that needs one is planned. [Roadmap](docs/arch-review/roadmap.md)
 
 **Open questions:** The owner has not yet read the thirteen pairs or the restored quotations. S. Ansky's section needs a real line from *The Dybbuk*. Two deck items need people rather than code: the owner's read for tone (`arb-y8k3`) and a reading of the Native-sourced cards by Native readers, with a packet on the ticket (`arb-kbpk`).
 
