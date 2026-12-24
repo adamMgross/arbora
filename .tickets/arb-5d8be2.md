@@ -1,6 +1,6 @@
 ---
 id: arb-5d8be2
-status: open
+status: in_progress
 deps: [arb-3b59ab, arb-fcfg]
 links: []
 created: 2026-12-24T04:10:00Z
@@ -11,6 +11,10 @@ risk: local
 mode: standard
 owns: []
 plan: 6c01f757859e776edc4ae2c787a7246df64656373ab63b6cee3f5376e94421ec
+machine: adams-imac
+agent: claude
+started-at: 2026-12-24T04:45:49Z
+activity-at: 2026-12-24T04:45:49Z
 ---
 # Twelve windows have a text and an answer from another tradition
 
