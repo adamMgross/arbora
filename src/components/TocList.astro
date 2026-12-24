@@ -12,6 +12,6 @@ const { items } = Astro.props;
 
 <ul>
     {items.map((item) => (
-        <li><a href={item.href} set:html={inline(item.label)} />{item.arrow && <> <span class="canon-toc-arrow">→</span></>}{item.children && <TocList items={item.children} />}</li>
+        <li><a href={item.href} set:html={`${inline(item.label)}${item.arrow ? ' →' : ''}`} />{item.children && <TocList items={item.children} />}</li>
     ))}
 </ul>

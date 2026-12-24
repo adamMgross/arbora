@@ -1,49 +1,139 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 import CanonToc from '../components/CanonToc.astro';
-import Deck from '../components/Deck.astro';
 import DeckBacks from '../components/DeckBacks.astro';
+import Door from '../components/Door.astro';
 import Invocation from '../components/Invocation.astro';
 import Passage from '../components/Passage.astro';
-import PrincipleHeading from '../components/PrincipleHeading.astro';
-import PrinciplesToc from '../components/PrinciplesToc.astro';
-import CanonLayout from '../layouts/CanonLayout.astro';
-import ProseLayout from '../layouts/ProseLayout.astro';
+import DeckLayout from '../layouts/DeckLayout.astro';
+import PaintedLayout from '../layouts/PaintedLayout.astro';
 import { canonHref, canonPageProps } from '../lib/canon';
+import { chapterPlaces } from '../lib/chapters';
+import { isDeck } from '../lib/decks';
 
 export async function getStaticPaths() {
-  const canon = await getCollection('canon');
-  const pages = await getCollection('pages');
+  const [canon, pages, chapters] = await Promise.all([
+    getCollection('canon'),
+    getCollection('pages'),
+    getCollection('chapters'),
+  ]);
+  const places = chapterPlaces(
+    pages.map(({ id, data }) => ({ id, heading: data.heading, chapters: data.chapters })),
+    chapters.map(({ id }) => id),
+  );
   return [
     ...canon.map((entry) => ({
       params: { slug: canonHref(entry.id).replace(/\.html$/, '') },
       props: { kind: 'canon' as const, entry, canon },
     })),
     ...pages.map((entry) => ({ params: { slug: entry.id }, props: { kind: 'page' as const, entry } })),
+    ...chapters.map((entry) => ({
+      params: { slug: entry.id },
+      props: {
+        kind: 'chapter' as const,
+        entry,
+        place: places.get(entry.id)!,
+        parent: pages.find(({ id }) => id === places.get(entry.id)!.page.id)!,
+      },
+    })),
   ];
 }
 
 const props = Astro.props;
 const { Content } = await render(props.entry);
-const components = { Passage, Invocation, PrincipleHeading, PrinciplesToc, Deck, DeckBacks };
+const components = { Passage, Invocation, DeckBacks };
+
+async function chapterWords(id: string) {
+  const { data } = (await getEntry('chapters', id))!;
+  if (!('principle' in data)) return { heading: data.heading, line: data.line };
+  const principle = (await getEntry(data.principle))!;
+  return { heading: principle.data.title, line: principle.data.tagline, id: principle.id };
+}
+
+const words = props.kind === 'chapter' ? await chapterWords(props.entry.id) : undefined;
+const next = props.kind === 'chapter' && props.place.next ? await chapterWords(props.place.next) : undefined;
+const groups =
+  props.kind === 'page'
+    ? await Promise.all(
+        (props.entry.data.chapters ?? []).map(async ({ heading, open }) => ({
+          heading,
+          doors: await Promise.all(open.map(async ({ id }) => ({ to: id, ...(await chapterWords(id)) }))),
+        })),
+      )
+    : [];
+const canon = props.kind === 'canon' ? canonPageProps(props.entry, props.canon) : undefined;
 ---
 
 {
-  props.kind === 'canon' ? (
-    <CanonLayout {...canonPageProps(props.entry, props.canon)}>
+  canon && (
+    <PaintedLayout {...canon.head} id={canon.id} heading={canon.heading} line={canon.subtitle}>
+      {canon.toc && <CanonToc items={canon.toc} />}
       <Content components={components} />
-    </CanonLayout>
-  ) : (
-    <ProseLayout
-      title={props.entry.data.title}
-      ogTitle={props.entry.data.ogTitle ?? props.entry.data.title}
-      description={props.entry.data.description}
-      ogDescription={props.entry.data.ogDescription}
-      heading={props.entry.data.heading}
-      subtitle={props.entry.data.subtitle}
+      <nav class="onward" aria-label="Canon">
+        {canon.back.map(({ label, href }) => <a href={href}>{label}</a>)}
+      </nav>
+      <Fragment slot="doors">
+        {canon.next && <Door kicker="Next" to={canon.next.href.replace(/\.html$/, '')} heading={canon.next.label} />}
+      </Fragment>
+    </PaintedLayout>
+  )
+}
+{
+  props.kind === 'page' &&
+    (isDeck(props.entry.id) ? (
+      <DeckLayout
+        deck={props.entry.id}
+        title={props.entry.data.title}
+        ogTitle={props.entry.data.ogTitle ?? props.entry.data.title}
+        description={props.entry.data.description}
+        ogDescription={props.entry.data.ogDescription}
+        heading={props.entry.data.heading}
+        line={props.entry.data.subtitle}
+      >
+        <Content components={components} />
+      </DeckLayout>
+    ) : (
+      <PaintedLayout
+        id={props.entry.id}
+        title={props.entry.data.title}
+        ogTitle={props.entry.data.ogTitle ?? props.entry.data.title}
+        description={props.entry.data.description}
+        ogDescription={props.entry.data.ogDescription}
+        heading={props.entry.data.heading}
+        line={props.entry.data.subtitle}
+      >
+        <Content components={components} />
+        <Fragment slot="doors">
+          {groups.map(({ heading, doors }) => (
+            <>
+              {heading && <h2 class="doors-heading">{heading}</h2>}
+              {doors.map(({ to, heading, line, id }) => (
+                <Door to={to} heading={heading} line={line} id={id} />
+              ))}
+            </>
+          ))}
+        </Fragment>
+      </PaintedLayout>
+    ))
+}
+{
+  props.kind === 'chapter' && words && (
+    <PaintedLayout
+      id={props.entry.id}
+      title={`${words.heading} — Arbora`}
+      ogTitle={`${words.heading} — Arbora`}
+      description={words.id ? words.line! : props.parent.data.description}
+      ogDescription={words.id ? words.line! : props.parent.data.ogDescription}
+      heading={words.heading}
+      line={words.line}
     >
-      {props.entry.data.toc && <CanonToc items={props.entry.data.toc} />}
       <Content components={components} />
-    </ProseLayout>
+      <nav class="onward" aria-label="Section">
+        <a href={`${props.place.page.id}.html`}>{props.place.page.heading}</a>
+      </nav>
+      <Fragment slot="doors">
+        {next && <Door kicker="Next" to={props.place.next!} heading={next.heading} />}
+      </Fragment>
+    </PaintedLayout>
   )
 }

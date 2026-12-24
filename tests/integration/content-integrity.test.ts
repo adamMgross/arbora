@@ -82,10 +82,10 @@ describe('content integrity', () => {
     expect(output).toContain('Unknown invocation id "no-such-one"');
   }, 120_000);
 
-  it('fails the build when a canon entry points at a neighbor that does not exist', () => {
+  it('fails the build when a canon entry names a parent that does not exist', () => {
     const dir = freshCopy();
     const file = join(dir, 'src/content/canon/stoics.mdx');
-    writeFileSync(file, readFileSync(file, 'utf8').replace('next: fragments', 'next: no-such-entry'));
+    writeFileSync(file, readFileSync(file, 'utf8').replace('parent: philosophy', 'parent: no-such-entry'));
     const { ok, output } = build(dir);
     rmSync(dir, { recursive: true, force: true });
     expect(ok).toBe(false);
@@ -130,6 +130,21 @@ describe('content integrity', () => {
     expect(ok).toBe(false);
     expect(output).toContain('No picture for wood card "wood-kodama". Run npm run art:fetch wood.');
   }, 120_000);
+
+  it('fails the build when a chapter has no painting, or no page opens it', () => {
+    const dir = freshCopy();
+    const chapter = join(dir, 'src/content/chapters/principles-new.mdx');
+    writeFileSync(chapter, '---\nheading: New\n---\n\nWords.\n');
+    const lost = build(dir);
+    const page = join(dir, 'src/content/pages/principles.mdx');
+    writeFileSync(page, readFileSync(page, 'utf8').replace('open: [', 'open: [principles-new, '));
+    const bare = build(dir);
+    rmSync(dir, { recursive: true, force: true });
+    expect(lost.ok).toBe(false);
+    expect(lost.output).toContain('No page opens these chapters: principles-new');
+    expect(bare.ok).toBe(false);
+    expect(bare.output).toContain('The page "principles-new" has no painting');
+  }, 240_000);
 
   it('fails the build when a picture comes from outside Commons or under another license', () => {
     const dir = freshCopy();

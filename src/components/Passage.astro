@@ -12,4 +12,7 @@ if (!entry) throw new Error(`Unknown passage id "${id}"`);
 const { text, attribution } = entry.data;
 ---
 
-<blockquote><Fragment set:html={inline(text)} />{attribution && <><br />— <Fragment set:html={inline(attribution)} /></>}</blockquote>
+<figure class="passage">
+    <blockquote set:html={inline(text)} />
+    {attribution && <figcaption set:html={inline(attribution)} />}
+</figure>

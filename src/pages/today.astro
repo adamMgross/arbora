@@ -3,12 +3,11 @@ import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { canonHref, canonPageOf, labelOf } from '../lib/canon';
 import { inline, plain } from '../lib/inline';
-import { cardPicture, stagePicture, windowPictureId } from '../lib/pictures';
 import { portionProblem, type PortionVoice } from '../lib/portions';
 import type { TodayData, Voice } from '../lib/today-view';
+import { inlineJson, windowData } from '../lib/windows';
 
 const today = (await getEntry('today', 'today'))!.data;
-const year = (await getEntry('year', 'year'))!.data;
 const passages = new Map((await getCollection('passages')).map(({ id, data }) => [id, data]));
 
 const canon = await getCollection('canon');
@@ -35,61 +34,41 @@ const hourText = async (entry: (typeof today.morningInvocations)[number]): Promi
   return plain(invocation.data.text);
 };
 
-const portions = await Promise.all(
-  (await getCollection('portions')).map(async ({ id, data }) => {
+const portions = (await getCollection('portions')).map(({ id, data }) => {
     const flat = ({ passage, page, ...rest }: typeof data.text) => ({ ...rest, passage: passage.id, page: page?.id });
     const [text, answer] = [flat(data.text), flat(data.answer)];
     const problem = portionProblem({ id, text, answer }, passages);
     if (problem) throw new Error(problem);
-    const window = data.window - 1;
-    return {
-      window,
-      ground: data.ground,
-      ink: data.ink,
-      focus: data.focus,
-      picture: await stagePicture(window, year.pictures[window]!),
-      text: voice(text),
-      answer: voice(answer),
-    };
-  }),
-);
+    return { window: data.window - 1, text: voice(text), answer: voice(answer) };
+});
 
 const day: TodayData = {
-  terms: year.terms,
+  ...(await windowData()),
   greetings: today.seasonGreetings,
-  windows: await Promise.all(
-    year.windows.map(async (name, i) => ({
-      name,
-      picture: await cardPicture('year', windowPictureId(i), year.pictures[i]!),
-    })),
-  ),
   portions,
   readings: today.readings.map(({ id }) => voiceOf(id)),
   morning: await Promise.all(today.morningInvocations.map(hourText)),
   evening: await Promise.all(today.eveningReflections.map(hourText)),
 };
-const json = JSON.stringify(day).replace(/</g, '\\u003c');
 const description = 'One ancient text for these five days, an answer from another tradition, and a picture to stand in.';
 ---
 
-<Base title="Today — Arbora" description={description} ogTitle="Today — Arbora" ogDescription={description} bodyClass="today">
+<Base title="Today — Arbora" description={description} ogTitle="Today — Arbora" ogDescription={description} bodyClass="painted">
     <noscript>
-        <div class="page-content">
-            <div class="container narrow">
-                <h1>Today</h1>
-                <blockquote>To every thing there is a season, and a time to every purpose under the heaven: a time to be born, and a time to die; a time to plant, and a time to pluck up that which is planted.<br>— Ecclesiastes 3:1–2</blockquote>
-                <p>Today's page turns with the calendar and needs JavaScript.</p>
-            </div>
-        </div>
+        <article class="prose opening-page">
+            <h1>Today</h1>
+            <blockquote>To every thing there is a season, and a time to every purpose under the heaven: a time to be born, and a time to die; a time to plant, and a time to pluck up that which is planted.<br>— Ecclesiastes 3:1–2</blockquote>
+            <p>Today's page turns with the calendar and needs JavaScript.</p>
+        </article>
     </noscript>
 
-    <div class="opening" id="day">
-        <div class="opening-stage" id="day-stage"><img id="day-picture" alt="" decoding="async" fetchpriority="high"></div>
+    <div class="opening is-inside is-waiting" id="day">
+        <div class="opening-stage"><img alt="" decoding="async" fetchpriority="high"></div>
         <div class="opening-title" aria-hidden="true">
             <p class="opening-name" id="day-title-name"></p>
             <p id="day-title-line"></p>
         </div>
-        <article class="opening-page" id="main">
+        <article class="opening-page day-page" id="main">
             <h1 id="day-name"></h1>
             <p class="opening-line" id="day-line"></p>
 
@@ -129,8 +108,8 @@ const description = 'One ancient text for these five days, an answer from anothe
                 <ul id="day-saved-list"></ul>
             </section>
 
-            <p class="day-source">Picture: <a id="day-credit" href="https://commons.wikimedia.org" target="_blank" rel="noopener"></a></p>
+            <p class="credit">Picture: <a href="https://commons.wikimedia.org" target="_blank" rel="noopener"></a></p>
         </article>
     </div>
-    <script is:inline type="application/json" id="day-data" slot="scripts" set:html={json} />
+    <script is:inline type="application/json" id="day-data" slot="scripts" set:html={inlineJson(day)} />
 </Base>

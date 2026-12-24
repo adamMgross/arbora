@@ -70,4 +70,6 @@ export interface YearData {
   seasons: YearSeasonData[];
 }
 
-export type DeckName = 'wood' | 'sky' | 'year';
+const DECKS = ['wood', 'sky', 'year'] as const;
+export type DeckName = (typeof DECKS)[number];
+export const isDeck = (id: string): id is DeckName => (DECKS as readonly string[]).includes(id);

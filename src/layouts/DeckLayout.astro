@@ -1,0 +1,31 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Deck from '../components/Deck.astro';
+import type { DeckName } from '../lib/decks';
+import Base from './Base.astro';
+
+interface Props extends Omit<ComponentProps<typeof Base>, 'colors' | 'bodyClass'> {
+  deck: DeckName;
+  heading: string;
+  line: string;
+}
+
+const COLORS: Record<DeckName, { ground: string; ink: string }> = {
+  wood: { ground: '#0b1610', ink: '#efe3c4' },
+  sky: { ground: '#0a1033', ink: '#f1dfa6' },
+  year: { ground: '#e6ddca', ink: '#22201d' },
+};
+
+const { deck, heading, line, ...base } = Astro.props;
+---
+
+<Base {...base} colors={COLORS[deck]} bodyClass="deck-body">
+    <main id="main">
+        <h1 class="deck-name">{heading}</h1>
+        <Deck deck={deck} />
+        <article class="opening-page prose">
+            <p class="opening-line">{line}</p>
+            <slot />
+        </article>
+    </main>
+</Base>

@@ -9,8 +9,10 @@ function walk(dir, prefix = '') {
 }
 
 const REFERENCE = /\b(?:href|src)="([^"]+)"/g;
-const EXTERNAL = /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i;
+const EXTERNAL = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i;
 export const PICTURE_BUDGET = 600 * 1024;
+
+const SCRIPTED = /^(today|year)\.html#window-\d+$|^wood\.html#table$/;
 
 export function verifyDist(dir, base = '/') {
   const problems = [];
@@ -23,11 +25,19 @@ export function verifyDist(dir, base = '/') {
   for (const page of pages) if (!listed.has(page)) problems.push(`${page} is built but missing from sitemap.xml`);
   for (const href of listed) if (!files.has(href)) problems.push(`sitemap.xml lists ${href}, which was not built`);
 
+  const html = new Map(pages.map((page) => [page, readFileSync(join(dir, page), 'utf8')]));
+  const ids = new Map(
+    [...html].map(([page, text]) => [page, new Set([...text.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]),
+  );
   for (const page of pages) {
     const pageUrl = `${root}${page}`;
-    for (const [, ref] of readFileSync(join(dir, page), 'utf8').matchAll(REFERENCE)) {
+    for (const [, ref] of html.get(page).matchAll(REFERENCE)) {
       if (EXTERNAL.test(ref)) continue;
       const path = ref.split(/[?#]/)[0];
+      const [, fragment] = ref.split('#');
+      const target = path ? posix.basename(path) : page;
+      if (fragment && ids.has(target) && !ids.get(target).has(fragment) && !SCRIPTED.test(`${target}#${fragment}`))
+        problems.push(`${page}: "${ref}" points inside ${target} at a place that does not exist`);
       if (!path) continue;
       const resolved = path.startsWith('/') ? path : posix.join(posix.dirname(pageUrl), path);
       if (!resolved.startsWith(root)) {

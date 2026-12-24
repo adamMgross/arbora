@@ -3,6 +3,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteNav from '../components/SiteNav.astro';
 import '../styles/index.css';
 import { siteBaseUrl } from '../lib/pages';
+import { colorStyle, type Colors } from '../lib/paintings';
 
 interface Props {
   title: string;
@@ -11,11 +12,12 @@ interface Props {
   ogDescription: string;
   fontsHref?: string;
   bodyClass?: string;
+  colors?: Colors;
 }
 
 const defaultFontsHref =
-  'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap';
-const { title, description, ogTitle, ogDescription, fontsHref = defaultFontsHref, bodyClass } = Astro.props;
+  'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap';
+const { title, description, ogTitle, ogDescription, fontsHref = defaultFontsHref, bodyClass, colors } = Astro.props;
 const ogImage = new URL('og-image.png', siteBaseUrl(Astro.site, import.meta.env.BASE_URL)).href;
 ---
 
@@ -26,7 +28,7 @@ const ogImage = new URL('og-image.png', siteBaseUrl(Astro.site, import.meta.env.
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{title}</title>
     <meta name="description" content={description}>
-    <meta name="theme-color" content="#3a2e2a">
+    <meta name="theme-color" content={colors?.ground ?? '#3a2e2a'}>
     <link rel="manifest" href="manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -40,14 +42,11 @@ const ogImage = new URL('og-image.png', siteBaseUrl(Astro.site, import.meta.env.
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href={fontsHref} rel="stylesheet">
 </head>
-<body class={bodyClass}>
+<body class:list={[colors && 'painted', bodyClass]} style={colors && colorStyle(colors)}>
     <a href="#main" class="skip-link">Skip to content</a>
     <SiteNav />
     <slot />
-    <SiteFooter>
-        <Fragment slot="roots"><slot name="footer-roots" /></Fragment>
-        <Fragment slot="colophon"><slot name="footer-colophon" /></Fragment>
-    </SiteFooter>
+    <SiteFooter />
     <slot name="scripts" />
     <script>
         import '../scripts/main';

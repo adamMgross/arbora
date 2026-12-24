@@ -1,8 +1,5 @@
 - id: longest-night
   window: 64
-  ground: '#17161a'
-  ink: '#ece6da'
-  focus: 34
   text:
     passage: upanishads-from-the-unreal-lead
     voice: The Upanishads
@@ -15,9 +12,6 @@
     page: daoism
 - id: storms
   window: 65
-  ground: '#16292f'
-  ink: '#e9e6da'
-  focus: 50
   text:
     passage: portions-as-a-solid-rock
     voice: The Buddha
@@ -30,9 +24,6 @@
     page: daoism
 - id: newts
   window: 66
-  ground: '#152a45'
-  ink: '#ece8da'
-  focus: 10
   text:
     passage: portions-every-one-who-is
     voice: Rumi
@@ -45,9 +36,6 @@
     page: jewish-wisdom
 - id: snowpack
   window: 67
-  ground: '#f0e4d0'
-  ink: '#2a2a2e'
-  focus: 55
   text:
     passage: portions-if-you-add-only
     voice: Hesiod
@@ -59,9 +47,6 @@
     page: buddhism
 - id: creeks
   window: 68
-  ground: '#0e2340'
-  ink: '#e8e8dc'
-  focus: 50
   text:
     passage: portions-the-highest-excellence-is
     voice: Lao Tzu
@@ -74,9 +59,6 @@
     page: upanishads
 - id: eagles
   window: 69
-  ground: '#17334f'
-  ink: '#eceadd'
-  focus: 50
   text:
     passage: portions-but-they-that-wait
     voice: Isaiah
@@ -89,9 +71,6 @@
     page: buddhism
 - id: currants
   window: 70
-  ground: '#ece3c8'
-  ink: '#2b2a22'
-  focus: 50
   text:
     passage: portions-nature-loves-to-hide
     voice: Heraclitus
@@ -104,9 +83,6 @@
     page: upanishads
 - id: mustard
   window: 71
-  ground: '#17303f'
-  ink: '#ece6d6'
-  focus: 48
   text:
     passage: portions-it-is-like-a
     voice: The Gospel of Mark
@@ -118,9 +94,6 @@
     page: upanishads
 - id: plums
   window: 72
-  ground: '#f3d5c4'
-  ink: '#33231f'
-  focus: 45
   text:
     passage: portions-for-lo-the-winter
     voice: The Song of Songs
@@ -133,9 +106,6 @@
     page: fragments
 - id: seal-pups
   window: 1
-  ground: '#efe5c8'
-  ink: '#1f3040'
-  focus: 35
   text:
     passage: portions-can-a-woman-forget
     voice: Isaiah
@@ -147,9 +117,6 @@
     tradition: confucian
 - id: bees
   window: 2
-  ground: '#dccfb9'
-  ink: '#2a231d'
-  focus: 50
   text:
     passage: portions-as-the-bees-my
     voice: The Upanishads
@@ -162,9 +129,6 @@
     page: stoics
 - id: whales
   window: 3
-  ground: '#17304a'
-  ink: '#ece8da'
-  focus: 30
   text:
     passage: portions-he-maketh-the-deep
     voice: The Book of Job
@@ -177,9 +141,6 @@
     page: daoism
 - id: desert
   window: 10
-  ground: '#f2deb0'
-  ink: '#33251f'
-  focus: 50
   text:
     passage: portions-the-wilderness-and-the
     voice: Isaiah

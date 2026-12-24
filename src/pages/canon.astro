@@ -1,82 +1,27 @@
 ---
-import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import Door from '../components/Door.astro';
+import PaintedLayout from '../layouts/PaintedLayout.astro';
+import { inCanonOrder } from '../lib/canon';
+
+const doors = inCanonOrder(await getCollection('canon'));
+const title = 'The Canon — Arbora';
+const description = "Curated texts, sources, and further reading that inform and inspire Arbora's syncretic tradition.";
 ---
 
-<Base
-  title="The Canon — Arbora"
-  description="Curated texts, sources, and further reading that inform and inspire Arbora's syncretic tradition."
-  ogTitle="The Canon — Arbora"
-  ogDescription="Curated texts, sources, and further reading that inform and inspire Arbora's syncretic tradition."
+<PaintedLayout
+  id="canon"
+  heading="The Canon"
+  line="Curated texts, sources, and further reading"
+  title={title}
+  ogTitle={title}
+  description={description}
+  ogDescription={description}
 >
-    <header class="page-header" id="main">
-        <h1>The Canon</h1>
-        <p>Curated texts, sources, and further reading</p>
-    </header>
-
-    <div class="page-content">
-
-        <div class="container narrow">
-            <p class="canon-library-note">The primary sources of Arbora are ancient: Stoic philosophy, Buddhist suttas, the Tao Te Ching, Jewish wisdom literature, Sufi poetry, the Upanishads, Ecclesiastes, indigenous cosmologies. These traditions are the trunk. Contemporary nature writing and science appear later in this canon as companions — modern voices that reach toward the same truths.</p>
-        </div>
-
-        <div class="container">
-            <div class="canon-grid">
-
-                <a href="canon-philosophy.html" class="canon-card">
-                    <h3>Classical Philosophy &amp; Sacred Texts</h3>
-                    <p>The trunk — passages from ancient traditions that have been read and reread for millennia because they articulate truths about how to live that have not expired.</p>
-                    <div class="canon-preview">The Stoics · Daoist Texts · Buddhist Suttas · Jewish Wisdom · Mystic Voices · Ancient Fragments</div>
-                </a>
-
-                <div class="canon-tradition-links">
-                    <span class="canon-tradition-label">Explore directly:</span>
-                    <a href="canon-stoics.html">The Stoics</a>
-                    <a href="canon-daoism.html">Daoist Texts</a>
-                    <a href="canon-buddhism.html">Buddhist Suttas</a>
-                    <a href="canon-jewish-wisdom.html">Jewish Wisdom</a>
-                    <a href="canon-mystics.html">Mystic Voices</a>
-                    <a href="canon-fragments.html">Ancient Fragments</a>
-                </div>
-
-                <a href="canon-poetry.html" class="canon-card">
-                    <h3>Poetry</h3>
-                    <p>Poetry does what philosophy cannot: it bypasses the arguing mind and lands in the body. These poems enact Arbora's values rather than merely describing them.</p>
-                    <div class="canon-preview">Basho · Mary Oliver · Wendell Berry · Gary Snyder · Robinson Jeffers · Yehuda Amichai · Kabir</div>
-                </a>
-
-                <a href="canon-prayers.html" class="canon-card">
-                    <h3>Prayers &amp; Invocations</h3>
-                    <p>Adapted from existing traditions — Jewish brachot, Buddhist chants, indigenous prayers — stripped of theistic framing. The form is a gift; the words are yours to shape.</p>
-                    <div class="canon-preview">Morning · Meals · Seasonal · Community Gathering · Ancestor Remembrance · Wilderness</div>
-                </a>
-
-                <a href="canon-ancestral.html" class="canon-card">
-                    <h3>Ancestral &amp; Historical Texts</h3>
-                    <p>Exile, survival, cultural persistence, and the long memory of peoples who endured. Ancestry is not abstract — it is particular: specific names, towns, crossings.</p>
-                    <div class="canon-preview">Simon Dubnow · Primo Levi · Yehuda Amichai · S. Ansky · Frederick Douglass · Czeslaw Milosz</div>
-                </a>
-
-                <a href="canon-science.html" class="canon-card">
-                    <h3>Scientific &amp; Natural History</h3>
-                    <p>Science, practiced with attention and humility, is a form of revelation. Empirical fact rendered as sacred story — scripture for those who find the universe more astonishing the more precisely they look.</p>
-                    <div class="canon-preview">Suzanne Simard · Peter Wohlleben · John McPhee · Stefano Mancuso · Charles Darwin · Rachel Carson</div>
-                </a>
-
-                <a href="canon-companions.html" class="canon-card">
-                    <h3>Contemporary Companions</h3>
-                    <p>Modern works that reach toward the same truths — in a contemporary register. They are the canopy, not the roots. They belong here because they are unusually good.</p>
-                    <div class="canon-preview">Kimmerer · Taleb · Harris · Pirsig · McPhee · Muir · Diamond · Davis · Mitchell · Postman</div>
-                </a>
-
-                <a href="canon-upanishads.html" class="canon-card">
-                    <h3>The Upanishads &amp; Hindu Philosophy</h3>
-                    <p>The oldest philosophical inquiry into the nature of self and cosmos — where the question "Who am I?" first became inseparable from "What is all of this?"</p>
-                    <div class="canon-preview">Chandogya · Brihadaranyaka · Isha · Kena · Katha · Mundaka · Bhagavad Gita · Shankara</div>
-                </a>
-
-            </div>
-        </div>
-
-    </div>
-
-</Base>
+    <p>The primary sources of Arbora are ancient: Stoic philosophy, Buddhist suttas, the Tao Te Ching, Jewish wisdom literature, Sufi poetry, the Upanishads, Ecclesiastes, indigenous cosmologies. These traditions are the trunk. Contemporary nature writing and science appear later in this canon as companions — modern voices that reach toward the same truths.</p>
+    <Fragment slot="doors">
+        {doors.map(({ id, data: { heading, subtitle, about, holds } }) => (
+            <Door to={`canon-${id}`} heading={heading} line={about ? undefined : subtitle} about={about} holds={holds} />
+        ))}
+    </Fragment>
+</PaintedLayout>

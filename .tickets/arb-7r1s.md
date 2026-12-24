@@ -17,3 +17,7 @@ Every page requests Source Sans 3, which no rule uses since --font-ui became EB 
 
 No unused family is requested, fonts ship from the site, and the offline e2e spec renders with the real fonts.
 
+
+## Note 2026-12-24T05:35:49Z
+
+2026-12-23: Source Sans 3 and Source Code Pro are no longer requested. Self-hosting the remaining fonts is what is left.

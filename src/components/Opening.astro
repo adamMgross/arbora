@@ -1,0 +1,39 @@
+---
+import type { Painting } from '../lib/paintings';
+
+interface Props {
+  painting: Painting;
+  heading: string;
+  line?: string | undefined;
+}
+
+const { painting, heading, line } = Astro.props;
+const { picture, focus } = painting;
+const ratio = picture.width / picture.height;
+---
+
+<div class="opening is-inside" data-opening style={`--ratio:${ratio.toFixed(4)};--focus:${focus}`}>
+    <div class="opening-stage">
+        <img
+            src={picture.src}
+            srcset={picture.srcset}
+            sizes={`(max-width: 700px) max(100vw, ${Math.round(ratio * 100)}vh), 700px`}
+            width={picture.width}
+            height={picture.height}
+            alt={picture.alt}
+            decoding="async"
+            fetchpriority="high"
+        >
+    </div>
+    <div class="opening-title" aria-hidden="true">
+        <p class="opening-name">{heading}</p>
+        {line && <p>{line}</p>}
+    </div>
+    <article class="opening-page prose" id="main">
+        <h1>{heading}</h1>
+        {line && <p class="opening-line">{line}</p>}
+        <slot />
+        <p class="credit">Picture: <a href={picture.source} target="_blank" rel="noopener">{picture.title}, {picture.artist}, {picture.year}</a></p>
+    </article>
+    <slot name="doors" />
+</div>

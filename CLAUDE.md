@@ -44,6 +44,7 @@ Breaking one of these is a defect, not a tradeoff.
 - A restructuring commit passes `npm run parity` against the previous version with zero differences. A behavior change is its own commit, and the parity run then shows only the intended differences.
 - Every page keeps its path on the current origin (`docs/decisions/0002`).
 - Content moves verbatim. Rewording, deduplicating, or normalizing a quotation is a separate commit. Where two copies disagree the canon's wording stands, checked against its source (`docs/decisions/0018`).
+- Every page but the three decks opens inside a painting recorded in `src/content/paintings.yml`, and its colors come from that painting (`docs/decisions/0020`).
 - Facts have one home. Adding a quotation, invocation, principle, or Today reading means editing a content file, not markup.
 - Content goes in YAML values and `.mdx`, never `.md`, so the prose hook does not reject its em dashes.
 - `src/styles/index.css` is the only importer of stylesheets and no CSS uses `@layer` (`docs/decisions/0005`).
@@ -52,8 +53,10 @@ Breaking one of these is a defect, not a tradeoff.
 ## Recipes
 
 - **Add a quotation:** find its source first, then append `{id, text, attribution, checked}` to `src/content/passages/<page>.yml`. The id is the page and the opening words, and `checked` is the page you read it on. Say so in the attribution when it is adapted or abridged. Add `cite`, the full credit, if it will also be shown away from its page. Then add `<Passage id="..." />` where it belongs in `src/content/canon/<page>.mdx`. Text uses `*em*` for italics, `[text](url)` for links, and newlines for verse breaks.
-- **Add a canon page:** create `src/content/canon/<id>.mdx` with the frontmatter in `src/content.config.ts`. It is served at `canon-<id>.html`, so add its link to `canon.astro`. `npm run verify:dist` fails if the sitemap and the pages disagree.
-- **Add a portion:** append an entry to `src/content/portions.yml` with the window (1 to 72), two passages from different traditions, a ground and ink color taken from the print, and `focus`, the horizontal percent of the picture to stand in. Run `npm run art:fetch stage`, commit the master, and look at `today.html#window-<n>` at phone size.
+- **Add a canon page:** create `src/content/canon/<id>.mdx` with the frontmatter in `src/content.config.ts`. It is served at `canon-<id>.html`. Give it a place in `ORDER` in `src/lib/canon.ts` and a painting named `canon-<id>`. The build stops without either.
+- **Add a chapter** (a principle, season, rite, or story): create `src/content/chapters/<page>-<name>.mdx`, list it under `chapters` in `src/content/pages/<page>.mdx`, and give it a painting. It is served at `<page>-<name>.html`.
+- **Add a painting:** append a record to `src/content/paintings.yml` whose id is the page's file name, with a Commons source, `ground` and `ink` taken from the picture, and `focus`, the horizontal percent to stand in. Run `npm run art:fetch paintings`, commit the master, and look at the page at phone size. `tests/unit/paintings.test.ts` checks the contrast and that no picture hangs twice.
+- **Add a portion:** append an entry to `src/content/portions.yml` with the window (1 to 72), and two passages from different traditions. The print and its colors are already in `decks/year.yml`. Look at `today.html#window-<n>` at phone size.
 - **Add a printed sheet:** append an entry to `src/content/sheets.yml` and link `<id>.pdf` from Rituals. The build stops if a panel overflows.
 - **Add a Today reading:** add a passage id to `readings` in `src/content/today.yml`. Readings show only in windows with no portion. The pick is `dayOfYear % length`, so adding or removing one changes which reading every day maps to.
 - **Add a styled component:** put its CSS beside it and add one `@import` line to `src/styles/index.css` in cascade order.

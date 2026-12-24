@@ -3,11 +3,8 @@
   position: relative;
   overflow: hidden;
   min-width: 0;
-  min-height: 420px;
-  margin: var(--space-md) 0 var(--space-lg);
-  padding: clamp(16px, 3vw, 28px);
-  border-radius: 20px 10px 24px 8px;
-  box-shadow: var(--shadow-lifted);
+  min-height: 100svh;
+  padding: 5.25rem max(16px, (100vw - 720px) / 2) 28px;
   color: var(--st-fg);
   font-family: var(--font-body);
   font-size: 1rem;
@@ -450,7 +447,6 @@
   --art-north-2: #101f18;
   --art-north-3: #182d22;
   background: var(--st-bg);
-  min-height: 620px;
 }
 
 .deck-wood .wood-bg {
@@ -591,7 +587,6 @@
   --art-day-ink: #1c2a5a;
   --art-day-sky: #9fb6d9;
   background: linear-gradient(170deg, #141f5c, #0a1033);
-  min-height: 640px;
 }
 
 .deck-sky .bk-title {
@@ -894,6 +889,17 @@
   margin-top: 10px;
 }
 
+.deck-body main {
+  position: relative;
+}
+
+.deck-name {
+  position: absolute;
+  inset: 1.4rem 5rem auto 1rem;
+  z-index: 3;
+  font-size: 2.1rem;
+}
+
 .deck-backs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -922,13 +928,12 @@
   font-family: var(--font-display);
   font-size: 1.3rem;
   font-weight: 500;
-  color: var(--bark);
 }
 
 .deck-link-line {
   font-size: 0.9rem;
   line-height: 1.5;
-  color: var(--heartwood);
+  opacity: 0.78;
 }
 
 .deck-link.back-wood {
@@ -971,11 +976,6 @@
 }
 
 @media (max-width: 640px) {
-  .deck {
-    margin-inline: calc(-1 * var(--space-sm));
-    border-radius: 0;
-  }
-
   .deck-wood .trip.spread {
     grid-template-columns: none;
     grid-auto-flow: column;

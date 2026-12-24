@@ -23,7 +23,7 @@ export default defineConfig({
     { name: 'e2e', testIgnore: /(phone|today)\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
     {
       name: 'phone',
-      testMatch: /(decks|phone|today)\.spec\.ts/,
+      testMatch: /(decks|opening|phone|today)\.spec\.ts/,
       use: { ...devices['iPhone 15'], browserName: 'chromium' },
     },
   ],

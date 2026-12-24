@@ -1,0 +1,97 @@
+import { resolve } from 'node:path';
+import { listPages } from '../parity/site.mjs';
+import { picture, wholeAt } from './opening';
+import { expect, test } from './test';
+
+const pages: string[] = listPages(resolve(process.env.E2E_DIR ?? 'dist'));
+const DECKS = ['wood.html', 'sky.html', 'year.html'];
+const phoneOnly = () => test.skip(test.info().project.name !== 'phone', 'the painting fills only a phone');
+
+for (const path of ['index.html', 'principles.html', 'cosmology-tao.html', 'canon-stoics.html'])
+  test(`${path} opens inside its painting, then shows all of it`, async ({ page }) => {
+    phoneOnly();
+    await page.goto(path);
+    const filled = await picture(page);
+    expect(filled.left).toBeLessThanOrEqual(0);
+    expect(filled.right).toBeGreaterThanOrEqual(filled.width);
+    expect(filled.bottom - filled.top).toBeCloseTo(filled.stage, 0);
+    await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), await wholeAt(page));
+    await expect
+      .poll(async () => {
+        const { left, right, width, bottom, text } = await picture(page);
+        return Math.max(Math.abs(left), Math.abs(right - width), Math.abs(bottom - text));
+      })
+      .toBeLessThan(1);
+  });
+
+for (const part of [0, 1, 2, 3])
+  test(`every page but the decks has a painting that loads, and none scrolls sideways on the smallest phone, quarter ${part + 1}`, async ({
+    page,
+  }) => {
+    phoneOnly();
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 320, height: 568 });
+    const wrong: string[] = [];
+    for (const path of pages.filter((_, at) => at % 4 === part)) {
+      await page.goto(path);
+      const { overflow, painted } = await page.evaluate(async () => {
+        const image = document.querySelector<HTMLImageElement>('.opening-stage img');
+        await image?.decode();
+        return {
+          overflow: document.documentElement.scrollWidth - innerWidth,
+          painted: image !== null && image.naturalWidth > 0 && image.alt !== '',
+        };
+      });
+      if (overflow > 0) wrong.push(`${path} scrolls sideways by ${overflow}`);
+      if (!painted && !DECKS.includes(path)) wrong.push(`${path} has no painting`);
+    }
+    expect(wrong).toEqual([]);
+  });
+
+test('a door opens its chapter, the end leads to the next, and back returns to the door', async ({ page }) => {
+  await page.goto('principles.html');
+  const door = page.locator('.door', { hasText: 'Dwell in Deep Time' });
+  await door.scrollIntoViewIfNeeded();
+  await door.click();
+  await expect(page.locator('h1')).toHaveText('Dwell in Deep Time');
+  await expect(page.locator('.door')).toHaveCount(1);
+  await page.locator('.door').click();
+  await expect(page.locator('h1')).toHaveText('Seek Clarity Through Practice');
+  await page.goBack();
+  await page.goBack();
+  await expect(page.locator('h1')).toHaveText('The Eight Principles');
+  await expect(door).toBeInViewport();
+});
+
+test('a link to a principle on the old long page lands on its door', async ({ page }) => {
+  await page.goto('principles.html#principle-5');
+  await expect(page.locator('.door', { hasText: 'Remember Your Ancestors' })).toBeInViewport({ ratio: 0.6 });
+});
+
+test('a link to a voice in the canon lands on that voice', async ({ page }) => {
+  await page.goto('canon-stoics.html#seneca');
+  await expect(page.locator('#seneca')).toBeInViewport();
+});
+
+test('home names the current window and leads into Today', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-23T21:00:00-08:00'));
+  await page.goto('index.html');
+  await expect(page.locator('h1')).toHaveText('Arbora');
+  await page.getByRole('link', { name: 'The longest night' }).click();
+  await expect(page.locator('h1')).toHaveText('The longest night');
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('a chapter and the home page still show their words', async ({ page }) => {
+    for (const [path, words] of [
+      ['rituals-winter.html', 'Light candles on the darkest evenings'],
+      ['index.html', 'The canon is never closed'],
+    ] as const) {
+      await page.goto(path);
+      await expect(page.locator('#main').getByText(words)).toBeVisible();
+      await expect(page.locator('.door').first()).toBeVisible();
+    }
+  });
+});

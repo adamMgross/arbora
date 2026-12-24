@@ -21,3 +21,4 @@
 | 0017 | Today opens inside the window's painting, with one text and one answer | accepted |
 | 0018 | Every quotation in the canon names a source that was checked | accepted |
 | 0019 | Printed sheets are PDFs built with the site | accepted |
+| 0020 | A painting opens every page, and long pages open one chapter at a time | accepted |

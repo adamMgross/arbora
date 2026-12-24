@@ -14,8 +14,6 @@ html {
 
 body {
   font-family: var(--font-body);
-  color: var(--bark);
-  background-color: var(--cream);
   line-height: 1.7;
   overflow-x: hidden;
 }
@@ -25,38 +23,8 @@ body {
   color: var(--bark);
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.9s var(--ease-organic),
-    transform 0.9s var(--ease-organic);
-}
-
-.reveal.revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 @media (max-width: 640px) {
   html {
     font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  body {
-    -webkit-font-smoothing: auto;
-  }
-
-  ::selection {
-    background: rgba(138, 154, 123, 0.35);
-    color: var(--bark);
-  }
-
-  /* Images / SVGs in dark mode */
-  img,
-  svg:not(.hero-geometry):not(.hero-tree) {
-    opacity: 0.9;
   }
 }

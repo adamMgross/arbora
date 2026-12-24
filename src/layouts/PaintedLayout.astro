@@ -1,0 +1,22 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Opening from '../components/Opening.astro';
+import { painting } from '../lib/paintings';
+import Base from './Base.astro';
+
+interface Props extends Omit<ComponentProps<typeof Base>, 'colors'> {
+  id: string;
+  heading: string;
+  line?: string | undefined;
+}
+
+const { id, heading, line, ...base } = Astro.props;
+const shown = await painting(id);
+---
+
+<Base {...base} colors={shown}>
+    <Opening painting={shown} heading={heading} line={line}>
+        <slot />
+        <Fragment slot="doors"><slot name="doors" /></Fragment>
+    </Opening>
+</Base>

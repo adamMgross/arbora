@@ -13,6 +13,6 @@ const { label, text } = entry.data;
 ---
 
 <div class="invocation">
-    <strong>{label}</strong><br>
-    <em set:html={inline(text)} />
+    <p class="opening-line">{label}</p>
+    <p class="invocation-words" set:html={inline(text)} />
 </div>

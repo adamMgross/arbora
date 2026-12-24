@@ -3,11 +3,15 @@ import { canonHref } from './canon';
 import { routes } from './routes';
 
 export async function allPageHrefs(): Promise<string[]> {
-  const [canon, pages] = await Promise.all([getCollection('canon'), getCollection('pages')]);
+  const [canon, pages, chapters] = await Promise.all([
+    getCollection('canon'),
+    getCollection('pages'),
+    getCollection('chapters'),
+  ]);
   return [
     routes.home.href,
     routes.today.href,
-    ...pages.map((page) => `${page.id}.html`),
+    ...[...pages, ...chapters].map(({ id }) => `${id}.html`),
     routes.canon.href,
     ...canon.map((entry) => canonHref(entry.id)),
     routes.tree.href,

@@ -1,16 +1,8 @@
 ---
-import { navLinks } from '../lib/routes';
+import { routes } from '../lib/routes';
 ---
 
 <footer class="site-footer">
-    <slot name="roots" />
-    <div class="container narrow">
-        <p class="footer-mark">Arbora</p>
-        <nav class="footer-nav">
-            {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
-        </nav>
-        <div class="footer-divider"></div>
-        <p class="footer-text">A living document. The canon is never closed.</p>
-        <slot name="colophon" />
-    </div>
+    <p><a class="footer-mark" href={routes.home.href}>{routes.home.label}</a></p>
+    <p>A living document. The canon is never closed.</p>
 </footer>

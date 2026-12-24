@@ -1,20 +1,24 @@
 ---
-import TreeDiagram from '../components/TreeDiagram.astro';
-import ProseLayout from '../layouts/ProseLayout.astro';
+import SiteTree from '../components/SiteTree.astro';
+import PaintedLayout from '../layouts/PaintedLayout.astro';
+
+const title = 'The Tree — Arbora';
+const description =
+  'The full structure of Arbora — a data structure and a symbol, mapping the branches of this tradition.';
 ---
 
-<ProseLayout
-  title="The Tree — Arbora"
-  description="The full structure of Arbora — a data structure and a symbol, mapping the branches of this tradition."
-  ogTitle="The Tree — Arbora"
-  ogDescription="The full structure of Arbora — a data structure and a symbol, mapping the branches of this tradition."
-  fontsHref={"https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Source+Code+Pro:wght@300;400&display=swap"}
+<PaintedLayout
+  id="tree"
   heading="The Tree"
-  subtitle={"The full structure of Arbora — a data structure & a symbol"}
+  line="The full structure of Arbora — a data structure & a symbol"
+  title={title}
+  ogTitle={title}
+  description={description}
+  ogDescription={description}
 >
-            <p>Arbora is organized as a tree—both because trees are what we revere, and because a tree structure allows engagement at any depth. You can stay at the root (core values), explore a branch (cosmology, principles, practices), or follow a twig to its leaf (a specific prayer, a specific story, a specific practice for a Tuesday morning in winter).</p>
+    <p>Arbora is organized as a tree—both because trees are what we revere, and because a tree structure allows engagement at any depth. You can stay at the root (core values), explore a branch (cosmology, principles, practices), or follow a twig to its leaf (a specific prayer, a specific story, a specific practice for a Tuesday morning in winter).</p>
 
-            <p>The tree grows. New branches appear. Old ones are pruned or grafted. The structure is alive.</p>
+    <p>The tree grows. New branches appear. Old ones are pruned or grafted. The structure is alive.</p>
 
-            <TreeDiagram />
-</ProseLayout>
+    <SiteTree />
+</PaintedLayout>

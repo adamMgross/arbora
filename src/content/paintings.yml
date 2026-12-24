@@ -1,0 +1,539 @@
+- id: principles
+  title: 'Wanderer above the Sea of Fog'
+  artist: 'Caspar David Friedrich'
+  year: 'c. 1817'
+  source: 'https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_Sea_of_Fog.jpeg'
+  license: public domain
+  alt: 'A man in a dark coat stands on a crag, his back to us, looking over a sea of fog.'
+  ground: '#27221d'
+  ink: '#f5e9dc'
+  focus: 50
+- id: principles-web-of-life
+  title: 'The Snake Charmer'
+  artist: 'Henri Rousseau'
+  year: '1907'
+  source: 'https://commons.wikimedia.org/wiki/File:HENRI_ROUSSEAU_-_La_Encantadora_de_Serpientes_(Museo_de_Orsay,_Par%C3%ADs,_1907._%C3%93leo_sobre_lienzo,_169_x_189.5_cm).jpg'
+  license: public domain
+  alt: 'A dark figure plays a flute at the edge of a moonlit jungle river, and snakes and birds come to listen.'
+  ground: '#222514'
+  ink: '#eaeddd'
+  focus: 25
+- id: principles-deep-time
+  title: 'The Watzmann'
+  artist: 'Caspar David Friedrich'
+  year: '1824–1825'
+  source: 'https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_The_Watzmann_(1824-25).jpg'
+  license: public domain
+  alt: 'Bare rock and dark hills rise step by step to a white mountain.'
+  ground: '#232228'
+  ink: '#ede8f8'
+  focus: 55
+- id: principles-clarity
+  title: 'The Monk by the Sea'
+  artist: 'Caspar David Friedrich'
+  year: '1808–1810'
+  source: 'https://commons.wikimedia.org/wiki/File:Friedrich,_Caspar_David_-_M%C3%B6nch_am_Meer_-_Alte_Nationalgalerie_in_Berlin.jpg'
+  license: public domain
+  alt: 'One small monk stands on a pale shore under an immense sky.'
+  ground: '#1f2329'
+  ink: '#e2ecfa'
+  focus: 32
+- id: principles-reciprocity
+  title: 'The Gleaners'
+  artist: 'Jean-François Millet'
+  year: '1857'
+  source: 'https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Des_glaneuses.jpg'
+  license: public domain
+  alt: 'Three women bend to gather the grain left behind after the harvest.'
+  ground: '#2a2118'
+  ink: '#f6e8dc'
+  focus: 35
+- id: principles-ancestors
+  title: 'Funeral Day in Jølster'
+  artist: 'Nikolai Astrup'
+  year: 'c. 1908'
+  source: 'https://commons.wikimedia.org/wiki/File:Begravelse_i_J%C3%B8lster.jpg'
+  license: public domain
+  alt: 'A small line of mourners crosses a green valley beneath the mountains.'
+  ground: '#e6e8d0'
+  ink: '#25290f'
+  focus: 60
+- id: principles-bread
+  title: 'The Harvesters'
+  artist: 'Pieter Bruegel the Elder'
+  year: '1565'
+  source: 'https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder-_The_Harvesters_-_Google_Art_Project.jpg'
+  license: public domain
+  alt: 'Field workers share bread and pears beneath a tree while others cut the wheat.'
+  ground: '#e9d3a0'
+  ink: '#33240a'
+  focus: 70
+- id: principles-search
+  title: 'A Philosopher Lecturing on the Orrery'
+  artist: 'Joseph Wright of Derby'
+  year: 'c. 1766'
+  source: 'https://commons.wikimedia.org/wiki/File:Wright_of_Derby,_The_Orrery.jpg'
+  license: public domain
+  alt: 'Faces lit by one hidden lamp lean in around a model of the planets.'
+  ground: '#282121'
+  ink: '#fae6e7'
+  focus: 48
+- id: principles-unknowable
+  title: 'Starry Night Over the Rhône'
+  artist: 'Vincent van Gogh'
+  year: '1888'
+  source: 'https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg'
+  license: public domain
+  alt: 'Two people walk by a dark river full of reflected light, under the Great Bear.'
+  ground: '#1d251f'
+  ink: '#e1f0e4'
+  focus: 88
+- id: practices
+  title: 'The Milkmaid'
+  artist: 'Johannes Vermeer'
+  year: 'c. 1660'
+  source: 'https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg'
+  license: public domain
+  alt: 'A woman pours milk by a window, wholly attending to it.'
+  ground: '#1b2333'
+  ink: '#ece9e2'
+  focus: 45
+- id: practices-morning
+  title: 'Impression, Sunrise'
+  artist: 'Claude Monet'
+  year: '1872'
+  source: 'https://commons.wikimedia.org/wiki/File:Monet_-_Impression,_Sunrise.jpg'
+  license: public domain
+  alt: 'An orange sun comes up through mist over a harbor, and small boats go out.'
+  ground: '#e1e5d5'
+  ink: '#252915'
+  focus: 62
+- id: practices-movement
+  title: 'Midday in the Alps'
+  artist: 'Giovanni Segantini'
+  year: '1891'
+  source: 'https://commons.wikimedia.org/wiki/File:Segantini_-_Midday_in_the_Alps,_1891.jpg'
+  license: public domain
+  alt: 'A shepherdess in blue shades her eyes and looks out across a high meadow.'
+  ground: '#e1e7c9'
+  ink: '#252914'
+  focus: 33
+- id: practices-contemplation
+  title: 'The Buddha'
+  artist: 'Odilon Redon'
+  year: '1906–1907'
+  source: 'https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Buddha_-_Google_Art_Project.jpg'
+  license: public domain
+  alt: 'The Buddha stands with his eyes lowered beside a bare tree, among flowers.'
+  ground: '#eae2d1'
+  ink: '#2e2511'
+  focus: 0
+- id: practices-silence
+  title: 'Interior in Strandgade, Sunlight on the Floor'
+  artist: 'Vilhelm Hammershøi'
+  year: '1901'
+  source: 'https://commons.wikimedia.org/wiki/File:Vilhelm_Hammersh%C3%B8i_-_A_Room_in_the_Artist%27s_Home_in_Strandgade,_Copenhagen,_with_the_Artist%27s_Wife_-_Google_Art_Project.jpg'
+  license: public domain
+  alt: 'A quiet gray room, a woman seen from behind, and a square of sun on the floor.'
+  ground: '#292020'
+  ink: '#fae6e5'
+  focus: 35
+- id: practices-evening
+  title: 'Moonrise over the Sea'
+  artist: 'Caspar David Friedrich'
+  year: '1822'
+  source: 'https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Mondaufgang_am_Meer_(1822).jpg'
+  license: public domain
+  alt: 'Three people sit on a rock and watch the moon come up over returning ships.'
+  ground: '#301e13'
+  ink: '#f8e8de'
+  focus: 48
+- id: rituals
+  title: 'The Harvest Moon'
+  artist: 'Samuel Palmer'
+  year: 'c. 1833'
+  source: 'https://commons.wikimedia.org/wiki/File:Samuel_Palmer_-_The_Harvest_Moon_-_Google_Art_Project.jpg'
+  license: public domain
+  alt: 'Reapers work by the light of a low full moon.'
+  ground: '#321e09'
+  ink: '#f6e8dc'
+  focus: 30
+- id: rituals-spring
+  title: 'Spring in the Alps'
+  artist: 'Giovanni Segantini'
+  year: '1897'
+  source: 'https://commons.wikimedia.org/wiki/File:Spring_in_the_Alps_by_Giovanni_Segantini.jpg'
+  license: public domain
+  alt: 'A woman leads two horses from a new-plowed field beneath snowy peaks.'
+  ground: '#dee7d0'
+  ink: '#232916'
+  focus: 55
+- id: rituals-summer
+  title: 'Haymaking'
+  artist: 'Pieter Bruegel the Elder'
+  year: '1565'
+  source: 'https://commons.wikimedia.org/wiki/File:Die_Heuernte.jpg'
+  license: public domain
+  alt: 'Three women walk out with their rakes past carriers with baskets of fruit on their heads.'
+  ground: '#331c0c'
+  ink: '#f8e8de'
+  focus: 55
+- id: rituals-autumn
+  title: 'The Return of the Herd'
+  artist: 'Pieter Bruegel the Elder'
+  year: '1565'
+  source: 'https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_d._%C3%84.,_,_Kunsthistorisches_Museum_Wien,_Gem%C3%A4ldegalerie_-_Heimkehr_der_Herde_(Herbst)_-_GG_1018_-_Kunsthistorisches_Museum.jpg'
+  license: public domain
+  alt: 'Herders drive the cattle down from the high pasture as a storm comes in.'
+  ground: '#2a2210'
+  ink: '#f2eadb'
+  focus: 70
+- id: rituals-winter
+  title: 'The Hunters in the Snow'
+  artist: 'Pieter Bruegel the Elder'
+  year: '1565'
+  source: 'https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_(Winter)_-_Google_Art_Project.jpg'
+  license: public domain
+  alt: 'Hunters and their dogs come over a snowy hill above a village at play on the ice.'
+  ground: '#e9e3cf'
+  ink: '#2c2612'
+  focus: 22
+- id: rituals-gathering
+  title: 'The Peasant Wedding'
+  artist: 'Pieter Bruegel the Elder'
+  year: 'c. 1568'
+  source: 'https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Peasant_Wedding_-_Google_Art_Project.jpg'
+  license: public domain
+  alt: 'A barn full of guests at one long table, and bowls carried in on a door.'
+  ground: '#301f09'
+  ink: '#f5e9dc'
+  focus: 62
+- id: rituals-feasts
+  title: 'Midsummer Night Bonfire'
+  artist: 'Nikolai Astrup'
+  year: 'before 1928'
+  source: 'https://commons.wikimedia.org/wiki/File:Midsummer_Eve_Bonfires_by_Nikolai_Astrup_in_Lysverket_Museum_Bergen_2010_(cropped).jpg'
+  license: public domain
+  alt: 'People gather around a tall fire in a mountain valley on midsummer night.'
+  ground: '#22241d'
+  ink: '#e9eedd'
+  focus: 48
+- id: rituals-passages
+  title: 'Ave Maria Crossing the Lake'
+  artist: 'Giovanni Segantini'
+  year: '1886'
+  source: 'https://commons.wikimedia.org/wiki/File:Ave_Maria_crossing_the_Lake_-_Giovanni_Segantini.jpg'
+  license: public domain
+  alt: 'A man, a woman and a child cross still water in a boat full of sheep, stopping to pray.'
+  ground: '#e6e3d4'
+  ink: '#2b2712'
+  focus: 50
+- id: rituals-pilgrimage
+  title: 'Morning in the Riesengebirge'
+  artist: 'Caspar David Friedrich'
+  year: '1810–1811'
+  source: 'https://commons.wikimedia.org/wiki/File:Friedrich,_Caspar_David_-_Morgen_im_Riesengebirge.jpg'
+  license: public domain
+  alt: 'A woman helps a man up to the cross on the last rock, above range after range of misty hills.'
+  trim: { top: 2.2, right: 1.7, bottom: 2.6, left: 1.7 }
+  ground: '#321d0a'
+  ink: '#f7e8dd'
+  focus: 68
+- id: cosmology
+  title: 'Aurora Borealis'
+  artist: 'Frederic Edwin Church'
+  year: '1865'
+  source: 'https://commons.wikimedia.org/wiki/File:Frederic_Edwin_Church_-_Aurora_Borealis_-_Google_Art_Project.jpg'
+  license: public domain
+  alt: 'Red and green light arches over a ship held in the ice.'
+  ground: '#12211f'
+  ink: '#e2eee9'
+  focus: 18
+- id: cosmology-indras-net
+  title: 'Mandala of Jnanadakini'
+  artist: 'Unknown artist, Tibet'
+  year: 'late 14th century'
+  source: 'https://commons.wikimedia.org/wiki/File:Anonymous_-_Mandala_of_Jnanadakini_-_1987.16_-_Metropolitan_Museum_of_Art.jpg'
+  license: public domain
+  alt: 'A square palace within rings of fire and lotus, a deity at the center of every part.'
+  trim: { top: 0.8, right: 1, bottom: 0.8, left: 1 }
+  ground: '#3b1613'
+  ink: '#f8e7da'
+  focus: 50
+- id: cosmology-tao
+  title: 'Scholar Viewing a Waterfall'
+  artist: 'Ma Yuan'
+  year: 'c. 1190–1225'
+  source: 'https://commons.wikimedia.org/wiki/File:Ma_Yuan_-_Scholar_viewing_a_waterfall_-_1973.120.9_-_Metropolitan_Museum_of_Art.jpg'
+  license: public domain
+  alt: 'A scholar sits under a leaning pine and watches the water fall.'
+  trim: { top: 11.5, right: 11.5, bottom: 11.5, left: 18 }
+  ground: '#301f07'
+  ink: '#f5e9dc'
+  focus: 30
+- id: cosmology-sky-woman
+  title: 'The West Wind'
+  artist: 'Tom Thomson'
+  year: '1917'
+  source: 'https://commons.wikimedia.org/wiki/File:Tom_Thomson_-_The_West_Wind_-_Google_Art_Project.jpg'
+  license: public domain
+  alt: 'A pine bends over a windy northern lake.'
+  ground: '#2c2019'
+  ink: '#f8e7df'
+  focus: 75
+- id: cosmology-forest
+  title: 'El Rio de Luz (The River of Light)'
+  artist: 'Frederic Edwin Church'
+  year: '1877'
+  source: 'https://commons.wikimedia.org/wiki/File:El_Rio_de_Luz_(The_River_of_Light)_Frederic_Edwin_Church.jpg'
+  license: public domain
+  alt: 'Mist and early sun on a river in the South American forest.'
+  ground: '#2c1f1e'
+  ink: '#fae6e3'
+  focus: 70
+- id: cosmology-dreaming
+  title: 'Stony Rises, Lake Corangamite'
+  artist: 'Eugene von Guérard'
+  year: '1857'
+  source: 'https://commons.wikimedia.org/wiki/File:Eugene_von_GU%C3%89Rard_-_Stony_Rises,_Lake_Corangamite_-_Google_Art_Project.jpg'
+  license: public domain
+  alt: 'Aboriginal people return to camp among the rocks at sunset.'
+  ground: '#311e0a'
+  ink: '#f6e9dc'
+  focus: 30
+- id: cosmology-te-kore
+  title: 'Lake Wakatipu with Mount Earnslaw, Middle Island, New Zealand'
+  artist: 'Eugene von Guérard'
+  year: '1877–1879'
+  source: 'https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_von_Gu%C3%A9rard_-_Lake_Wakatipu_with_Mount_Earnslaw,_Middle_Island,_New_Zealand_-_Google_Art_Project.jpg'
+  license: public domain
+  alt: 'A small boat crosses a wide green lake ringed with mountains.'
+  ground: '#1e251d'
+  ink: '#e4efe1'
+  focus: 75
+- id: cosmology-yggdrasil
+  title: 'Yggdrasil, from the manuscript AM 738 4to'
+  artist: 'Unknown artist, Iceland'
+  year: '17th century'
+  source: 'https://commons.wikimedia.org/wiki/File:AM_738_4to_Yggdrasill.png'
+  license: public domain
+  alt: 'The world ash with an eagle in its crown and creatures along its trunk.'
+  ground: '#f6dfbe'
+  ink: '#302412'
+  focus: 50
+- id: cosmology-deep-time
+  title: 'Cotopaxi'
+  artist: 'Frederic Edwin Church'
+  year: '1862'
+  source: 'https://commons.wikimedia.org/wiki/File:Cotopaxi_church.jpg'
+  license: public domain
+  alt: 'A volcano darkens the sunrise over a lake and a deep gorge.'
+  ground: '#351b10'
+  ink: '#f9e7df'
+  focus: 62
+- id: cosmology-ein-sof
+  title: 'Light and Colour (Goethe''s Theory), the Morning after the Deluge, Moses Writing the Book of Genesis'
+  artist: 'J. M. W. Turner'
+  year: '1843'
+  source: 'https://commons.wikimedia.org/wiki/File:Unmatinapresledeluge.jpg'
+  license: public domain
+  alt: 'A great whirl of gold light, with Moses small and high within it, writing.'
+  ground: '#331c0c'
+  ink: '#f8e8de'
+  focus: 50
+- id: cosmology-breath
+  title: 'The Concourse of the Birds, from The Language of the Birds'
+  artist: 'Habiballah of Sava'
+  year: 'c. 1600'
+  source: 'https://commons.wikimedia.org/wiki/File:Mantiq_al-Tayr,_The_Language_of_the_Birds,_Farid_al-Din_Attar.jpg'
+  license: public domain
+  alt: 'The birds of the world gather by a stream to set out in search of their king.'
+  trim: { top: 24.2, right: 16.2, bottom: 22.5, left: 35.4 }
+  ground: '#f1e0cb'
+  ink: '#312412'
+  focus: 50
+- id: cosmology-book-of-creation
+  title: 'St. Francis in the Desert'
+  artist: 'Giovanni Bellini'
+  year: 'c. 1480'
+  source: 'https://commons.wikimedia.org/wiki/File:Giovanni_Bellini_-_Saint_Francis_in_the_Desert_-_Google_Art_Project.jpg'
+  license: public domain
+  alt: 'Francis steps out of his cell into morning light and opens his arms to it.'
+  ground: '#1f2718'
+  ink: '#edf0dd'
+  focus: 65
+- id: cosmology-reality
+  title: 'Moonlit Night on the Dnieper'
+  artist: 'Arkhip Kuindzhi'
+  year: '1880'
+  source: 'https://commons.wikimedia.org/wiki/File:Kuindzhi_Moonlit_night_on_the_Dnieper_1880_grm_x2.jpg'
+  license: public domain
+  alt: 'A green moon in a vast dark sky, and one bright bend of the river.'
+  ground: '#0f1610'
+  ink: '#e2ecdd'
+  focus: 45
+- id: canon
+  title: 'Oak Grove'
+  artist: 'Ivan Shishkin'
+  year: '1887'
+  source: 'https://commons.wikimedia.org/wiki/File:%D0%A8%D0%B8%D1%88%D0%BA%D0%B8%D0%BD_%D0%98._%D0%98._(1887)_%D0%94%D1%83%D0%B1%D0%BE%D0%B2%D0%B0%D1%8F_%D1%80%D0%BE%D1%89%D0%B0.jpg'
+  license: public domain
+  alt: 'Sunlight falls on old oaks and the clearing between them.'
+  ground: '#1f2512'
+  ink: '#eef0d9'
+  focus: 45
+- id: canon-philosophy
+  title: 'The School of Athens'
+  artist: 'Raphael'
+  year: '1509–1511'
+  source: 'https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg'
+  license: public domain
+  alt: 'Plato and Aristotle walk among the thinkers of the ancient world under high arches.'
+  ground: '#2d200c'
+  ink: '#f3eadb'
+  focus: 50
+- id: canon-stoics
+  title: 'Last Words of the Emperor Marcus Aurelius'
+  artist: 'Eugène Delacroix'
+  year: '1844'
+  source: 'https://commons.wikimedia.org/wiki/File:Lyon_1er_-_Mus%C3%A9e_des_Beaux-Arts_-_Salle_221_-_Derni%C3%A8res_paroles_de_l%27empereur_Marc_Aur%C3%A8le_(Eug%C3%A8ne_Delacroix).jpg'
+  license: CC0
+  alt: 'The dying emperor speaks to his friends and holds the arm of his son.'
+  ground: '#2a2117'
+  ink: '#f5e9dc'
+  focus: 62
+- id: canon-daoism
+  title: 'Walking on a Mountain Path in Spring'
+  artist: 'Ma Yuan'
+  year: 'c. 1190–1225'
+  source: 'https://commons.wikimedia.org/wiki/File:%E5%90%8D%E7%BB%98%E9%9B%86%E7%8F%8D%E5%86%8C_13_%E5%8D%97%E5%AE%8B_%E9%A9%AC%E8%BF%9C_%E5%B1%B1%E5%BE%84%E6%98%A5%E8%A1%8C.jpg'
+  license: public domain
+  alt: 'A scholar stops by a willow as two birds lift from the branch.'
+  trim: { top: 1.6, right: 4.8, bottom: 1.6, left: 1.4 }
+  ground: '#ebe0c4'
+  ink: '#33270f'
+  focus: 25
+- id: canon-buddhism
+  title: 'Shakyamuni under the Bodhi Tree'
+  artist: 'Unknown artist, China'
+  year: 'Ming dynasty, 1600s'
+  source: 'https://commons.wikimedia.org/wiki/File:China,_Ming_dynasty_-_Shakyamuni_under_the_Bodhi_Tree_-_1971.68_-_Cleveland_Museum_of_Art.tif'
+  license: CC0
+  alt: 'The Buddha sits in a red robe beneath the tree of his awakening.'
+  trim: { top: 2.7, right: 5.6, bottom: 3.5, left: 5.6 }
+  ground: '#f2dcae'
+  ink: '#3a1f0d'
+  focus: 50
+- id: canon-jewish-wisdom
+  title: 'Friday Evening'
+  artist: 'Isidor Kaufmann'
+  year: 'c. 1920'
+  source: 'https://commons.wikimedia.org/wiki/File:Isidor_Kaufmann_-_Friday_Evening_-_Google_Art_Project.jpg'
+  license: public domain
+  alt: 'A woman sits by a white table with the Sabbath candles lit.'
+  ground: '#f5e4d9'
+  ink: '#3a1c16'
+  focus: 35
+- id: canon-mystics
+  title: 'Dancing Dervishes, from a Divan of Hafiz'
+  artist: 'Attributed to Bihzad'
+  year: 'c. 1480'
+  source: 'https://commons.wikimedia.org/wiki/File:%22Dancing_Dervishes%22,_Folio_from_a_Divan_of_Hafiz_MET_DP231332.jpg'
+  license: CC0
+  alt: 'Dervishes turn and sway together in a garden while musicians play.'
+  trim: { top: 22.7, right: 8.9, bottom: 25.9, left: 37.2 }
+  ground: '#e9e2d9'
+  ink: '#312412'
+  focus: 50
+- id: canon-fragments
+  title: 'The Parthenon'
+  artist: 'Frederic Edwin Church'
+  year: '1871'
+  source: 'https://commons.wikimedia.org/wiki/File:Parthenon_(1871)_Frederic_Edwin_Church.jpg'
+  license: public domain
+  alt: 'The ruined temple stands in evening sun behind fallen stones.'
+  ground: '#2d200d'
+  ink: '#f4eadb'
+  focus: 68
+- id: canon-poetry
+  title: 'Landscape in Light Colors'
+  artist: 'Yosa Buson'
+  year: 'c. 1775'
+  source: 'https://commons.wikimedia.org/wiki/File:Yosa_Buson_-_Landscape_in_Light_Colors_-_2019.420.25_-_Metropolitan_Museum_of_Art.jpg'
+  license: public domain
+  alt: 'Crags, thin trees and mist, in ink and faint color on silk.'
+  trim: { top: 13.9, right: 3.3, bottom: 10.5, left: 3.8 }
+  ground: '#f5e0be'
+  ink: '#2f2412'
+  focus: 60
+- id: canon-upanishads
+  title: 'Villagers Around a Fire'
+  artist: 'Attributed to Nainsukh'
+  year: 'c. 1765–1775'
+  source: 'https://commons.wikimedia.org/wiki/File:Villagers_around_a_fire.jpg'
+  license: public domain
+  alt: 'People in white shawls sit close around a small fire on a dark night.'
+  trim: { top: 1.2, right: 2.2, bottom: 1.8, left: 2 }
+  ground: '#161514'
+  ink: '#f2eadb'
+  focus: 50
+- id: canon-prayers
+  title: 'The Angelus'
+  artist: 'Jean-François Millet'
+  year: '1857–1859'
+  source: 'https://commons.wikimedia.org/wiki/File:JEAN-FRAN%C3%87OIS_MILLET_-_El_%C3%81ngelus_(Museo_de_Orsay,_1857-1859._%C3%93leo_sobre_lienzo,_55.5_x_66_cm).jpg'
+  license: public domain
+  alt: 'Two farm workers stop in the field at dusk and bow their heads.'
+  ground: '#2b2017'
+  ink: '#f7e8dd'
+  focus: 62
+- id: canon-ancestral
+  title: 'Jews Praying in the Synagogue on Yom Kippur'
+  artist: 'Maurycy Gottlieb'
+  year: '1878'
+  source: 'https://commons.wikimedia.org/wiki/File:Maurycy_Gottlieb_-_Jews_Praying_in_the_Synagogue_on_Yom_Kippur.jpg'
+  license: public domain
+  alt: 'A crowded synagogue on the holiest day, generations standing together with the scroll.'
+  ground: '#321d0a'
+  ink: '#f7e8dd'
+  focus: 45
+- id: canon-science
+  title: 'Pomegranate with Blue Morpho, plate 9 of Metamorphosis Insectorum Surinamensium'
+  artist: 'Maria Sibylla Merian'
+  year: '1705'
+  source: 'https://commons.wikimedia.org/wiki/File:Plate_9,_Maria_Sibylla_Merian%27s_Metamorphosis_Insectorum_Surinamensium_(1730).tif'
+  license: public domain
+  alt: 'A blue butterfly, its caterpillar and a split pomegranate on one branch.'
+  ground: '#ebe2d0'
+  ink: '#2e2511'
+  focus: 40
+- id: canon-companions
+  title: 'The Jack Pine'
+  artist: 'Tom Thomson'
+  year: '1916–1917'
+  source: 'https://commons.wikimedia.org/wiki/File:Tom_Thomson_-_The_Jack_Pine_1916.jpg'
+  license: public domain
+  alt: 'A lone pine stands dark against an evening lake and sky.'
+  ground: '#321e09'
+  ink: '#f6e8dd'
+  focus: 45
+- id: tree
+  title: 'The Tree of Life, cartoon for the Stoclet Frieze'
+  artist: 'Gustav Klimt'
+  year: '1910–1911'
+  source: 'https://commons.wikimedia.org/wiki/File:Klimt_-_Nine_Cartoons_for_the_Stoclet_Frieze-_Part_4,_Part_of_the_tree_of_life_(1910-11).jpg'
+  license: public domain
+  alt: 'A golden tree whose branches all curl into spirals.'
+  ground: '#f0e2c1'
+  ink: '#2e2511'
+  focus: 50
+- id: oracles
+  title: 'Two Men Contemplating the Moon'
+  artist: 'Caspar David Friedrich'
+  year: '1819–1820'
+  source: 'https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Two_Men_Contemplating_the_Moon_-_Google_Art_Project.jpg'
+  license: public domain
+  alt: 'Two friends stop on a forest path to look at the moon.'
+  ground: '#311e11'
+  ink: '#f8e8de'
+  focus: 30

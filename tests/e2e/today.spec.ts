@@ -1,3 +1,4 @@
+import { picture, wholeAt } from './opening';
 import { expect, test, type Page } from './test';
 
 const LONGEST_NIGHT = new Date('2026-12-23T21:00:00-08:00');
@@ -8,30 +9,8 @@ const MAY_MORNING = new Date('2026-05-12T09:00:00-07:00');
 async function openToday(page: Page, at: Date, hash = '') {
   await page.clock.setFixedTime(at);
   await page.goto(`today.html${hash}`);
-  await page.locator('#day.is-ready').waitFor();
+  await page.locator('#day:not(.is-waiting)').waitFor();
 }
-
-const picture = (page: Page) =>
-  page.evaluate(() => {
-    const { left, right, top, bottom } = document.getElementById('day-picture')!.getBoundingClientRect();
-    const text = document.getElementById('main')!.getBoundingClientRect().top;
-    return {
-      left,
-      right,
-      top,
-      bottom,
-      text,
-      width: innerWidth,
-      stage: document.getElementById('day-stage')!.clientHeight,
-    };
-  });
-
-const wholeAt = (page: Page) =>
-  page.evaluate(() => {
-    const image = document.getElementById('day-picture') as HTMLImageElement;
-    const stage = document.getElementById('day-stage')!;
-    return stage.clientHeight - (stage.clientWidth * image.height) / image.width;
-  });
 
 test('the picture fills the screen, then draws back until all of it is showing', async ({ page }) => {
   await openToday(page, LONGEST_NIGHT);
@@ -70,14 +49,14 @@ test('everyone on the same day reads the same page, and the next window brings a
   await expect(page.locator('#text-words')).not.toHaveText(first);
 });
 
-test('a window with no pair yet shows its picture whole, with the reading for the day', async ({ page }) => {
+test('a window with no pair yet still opens inside its picture, with the reading for the day', async ({ page }) => {
   await openToday(page, MAY_MORNING);
   await expect(page.locator('h1')).toHaveText('May Gray settles on the coast');
   await expect(page.locator('#day-answer')).toBeHidden();
   await expect(page.locator('#text-words')).not.toBeEmpty();
-  const shown = await picture(page);
-  expect(shown.left).toBeCloseTo(0, 0);
-  expect(shown.right).toBeCloseTo(shown.width, 0);
+  const filled = await picture(page);
+  expect(filled.bottom - filled.top).toBeCloseTo(filled.stage, 0);
+  expect(filled.left).toBeLessThanOrEqual(0);
 });
 
 test('the morning brings an invocation, the evening a reflection, and the afternoon is left alone', async ({

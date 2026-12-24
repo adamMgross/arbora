@@ -1,0 +1,37 @@
+---
+import { colorStyle, painting } from '../lib/paintings';
+
+interface Props {
+  to: string;
+  heading: string;
+  line?: string | undefined;
+  about?: string | undefined;
+  holds?: string | undefined;
+  kicker?: string | undefined;
+  id?: string | undefined;
+}
+
+const { to, heading, line, about, holds, kicker, id } = Astro.props;
+const { picture, focus, ...colors } = await painting(to);
+---
+
+<a class="door painted" href={`${to}.html`} id={id} style={colorStyle(colors)}>
+    <img
+        src={picture.src}
+        srcset={picture.srcset}
+        sizes="(max-width: 700px) 67vw, 480px"
+        width={picture.width}
+        height={picture.height}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        style={`object-position:${focus}% 40%`}
+    >
+    <span class="door-words">
+        {kicker && <span class="door-line">{kicker}</span>}
+        <span class="door-name">{heading}</span>
+        {line && <span class="door-line">{line}</span>}
+        {about && <span class="door-about">{about}</span>}
+        {holds && <span class="door-line">{holds}</span>}
+    </span>
+</a>

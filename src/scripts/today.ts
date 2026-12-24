@@ -1,4 +1,3 @@
-import type { CardPicture } from '../lib/decks';
 import { dayOfYear, pickIndex } from '../lib/daily';
 import { greetingSeason, hourOf } from '../lib/hour';
 import { loadJournal, storeJournal, withEntry } from '../lib/journal';
@@ -7,7 +6,7 @@ import { isSaved, loadSaved, removeAt, storeSaved, toggleSaved, type SavedReadin
 import { dayView, windowFromHash, type TodayData, type Voice } from '../lib/today-view';
 import { YEAR_KEY, notesFor } from '../lib/year-notes';
 import { byId } from './dom';
-import { createStage } from './stage';
+import { createWindowStage } from './stage';
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text: string) {
   const el = document.createElement(tag);
@@ -23,18 +22,6 @@ function showVoice(prefix: string, voice: Voice) {
   link.hidden = !voice.href;
   if (voice.href) link.href = voice.href;
   link.textContent = voice.label ? `More from ${voice.label}` : '';
-}
-
-function showPicture(image: HTMLImageElement, picture: CardPicture, sizes: string) {
-  image.sizes = sizes;
-  image.srcset = picture.srcset;
-  image.src = picture.src;
-  image.width = picture.width;
-  image.height = picture.height;
-  image.alt = picture.alt;
-  const credit = byId<HTMLAnchorElement>('day-credit');
-  credit.href = picture.source;
-  credit.textContent = `${picture.title}, ${picture.artist}, ${picture.year}`;
 }
 
 function initSaved(current: () => SavedReading) {
@@ -86,8 +73,7 @@ export function initToday(): void {
   if (!page) return;
 
   const data = JSON.parse(byId('day-data').textContent ?? '') as TodayData;
-  const image = byId<HTMLImageElement>('day-picture');
-  const stage = createStage(page, byId('day-stage'), image);
+  const showWindow = createWindowStage(page);
   const now = new Date();
   const hour = hourOf(now, loadPlace(localStorage) ?? placeFromClock(now), data.terms);
   const day = dayOfYear(now);
@@ -107,26 +93,12 @@ export function initToday(): void {
 
   const show = () => {
     const window = shownWindow();
-    const { name, picture, portion, text } = view();
+    const { shown, portion, text } = view();
     const greeting = data.greetings[greetingSeason(window)];
-    for (const id of ['day-name', 'day-title-name']) byId(id).textContent = name;
+    for (const id of ['day-name', 'day-title-name']) byId(id).textContent = shown.name;
     for (const id of ['day-line', 'day-title-line'])
       byId(id).textContent = hour.fullMoon && window === hour.window ? `${greeting}\nThe moon is full.` : greeting;
-    const colors = document.body.style;
-    if (portion) {
-      colors.setProperty('--ground', portion.ground);
-      colors.setProperty('--ink', portion.ink);
-      document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = portion.ground;
-    } else {
-      colors.removeProperty('--ground');
-      colors.removeProperty('--ink');
-    }
-    showPicture(
-      image,
-      picture,
-      portion ? `(max-width: 700px) ${Math.round((picture.width / picture.height) * 100)}vh, 700px` : '100vw',
-    );
-    stage.show(portion && { ratio: picture.width / picture.height, focus: portion.focus });
+    showWindow(shown);
     showVoice('text', text);
     byId('day-answer').hidden = !portion;
     if (portion) {
@@ -135,7 +107,6 @@ export function initToday(): void {
     }
     showNotes(window, now, hour.window);
     refreshSaved();
-    page.classList.add('is-ready');
   };
 
   byId('day-write').addEventListener('submit', (event) => {
@@ -153,7 +124,7 @@ export function initToday(): void {
   send.addEventListener('click', () => {
     const url = new URL(`#window-${shownWindow() + 1}`, location.href).href;
     if (navigator.share) {
-      void navigator.share({ title: view().name, url }).catch(() => undefined);
+      void navigator.share({ title: view().shown.name, url }).catch(() => undefined);
       return;
     }
     void navigator.clipboard.writeText(url).then(() => {

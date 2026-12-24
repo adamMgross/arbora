@@ -13,18 +13,25 @@ export interface Voice {
 
 export interface Portion {
   window: number;
-  ground: string;
-  ink: string;
-  focus: number;
-  picture: CardPicture;
   text: Voice;
   answer: Voice;
 }
 
-export interface TodayData {
+export interface WindowView {
+  name: string;
+  picture: CardPicture;
+  ground: string;
+  ink: string;
+  focus: number;
+}
+
+export interface WindowData {
   terms: SolarTerm[];
+  windows: WindowView[];
+}
+
+export interface TodayData extends WindowData {
   greetings: Record<Season, string>;
-  windows: Array<{ name: string; picture: CardPicture }>;
   portions: Portion[];
   readings: Voice[];
   morning: string[];
@@ -32,8 +39,7 @@ export interface TodayData {
 }
 
 export interface DayView {
-  name: string;
-  picture: CardPicture;
+  shown: WindowView;
   portion: Portion | null;
   text: Voice;
 }
@@ -44,12 +50,10 @@ export const windowFromHash = (hash: string): number | null => {
 };
 
 export function dayView(data: TodayData, window: number, day: number): DayView {
-  const { name, picture } = data.windows[window]!;
   const portion = data.portions.find((p) => p.window === window) ?? null;
   return {
-    name,
+    shown: data.windows[window]!,
     portion,
-    picture: portion?.picture ?? picture,
     text: portion?.text ?? data.readings[day % data.readings.length]!,
   };
 }

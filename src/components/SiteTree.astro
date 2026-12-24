@@ -1,0 +1,46 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import { canonHref, labelOf } from '../lib/canon';
+import { routes } from '../lib/routes';
+
+const pages = await getCollection('pages');
+const canon = await getCollection('canon');
+
+async function leaves(id: string) {
+  const { chapters = [] } = pages.find((page) => page.id === id)!.data;
+  return Promise.all(
+    chapters
+      .flatMap((group) => group.open)
+      .map(async (ref) => {
+        const { data } = (await getEntry(ref))!;
+        const label = 'principle' in data ? (await getEntry(data.principle))!.data.title : data.heading;
+        return { label, href: `${ref.id}.html` };
+      }),
+  );
+}
+
+const branches = [
+  { ...routes.today, leaves: [] },
+  { ...routes.cosmology, leaves: await leaves('cosmology') },
+  { ...routes.principles, leaves: await leaves('principles') },
+  { ...routes.practices, leaves: await leaves('practices') },
+  { ...routes.rituals, leaves: await leaves('rituals') },
+  { ...routes.canon, leaves: canon.map((entry) => ({ label: labelOf(entry), href: canonHref(entry.id) })) },
+  {
+    ...routes.oracles,
+    leaves: ['wood', 'sky', 'year'].map((id) => ({
+      label: pages.find((page) => page.id === id)!.data.heading,
+      href: `${id}.html`,
+    })),
+  },
+];
+---
+
+<ul class="site-tree">
+    {branches.map(({ label, href, leaves }) => (
+        <li>
+            <a class="door-name" href={href}>{label}</a>
+            {leaves.length > 0 && <ul>{leaves.map((leaf) => <li><a href={leaf.href}>{leaf.label}</a></li>)}</ul>}
+        </li>
+    ))}
+</ul>

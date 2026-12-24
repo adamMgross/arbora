@@ -460,7 +460,7 @@ test.describe('the sky over where you are', () => {
 
 test.describe('the table from the rituals page', () => {
   test('the weekly gathering links to a table draw with the switch already set', async ({ page }) => {
-    await page.goto('rituals.html');
+    await page.goto('rituals-gathering.html');
     const link = page.locator('a[href="wood.html#table"]');
     await expect(link).toHaveText('Draw for the table');
     await page.clock.install({ time: SPRING_NIGHT });

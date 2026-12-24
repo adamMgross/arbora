@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canonPageProps, type CanonEntry } from '../../src/lib/canon';
+import { canonPageProps, inCanonOrder, type CanonEntry } from '../../src/lib/canon';
 
 const entry = (id: string, data: Partial<CanonEntry['data']> = {}): CanonEntry => ({
   id,
@@ -8,39 +8,53 @@ const entry = (id: string, data: Partial<CanonEntry['data']> = {}): CanonEntry =
 
 describe('canonPageProps', () => {
   const philosophy = entry('philosophy', { heading: 'Classical Philosophy & Sacred Texts' });
-  const stoics = entry('stoics', { parent: { id: 'philosophy' }, next: { id: 'fragments' } });
-  const fragments = entry('fragments', { label: 'Fragments', parent: { id: 'philosophy' }, prev: { id: 'stoics' } });
-  const all = [philosophy, stoics, fragments];
+  const stoics = entry('stoics', { parent: { id: 'philosophy' } });
+  const fragments = entry('fragments', { label: 'Fragments', parent: { id: 'philosophy' } });
+  const all = [fragments, philosophy, stoics];
 
   it('derives the page title and og title from the heading', () => {
-    const props = canonPageProps(stoics, all);
-    expect(props.title).toBe('Heading stoics — Arbora');
-    expect(props.ogTitle).toBe(props.title);
+    const { head } = canonPageProps(stoics, all);
+    expect(head.title).toBe('Heading stoics — Arbora');
+    expect(head.ogTitle).toBe(head.title);
   });
 
-  it('builds the breadcrumb through the parent and ends on an unlinked heading', () => {
-    expect(canonPageProps(stoics, all).trail).toEqual([
-      { label: 'Canon', href: 'canon.html' },
-      { label: 'Classical Philosophy & Sacred Texts', href: 'canon-philosophy.html' },
-      { label: 'Heading stoics' },
+  it('leads back to the page before, the parent, and the Canon, leaving out what is absent', () => {
+    const canon = { label: 'Canon', href: 'canon.html' };
+    const parent = { label: 'Classical Philosophy & Sacred Texts', href: 'canon-philosophy.html' };
+    expect(canonPageProps(fragments, all).back).toEqual([
+      { label: 'Heading stoics', href: 'canon-stoics.html' },
+      parent,
+      canon,
     ]);
+    expect(canonPageProps(stoics, all).back).toEqual([parent, canon]);
+    expect(canonPageProps(philosophy, all).back).toEqual([canon]);
   });
 
-  it('centers the pager on the parent, or on All Canon for a top-level entry', () => {
-    expect(canonPageProps(stoics, all).pager.center).toEqual({
-      label: 'Classical Philosophy & Sacred Texts',
-      href: 'canon-philosophy.html',
-    });
-    expect(canonPageProps(philosophy, all).pager.center).toEqual({ label: 'All Canon', href: 'canon.html' });
+  it('leads on to the next page by its short label, or nowhere at the end', () => {
+    expect(canonPageProps(stoics, all).next).toEqual({ label: 'Fragments', href: 'canon-fragments.html' });
+    expect(canonPageProps(fragments, all).next).toBeUndefined();
   });
 
-  it('uses the short label for pager links and leaves absent neighbors undefined', () => {
-    const { pager } = canonPageProps(stoics, all);
-    expect(pager.prev).toBeUndefined();
-    expect(pager.next).toEqual({ label: 'Fragments', href: 'canon-fragments.html' });
+  it('walks from the first page to the last without a gap', () => {
+    const seen = [canonPageProps(philosophy, all)];
+    for (let next = seen[0].next; next; next = seen.at(-1)!.next)
+      seen.push(
+        canonPageProps(
+          all.find(({ id }) => next!.href === `canon-${id}.html`)!,
+          all,
+        ),
+      );
+    expect(seen.map(({ id }) => id)).toEqual(['canon-philosophy', 'canon-stoics', 'canon-fragments']);
   });
 
-  it('throws when a reference points at an entry that does not exist', () => {
-    expect(() => canonPageProps(entry('a', { next: { id: 'missing' } }), [])).toThrow('missing');
+  it('throws when a parent does not exist', () => {
+    const orphan = entry('stoics', { parent: { id: 'missing' } });
+    expect(() => canonPageProps(orphan, [orphan])).toThrow('missing');
+  });
+});
+
+describe('inCanonOrder', () => {
+  it('refuses a page that has no place in the Canon', () => {
+    expect(() => inCanonOrder([entry('stoics'), entry('druids')])).toThrow('The Canon has no door to: druids');
   });
 });

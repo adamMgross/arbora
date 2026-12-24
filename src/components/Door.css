@@ -1,0 +1,75 @@
+.door,
+.doors-heading {
+  position: relative;
+  display: block;
+}
+
+.door {
+  scroll-margin-top: 1rem;
+  text-decoration: none;
+}
+
+.door img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.door::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 1;
+  background: linear-gradient(transparent 50%, var(--ground) 98%);
+}
+
+.door-words {
+  position: relative;
+  display: block;
+  max-width: 40rem;
+  margin: -3.5rem auto 0;
+  padding: 0 1.5rem 2.5rem;
+  text-shadow: 0 0 1.25rem var(--ground);
+}
+
+.door-name {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 500;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.door-words > span {
+  display: block;
+}
+
+.door-words > span + span {
+  margin-top: 0.5rem;
+}
+
+.door-line {
+  line-height: 1.4;
+  opacity: 0.78;
+}
+
+.door-about {
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.doors-heading {
+  padding: 3rem 1.5rem 1.5rem;
+  font-size: 1.9rem;
+  background: var(--ground);
+}
+
+@media (min-width: 701px) {
+  .door,
+  .doors-heading {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+}

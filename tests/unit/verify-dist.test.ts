@@ -22,7 +22,7 @@ const sitemap = (...hrefs: string[]) =>
 const worker = (...urls: string[]) => `const PRECACHE_URLS = ${JSON.stringify(urls)};`;
 const healthy = (): Record<string, string> => ({
   'index.html':
-    '<a href="today.html">t</a><link rel="stylesheet" href="/arbora/_astro/a.css"><a href="https://example.org">x</a><a href="#top">y</a>',
+    '<a href="today.html">t</a><link rel="stylesheet" href="/arbora/_astro/a.css"><a href="https://example.org">x</a><a id="top" href="#top">y</a>',
   'today.html': '<a href="index.html">home</a>',
   '_astro/a.css': 'a{}',
   'sitemap.xml': sitemap('index.html', 'today.html'),
@@ -72,5 +72,15 @@ describe('verifyDist', () => {
     expect(verifyDist(site(stale), '/arbora/')).toEqual(['sw.js precaches src/css/style.css, which was not built']);
     const { 'sw.js': _omitted, ...withoutWorker } = healthy();
     expect(verifyDist(site(withoutWorker), '/arbora/')).toEqual(['sw.js was not generated']);
+  });
+
+  it('reports a link to a place inside a page that is not there', () => {
+    const files = healthy();
+    files['index.html'] =
+      `${files['index.html']}<p id="here"><a href="#here">a</a><a href="#gone">b</a><a href="index.html#lost">c</a>`;
+    expect(verifyDist(site(files), '/arbora/')).toEqual([
+      'index.html: "#gone" points inside index.html at a place that does not exist',
+      'index.html: "index.html#lost" points inside index.html at a place that does not exist',
+    ]);
   });
 });

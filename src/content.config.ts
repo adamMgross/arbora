@@ -38,9 +38,6 @@ const portions = defineCollection({
   loader: yamlListLoader('src/content/portions.yml'),
   schema: z.strictObject({
     window: z.number().int().min(1).max(72),
-    ground: color,
-    ink: color,
-    focus: z.number().min(0).max(100),
     text: portionVoice,
     answer: portionVoice,
   }),
@@ -80,12 +77,12 @@ const canon = defineCollection({
     heading: z.string().min(1),
     label: z.string().min(1).optional(),
     subtitle: z.string().min(1),
+    about: z.string().min(1).optional(),
+    holds: z.string().min(1).optional(),
     description: z.string().min(1),
     ogDescription: z.string().min(1),
     toc: z.array(tocItem).optional(),
     parent: reference('canon').optional(),
-    prev: reference('canon').optional(),
-    next: reference('canon').optional(),
   }),
 });
 
@@ -98,8 +95,18 @@ const pages = defineCollection({
     ogTitle: z.string().min(1).optional(),
     description: z.string().min(1),
     ogDescription: z.string().min(1),
-    toc: z.array(tocItem).optional(),
+    chapters: z
+      .array(z.strictObject({ heading: z.string().min(1).optional(), open: z.array(reference('chapters')).min(1) }))
+      .optional(),
   }),
+});
+
+const chapters = defineCollection({
+  loader: glob({ pattern: '*.mdx', base: 'src/content/chapters' }),
+  schema: z.union([
+    z.strictObject({ principle: reference('principles') }),
+    z.strictObject({ heading: z.string().min(1), line: z.string().min(1).optional() }),
+  ]),
 });
 
 const hourText = z.union([z.string().min(1), z.strictObject({ invocation: reference('invocations') })]);
@@ -148,6 +155,13 @@ const deckPicture = z.strictObject({
       left: z.number().min(0).max(50).optional(),
     })
     .optional(),
+});
+
+const staging = { ground: color, ink: color, focus: z.number().min(0).max(100) };
+
+const paintings = defineCollection({
+  loader: yamlListLoader('src/content/paintings.yml'),
+  schema: deckPicture.extend(staging),
 });
 
 const woodCard = {
@@ -207,7 +221,7 @@ const year = defineCollection({
       .length(24),
     windows: z.array(z.string().min(1)).length(72),
     ko: z.array(z.string().min(1)).length(72),
-    pictures: z.array(deckPicture).length(72),
+    pictures: z.array(deckPicture.extend(staging)).length(72),
     seasons: z
       .array(
         z.strictObject({
@@ -224,11 +238,13 @@ const year = defineCollection({
 
 export const collections = {
   passages,
+  paintings,
   portions,
   sheets,
   invocations,
   canon,
   pages,
+  chapters,
   today,
   principles,
   wood,

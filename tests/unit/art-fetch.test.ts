@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { commonsTitle, cropRegion, stagePictures } from '../../scripts/art-fetch.mjs';
+import { commonsTitle, cropRegion, masterSize } from '../../scripts/art-fetch.mjs';
 
 describe('cropRegion', () => {
   it('keeps the whole picture when nothing is trimmed', () => {
@@ -33,13 +33,25 @@ describe('commonsTitle', () => {
   });
 });
 
-describe('stagePictures', () => {
-  it('fetches a large picture only for the windows that have a portion', () => {
-    const year = '- pictures:\n    - title: One\n    - title: Two\n    - title: Three\n';
-    const portions = '- id: a\n  window: 3\n- id: b\n  window: 1\n';
-    expect(stagePictures(year, portions)).toEqual([
-      { id: 'p01', picture: { title: 'One' } },
-      { id: 'p03', picture: { title: 'Three' } },
-    ]);
+describe('masterSize', () => {
+  const stage = { width: 2600, height: 1600, minWidth: 1200 };
+
+  it('fits a wide picture inside the limits', () => {
+    expect(masterSize({ width: 6000, height: 4000 }, stage)).toEqual({ width: 2400, height: 1600 });
+  });
+
+  it('keeps a tall picture wide enough to fill a phone, letting it run past the height limit', () => {
+    expect(masterSize({ width: 2529, height: 5000 }, stage)).toEqual({ width: 1200, height: 2372 });
+  });
+
+  it('never enlarges', () => {
+    expect(masterSize({ width: 750, height: 2329 }, stage)).toEqual({ width: 750, height: 2329 });
+  });
+
+  it('holds a card to its box when no least width is asked for', () => {
+    expect(masterSize({ width: 1000, height: 2400 }, { width: 1200, height: 1200 })).toEqual({
+      width: 500,
+      height: 1200,
+    });
   });
 });

@@ -3,18 +3,21 @@
 A static site built by Astro from validated content files. Facts live in YAML and MDX collections, components render them, a handful of typed browser modules add behavior, three lazily loaded scene modules draw the reflection decks, and a build step emits plain HTML, one stylesheet, one script plus one chunk per scene, and a generated service worker. Nginx serves the production build from the root of https://arbora.tailcf72eb.ts.net/.
 
 ```
- src/content/            canon/*.mdx  pages/*.mdx  passages/*.yml  invocations.yml
-                         principles.yml  today.yml  portions.yml  sheets.yml
+ src/content/            canon/*.mdx  pages/*.mdx  chapters/*.mdx  passages/*.yml
+                         paintings.yml  invocations.yml  principles.yml
+                         today.yml  portions.yml  sheets.yml
                          decks/{wood,sky,year}.yml
         |   src/content.config.ts: Zod schemas, yamlListLoader, reference() checks
         v
  src/lib/                routes.ts  canon.ts  pages.ts  sitemap.ts  hour.ts  stage.ts
         |                portions.ts  today-view.ts  sheet.ts  pictures.ts
+        |                chapters.ts  paintings.ts  windows.ts
         |                sky-math.ts  sky-dome.ts  year-windows.ts  journal.ts  wood-walk.ts
         |                (pure: values in, values out)
         v
- src/layouts + components   Base -> ProseLayout -> CanonLayout
-        |                   Passage Invocation Breadcrumb CanonNav CanonToc TreeDiagram decor/*
+ src/layouts + components   Base -> PaintedLayout (a painting opens the page)
+        |                        -> DeckLayout (a deck fills the screen)
+        |                   Opening Door Passage Invocation CanonToc SiteTree
         |                   Deck (renders <arbora-scene> with the deck's JSON)  DeckBacks
         v
  src/pages/              [slug].astro  index  today  tree  canon  [sheet].pdf.ts
@@ -24,7 +27,7 @@ A static site built by Astro from validated content files. Facts live in YAML an
  dist/                   *.html  _astro/<hash>.css  _astro/<hash>.js  _astro/{wood,sky,year}.<hash>.js
         ^                                          ^                  sw.js  manifest  icons
         |                                          |
- src/styles/index.css  <- 18 owner files    src/scripts/main.ts <- one module per concern
+ src/styles/index.css  <- one file per owner  src/scripts/main.ts <- one module per concern
  (one explicit import order)                 (reads src/lib, touches the DOM)
                                              src/scripts/scenes.ts -> import('../scenes/<deck>')
                                              src/scenes/<deck>/{art,index}.ts  (markup, drawing, behavior)
@@ -42,7 +45,9 @@ A static site built by Astro from validated content files. Facts live in YAML an
 | `src/content.config.ts` | The schema of each collection and the references between them. | Rendering. |
 | `src/lib/yaml-list-loader.ts` | Reading YAML lists from disk, rejecting duplicate ids. The only content-side file I/O. | What a passage or invocation is. |
 | `src/lib/routes.ts` | The named pages and the nav order. | Content. |
-| `src/lib/canon.ts` | Turning a canon entry into layout props: title, breadcrumb, pager, table of contents. | Astro. |
+| `src/lib/canon.ts` | The canon's one reading order, and turning an entry into page props: title, table of contents, the way back, the next door. | Astro. |
+| `src/lib/chapters.ts` | Which page opens each chapter and which chapter follows it. Rejects a chapter no page opens. | Astro. |
+| `src/lib/paintings.ts`, `windows.ts` | A page's painting and its two colors, and the 72 windows as Today and Home read them. | Markup. |
 | `src/lib/hour.ts` | The one clock: which window, season, and part of the day it is, and whether the moon is full. | The DOM, the clock (callers pass `Date` and a place). |
 | `src/lib/portions.ts`, `today-view.ts` | What makes a pair valid, and what Today shows for a window. | The DOM, drawing. |
 | `src/lib/stage.ts` | Where the opening picture sits at each scroll position. | The DOM. |
@@ -56,11 +61,11 @@ A static site built by Astro from validated content files. Facts live in YAML an
 | `src/lib/journal.ts` | The one storage shape every deck keeps, its tolerant parser, and the one-draw-a-day rule. | Which deck is writing. |
 | `src/lib/decks.ts` | The data contract between `Deck.astro` and the scenes, and the art enums the schemas validate against. | Rendering. |
 | `src/scenes/` | One directory per deck with `art.ts` (pure card faces, backs, and scenery as markup strings) and `index.ts` (markup and behavior, mounted with a clock, a random source, and a storage), plus the shared `motion.ts`, `book.ts`, and `env.ts`. | Astro, the content layer, and the other decks. |
-| `src/layouts/` | The page shell: head, nav, footer, page header, canon frame. | Where content comes from. |
+| `src/layouts/` | The page shell: head, nav, footer, and the two ways a page opens, a painting or a deck. | Where content comes from. |
 | `src/components/` | One piece of markup each, with a stylesheet of the same name where it has one. | Other components' internals. |
-| `src/pages/` | Routes. `[slug].astro` serves every canon and prose page. | Prose. |
+| `src/pages/` | Routes. `[slug].astro` serves every canon, prose, chapter, and deck page. | Prose. |
 | `src/scripts/` | Browser behavior, one file per concern, started in order by `main.ts`. `scenes.ts` defines `<arbora-scene>` and imports a scene module when the element nears the viewport. | Astro and the content layer. |
-| `src/styles/` | Global tokens, base, layout, prose, shell, motion, print, and page-level styles. | Components' private rules. |
+| `src/styles/` | Global tokens, base, opening, prose, shell, motion, print, and Today's styles. | Components' private rules. |
 | `integrations/` | Build-time work after Astro finishes: generating `sw.js`. | Page content. |
 | `tests/parity/` | Comparing a build to a prior version of the site. A refactoring tool. | The site's source. |
 
@@ -77,9 +82,9 @@ Typed values become wire format in four places: HTML (rendered by components), t
 | GitHub Actions | Runs `npm run ci` on pushes and pull requests | read-only repo token | test command verified locally | n/a |
 | servr on iMac | Deploys the Nginx container and exposes it through Tailscale Funnel | pushes to `main`, public HTTPS reads | public routes and assets verified 2026-12-15 | n/a |
 | Browser geolocation | The Sky's optional reading of the sky over the reader, asked only on a tap | browser permission | 2026-10-18, through Playwright's emulated geolocation | n/a |
-| Google Fonts | Cormorant Garamond, EB Garamond, Source Sans 3 loaded by the browser at runtime. The deck pages add Cormorant SC (Sky, Year) and IM Fell English (Wood) through a link `Deck.astro` renders | none | 2026-10-18, recorded in the parity HAR | SIL OFL |
+| Google Fonts | Cormorant Garamond, EB Garamond, loaded by the browser at runtime. The deck pages add Cormorant SC (Sky, Year) and IM Fell English (Wood) through a link `Deck.astro` renders | none | 2026-10-18, recorded in the parity HAR | SIL OFL |
 
-Source Sans 3 and the tree page's Source Code Pro are requested and unused (`arb-7r1s`).
+The fonts are not self-hosted yet, so a page read offline can fall back to Georgia (`arb-7r1s`).
 
 ## Storage
 
@@ -112,7 +117,7 @@ The three decks are the first scenes, and they set the shape (`docs/decisions/00
 - A scene is a custom element (`<arbora-scene data-scene="...">`) defined once in `src/scripts/scenes.ts`. When the element comes within 400 px of the viewport it imports its module from `src/scenes/<name>/index.ts` and calls `mount(root, env)`. Pages without a scene ship none of the scene code, and each scene is its own chunk.
 - A scene reads its content from the JSON script `Deck.astro` renders inside the element, and builds its own markup. Astro renders no deck markup beyond the element and a `<noscript>` line.
 - `env` carries the clock, the random source, the storage, and the location lookup. Nothing in a scene calls `new Date()`, `Math.random`, or `localStorage` directly, so the end-to-end tests install a clock and a seeded random.
-- Colors are CSS custom properties referenced with `var()` inside the SVG strings and defined per deck in `Deck.css`. Script never carries a color, and a color-scheme change re-resolves them without script.
+- Colors are CSS custom properties referenced with `var()` inside the SVG strings and defined per deck in `Deck.css`. Script never carries a color.
 - Motion respects `prefers-reduced-motion` through `src/scenes/motion.ts` (`wait`, `animate`, `reducedMotion`). CSS animations for the decks are switched off under the same query in `Deck.css`.
 - Phones are the design target and the desktop layout is the variant (`docs/decisions/0011`). The phone rules sit in the 640 px query at the end of `Deck.css`. After each tap a scene brings what it produced into view with `reveal` from `motion.ts`, which scrolls only when the element is off screen.
 - Drawing is pure: `art.ts` turns values into markup strings and is also imported at build time by `DeckBacks.astro` to render the card backs on the hub.
@@ -128,7 +133,7 @@ Invariants a reviewer can check. Where the code does not hold one yet, the ticke
 4. **Content is validated.** Every collection schema is `strictObject`. Passage, invocation, principle, and today ids are unique. Pinned by `tests/integration/content-integrity.test.ts`.
 5. **Saved readings accrete.** `parseSaved` accepts the original shape and preserves unknown fields. Pinned by `tests/unit/saved-readings.test.ts`.
 6. **URLs are stable.** Every page and asset of the original site is still built. Pinned by the route check in `tests/parity/run.mjs`.
-7. **The deployed path works.** Every internal reference resolves under the base path and the sitemap matches the built pages. Pinned by `scripts/verify-dist.mjs` in `npm run ci`.
+7. **The deployed path works.** Every internal reference resolves under the base path every link into a page names a place that exists, and the sitemap matches the built pages. Pinned by `scripts/verify-dist.mjs` in `npm run ci`.
 8. **The cache name tracks the content.** `sw.js` is generated, its name is a hash of every built file and of `deploy/nginx.conf`, and it precaches exactly the built files. Cached pages keep the headers they arrived with, so a header change must rename the cache too. Pinned by `tests/unit/service-worker.test.ts`.
 9. **CSS has one order.** `src/styles/index.css` is the only importer of stylesheets and lists every owner file in cascade order. There is no `@layer`. `!important` appears only in `motion.css` and `print.css`.
 10. **Refactors are inert.** A restructuring commit passes `npm run parity` with zero differences.
@@ -139,10 +144,10 @@ Invariants a reviewer can check. Where the code does not hold one yet, the ticke
 15. **The decks work on a phone.** At an iPhone 15 viewport every deck runs edge to edge with no side scroll, touch targets are at least 44 px, and the result of each tap comes into view. Pinned by the `phone` project, which runs `tests/e2e/decks.spec.ts` and `tests/e2e/phone.spec.ts`.
 16. **Every page runs under one strict policy.** `deploy/nginx.conf` holds the security headers, no script is inline, and no page breaks the policy (`docs/decisions/0016`). Pinned by `tests/e2e/security.spec.ts` and by the fixture in `tests/e2e/test.ts`, which fails any browser test that sees a violation.
 17. **Every quotation was checked.** Passages in the canon's traditions, on Today, in a portion, and on a printed sheet carry `checked` (`docs/decisions/0018`). Pinned by `tests/unit/sources.test.ts`, `readings.test.ts`, and `portions.test.ts`.
-18. **Today opens on a picture that then shows whole.** The foot of the picture meets the text at every scroll position, and each portion's colors pass AAA for the text (`docs/decisions/0017`). Pinned by `tests/unit/stage.test.ts`, `portions.test.ts`, and `tests/e2e/today.spec.ts`.
+18. **Every page but the decks opens on a painting that then shows whole.** The foot of the picture meets the text at every scroll position, and each painting's ink passes AAA on its ground (`docs/decisions/0017`, `0020`). Pinned by `tests/unit/stage.test.ts`, `paintings.test.ts`, `tests/e2e/opening.spec.ts`, and `today.spec.ts`.
+19. **Every chapter has a door, and the canon has one order.** The build fails on a chapter no page opens and on a canon page with no place in the order. Pinned by `tests/unit/chapters.test.ts`, `canon.test.ts`, and `tests/integration/content-integrity.test.ts`.
 
 Known drift from the Shape:
 
-- About 112 `rgba()` literals copy light-mode palette values and ignore dark mode (`arb-748i`).
 - `index.astro`, `today.astro`, `tree.astro`, and `canon.astro` hold their page copy in markup (`arb-6dmi`).
-- Canon tables of contents repeat their headings, unchecked (`arb-waph`).
+- Canon tables of contents repeat their headings. The build checks that each one lands.

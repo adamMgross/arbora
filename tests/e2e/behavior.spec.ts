@@ -16,21 +16,15 @@ test.describe('navigation', () => {
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   });
 
-  test('the nav blurs the content scrolled beneath it', async ({ page }) => {
-    await page.goto('cosmology.html');
-    await expect(page.locator('.site-nav')).toHaveCSS('backdrop-filter', /blur\(16px\)/);
-  });
-
   test('canon sub-pages highlight only the Canon link as active', async ({ page }) => {
     await page.goto('canon-stoics.html');
-    await expect(page.locator('.nav-links a.active')).toHaveText(['Canon']);
+    await expect(page.locator('.nav-links a[aria-current]')).toHaveText(['Canon']);
   });
 
   test('the nav hides when scrolling down and returns when scrolling up', async ({ page }) => {
     await page.goto('cosmology.html');
     const nav = page.locator('.site-nav');
     await page.evaluate(() => window.scrollTo(0, 1500));
-    await expect(nav).toHaveClass(/scrolled/);
     await expect(nav).toHaveClass(/nav-hidden/);
     await page.evaluate(() => window.scrollTo(0, 1300));
     await expect(nav).not.toHaveClass(/nav-hidden/);
@@ -38,45 +32,19 @@ test.describe('navigation', () => {
 });
 
 test.describe('content pages', () => {
-  test('the scroll progress bar tracks position down to full width at the bottom', async ({ page }) => {
-    await page.goto('cosmology.html');
-    const bar = page.locator('.scroll-progress');
-    await expect(bar).toHaveCSS('width', '0px');
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await expect.poll(async () => bar.evaluate((el) => (el as HTMLElement).style.width)).toBe('100%');
-  });
-
-  test('every blockquote gets a copy button that confirms after copying', async ({ page, context }) => {
+  test('every passage can be copied with its source', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto('canon-stoics.html');
-    const quotes = page.locator('.page-content blockquote');
+    const quotes = page.locator('.passage');
     const count = await quotes.count();
     expect(count).toBeGreaterThan(5);
-    await expect(page.locator('.page-content blockquote .copy-btn')).toHaveCount(count);
+    await expect(page.locator('.passage .copy-btn')).toHaveCount(count);
     const first = quotes.first();
     await first.locator('.copy-btn').click();
-    await expect(first.locator('.copy-btn')).toHaveText('copied');
+    await expect(first.locator('.copy-btn')).toHaveText('Copied');
     await expect
       .poll(() => page.evaluate(() => navigator.clipboard.readText()))
-      .toContain('Constantly regard the universe');
-  });
-
-  test('headings are revealed once scrolled into view', async ({ page }) => {
-    await page.goto('cosmology.html');
-    const last = page.locator('.page-content h2').last();
-    await last.scrollIntoViewIfNeeded();
-    await expect(last).toHaveClass(/revealed/);
-  });
-
-  test('focusing a tree branch link reveals its leaf labels and blurring hides them', async ({ page }) => {
-    await page.goto('tree.html');
-    const branch = page.locator('.tree-branch').first();
-    const leaf = branch.locator('.leaf-label').first();
-    await expect(leaf).toHaveCSS('opacity', '0');
-    await branch.locator('a').focus();
-    await expect(leaf).toHaveCSS('opacity', '0.8');
-    await branch.locator('a').blur();
-    await expect(leaf).toHaveCSS('opacity', '0');
+      .toMatch(/Constantly regard the universe[\s\S]+\n.*trans\. George Long/);
   });
 
   test('the offline bar appears when the browser goes offline', async ({ page, context }) => {

@@ -12,12 +12,20 @@ export interface PictureRecord {
 
 const MASTERS = import.meta.glob<{ default: ImageMetadata }>('../assets/decks/*/*.jpg', { eager: true });
 
+const PAINTINGS = import.meta.glob<{ default: ImageMetadata }>('../assets/paintings/*.jpg', { eager: true });
+
 const STAGES = import.meta.glob<{ default: ImageMetadata }>('../assets/stage/*.jpg', { eager: true });
 
 export const windowPictureId = (index: number): string => `p${String(index + 1).padStart(2, '0')}`;
 
 async function sized(master: ImageMetadata, record: PictureRecord, widths: number[], quality?: number) {
-  const image = await getImage({ src: master, widths, format: 'webp', quality });
+  const image = await getImage({
+    src: master,
+    width: Math.min(master.width, Math.max(...widths)),
+    widths,
+    format: 'webp',
+    quality,
+  });
   const { title, artist, year, source, alt } = record;
   const picture: CardPicture = {
     src: image.src,
@@ -39,9 +47,23 @@ export async function cardPicture(deck: DeckName, id: string, record: PictureRec
   return sized(master, record, [480, 800, 1200]);
 }
 
+const STAGE_QUALITY = 50;
+const STAGE_WIDTH = 2200;
+
+const stageWidths = ({ width }: ImageMetadata) => {
+  const full = Math.min(width, STAGE_WIDTH);
+  return [...[800, 1400].filter((w) => w < full), full];
+};
+
+export async function paintingPicture(id: string, record: PictureRecord): Promise<CardPicture> {
+  const master = PAINTINGS[`../assets/paintings/${id}.jpg`]?.default;
+  if (!master) throw new Error(`No picture for the painting "${id}". Run npm run art:fetch paintings.`);
+  return sized(master, record, stageWidths(master), STAGE_QUALITY);
+}
+
 export async function stagePicture(index: number, record: PictureRecord): Promise<CardPicture> {
   const id = windowPictureId(index);
   const master = STAGES[`../assets/stage/${id}.jpg`]?.default;
-  if (!master) throw new Error(`No stage picture for window ${index + 1}. Run npm run art:fetch stage.`);
-  return sized(master, record, [Math.round(master.width / 2), master.width], 62);
+  if (!master) throw new Error(`No picture for window ${index + 1}. Run npm run art:fetch stage.`);
+  return sized(master, record, stageWidths(master), STAGE_QUALITY);
 }
