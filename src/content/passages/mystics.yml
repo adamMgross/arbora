@@ -12,8 +12,9 @@
     still, treat each guest honorably.
     He may be clearing you out
     for some new delight."
-  attribution: '"The Guest House" (trans. Coleman Barks)'
-  cite: Rumi, “The Guest House”
+  attribution: '"The Guest House" (version by Coleman Barks)'
+  cite: Rumi, "The Guest House" (version by Coleman Barks)
+  checked: https://closetprofessor.blogspot.com/2022/01/the-guest-house.html
 - id: mystics-out-beyond-ideas-of
   text: |-
     "Out beyond ideas of wrongdoing and rightdoing,
@@ -22,30 +23,30 @@
     the world is too full to talk about.
     Ideas, language, even the phrase 'each other'
     doesn't make any sense."
-  attribution: (trans. Coleman Barks)
+  attribution: '"A Great Wagon" (version by Coleman Barks)'
+  checked: https://onbeing.org/blog/a-great-wagon/
 - id: mystics-the-wound-is-the
   text: '"The wound is the place where the Light enters you."'
-  attribution: (attributed, trans. Coleman Barks)
-- id: mystics-you-were-born-with
-  text: '"You were born with wings, why prefer to crawl through life?"'
-  attribution: (attributed)
-  cite: Rumi
+  attribution: A modern condensation of *Masnavi* I.3226–3227
+  checked: https://archive.org/details/RUMITheMathnawiVol1Vol2
 - id: mystics-even-after-all-this
   text: |-
     "Even after all this time the sun never says to the earth,
     'You owe me.'
     Look what happens with a love like that —
     it lights the whole sky."
-  attribution: (trans. Daniel Ladinsky)
-  cite: Hafiz (trans. Daniel Ladinsky)
+  attribution: Daniel Ladinsky, *The Gift* (1999), his own poem inspired by Hafiz
+  cite: Daniel Ladinsky, *The Gift* (1999), his own poem inspired by Hafiz
+  checked: https://www.aljazeera.com/opinions/2020/6/14/fake-hafez-how-a-supreme-persian-poet-of-love-was-erased
 - id: mystics-the-small-man-builds
   text: |-
     "The small man builds cages for everyone he knows.
     While the sage, who has to duck his head when the moon is low,
     keeps dropping keys all night long
     for the beautiful rowdy prisoners."
-  attribution: (trans. Daniel Ladinsky)
-  cite: Hafiz (trans. Daniel Ladinsky)
+  attribution: Daniel Ladinsky, *The Gift* (1999), his own poem inspired by Hafiz
+  cite: Daniel Ladinsky, *The Gift* (1999), his own poem inspired by Hafiz
+  checked: https://en.wikipedia.org/wiki/Daniel_Ladinsky
 - id: mystics-i-have-a-thousand
   text: |-
     "I have a thousand brilliant lies for the question: How are you?
@@ -53,7 +54,8 @@
     If you think that the Truth can be known from words,
     if you think that the Sun and the Ocean can pass through that tiny opening called the mouth,
     O someone should start laughing! Someone should start wildly laughing now!"
-  attribution: (trans. Daniel Ladinsky)
+  attribution: Daniel Ladinsky, *I Heard God Laughing*, his own poem inspired by Hafiz
+  checked: https://en.wikipedia.org/wiki/Daniel_Ladinsky
 - id: mystics-are-you-looking-for
   text: |-
     "Are you looking for me? I am in the next seat.
@@ -67,27 +69,28 @@
     Kabir says: Student, tell me, what is God?
     He is the breath inside the breath."
   attribution: (trans. Robert Bly)
-  cite: Kabir
+  cite: Kabir (version by Robert Bly)
+  checked: https://persweb.wabash.edu/facstaff/hulenp/poetry/thebreath.html
 - id: mystics-i-have-been-thinking
   text: |-
     "I have been thinking of the difference between water and the waves on it. Rising, water's still water, falling back, it is water, will you give me a hint how to tell them apart?
     Because someone has made up the word 'wave,' do I have to distinguish it from water?
     There is a Secret One inside us; the planets in all the galaxies pass through his hands like beads."
   attribution: (trans. Robert Bly)
-- id: mystics-if-the-only-prayer
-  text: "\"If the only prayer you ever say in your entire life is 'thank you,' that will be enough.\""
-  attribution: (attributed to Meister Eckhart)
-  cite: Meister Eckhart
+  checked: https://persweb.wabash.edu/facstaff/hulenp/poetry/asecretone.html
 - id: mystics-the-eye-through-which
   text: "\"The eye through which I see God is the same eye through which God sees me; my eye and God's eye are one eye, one seeing, one knowing, one love.\""
-  attribution: Sermons (trans. Raymond Blakney)
-  cite: Meister Eckhart, Sermons
+  attribution: Sermon 12
+  cite: Meister Eckhart, Sermon 12
+  checked: https://archive.org/details/MeisterEckhartEckhartMeister1260Ca.1329
 - id: mystics-we-are-all-meant
   text: '"We are all meant to be mothers of God. What good is it to me if this eternal birth of the divine Son takes place unceasingly but does not take place within myself?"'
-  attribution: Sermons
+  attribution: After Sermon 101 (paraphrase), where Eckhart quotes Augustine
+  checked: https://cdn.dal.ca/content/dam/dalhousie/pdf/fass/Classics/WbG/Eckhart%20Sermons%20for%20Advent%20and%20Nativity%20selections.pdf
 - id: mystics-the-most-powerful-prayer
   text: '"The most powerful prayer, one well-nigh omnipotent, and the worthiest work of all is the outcome of a quiet mind. The quieter it is, the more powerful, the worthier, the deeper, the more telling and more perfect the prayer is."'
-  attribution: Sermons
+  attribution: "*Talks of Instruction*, 2"
+  checked: https://archive.org/details/MeisterEckhartEckhartMeister1260Ca.1329
 - id: mystics-praised-be-you-my
   text: |-
     "Praised be You, my Lord, through Brother Sun,
@@ -112,5 +115,6 @@
     Praised be You, my Lord, through our Sister, Mother Earth,
     who sustains and governs us,
     and who produces varied fruits with colored flowers and herbs."
-  attribution: "*Canticle of the Sun* (c. 1225, trans. Bill Barrett, adapted)"
-  cite: Francis of Assisi, Canticle of the Sun (c. 1225)
+  attribution: "*Canticle of the Sun* (c. 1225, abridged)"
+  cite: Francis of Assisi, *Canticle of the Sun* (c. 1225, abridged)
+  checked: https://en.wikipedia.org/wiki/Canticle_of_the_Sun

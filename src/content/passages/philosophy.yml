@@ -1,36 +1,47 @@
 - id: philosophy-constantly-regard-the-universe
   text: '"Constantly regard the universe as one living being, having one substance and one soul; and observe how all things have reference to one perception, the perception of this one living being; and how all things act with one movement; and how all things are the cooperating causes of all things that exist; observe too the continuous spinning of the thread and the structure of the web."'
   attribution: IV.40 (trans. George Long)
+  checked: http://classics.mit.edu/Antoninus/meditations.4.four.html
 - id: philosophy-how-small-a-part
   text: '"How small a part of the boundless and unfathomable time is assigned to every man! For it is very soon swallowed up in the eternal. And how small a part of the whole substance! And how small a part of the universal soul! And on what a small clod of the whole earth you creep! Reflecting on all this, consider nothing to be great, except to act as your nature leads you, and to endure that which the common nature brings."'
-  attribution: V.24
+  attribution: XII.32 (trans. George Long, modernized)
+  checked: https://www.gutenberg.org/cache/epub/15877/pg15877.txt
 - id: philosophy-some-things-are-within
   text: '"Some things are within our power, while others are not. Within our power are opinion, motivation, desire, aversion, and, in a word, whatever is of our own doing. Not within our power are our body, our property, reputation, office, and, in a word, whatever is not of our own doing."'
-  attribution: Chapter 1 (trans. Elizabeth Carter, adapted)
+  attribution: Chapter 1 (adapted from several translations)
+  checked: http://classics.mit.edu/Epictetus/epicench.html
 - id: philosophy-it-is-not-that
   text: "\"It is not that we have a short time to live, but that we waste a great deal of it. Life is long enough, and a sufficiently generous amount has been given to us for the highest achievements if it were all well invested. But when it is wasted in heedless luxury and spent on no good activity, we are forced at last by death's final constraint to realize that it has passed away before we knew it was passing.\""
   attribution: "*On the Shortness of Life*, 1 (trans. C.D.N. Costa)"
+  checked: https://www.themarginalian.org/2014/09/01/seneca-on-the-shortness-of-life/
 - id: philosophy-no-man-ever-steps
   text: "\"No man ever steps in the same river twice, for it's not the same river and he's not the same man.\""
-  attribution: Fragment 12 (paraphrase, widely attributed)
+  attribution: A modern paraphrase of fragments 12 and 91
+  checked: https://en.wikiquote.org/wiki/Heraclitus
 - id: philosophy-the-way-up-and
   text: '"The way up and the way down are one and the same."'
   attribution: Fragment 60
+  checked: https://en.wikiquote.org/wiki/Heraclitus
 - id: philosophy-nature-loves-to-hide
   text: '"Nature loves to hide."'
   attribution: Fragment 123
+  checked: https://en.wikisource.org/wiki/Fragments_of_Heraclitus
 - id: philosophy-accustom-yourself-to-believing
   text: '"Accustom yourself to believing that death is nothing to us, for good and evil imply the capacity for sensation, and death is the privation of all sentience... Death, therefore, the most awful of evils, is nothing to us, seeing that, when we are, death is not come, and, when death is come, we are not."'
-  attribution: (trans. Robert Drew Hicks)
+  attribution: "*Letter to Menoeceus* (trans. Robert Drew Hicks, modernized)"
+  checked: http://classics.mit.edu/Epicurus/menoec.html
 - id: philosophy-one-swallow-does-not
   text: '"One swallow does not make a summer, nor does one day; and so too one day, or a short time, does not make a man blessed and happy... We become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts."'
-  attribution: Book I and Book II (trans. W.D. Ross, adapted)
+  attribution: I.7 and II.1 (trans. W.D. Ross)
+  checked: http://classics.mit.edu/Aristotle/nicomachaen.1.i.html
 - id: philosophy-at-fifteen-i-set
   text: "\"At fifteen I set my heart on learning. At thirty I stood firm. At forty I had no doubts. At fifty I understood Heaven's will. At sixty my ear was attuned. At seventy I could follow my heart without transgressing the right.\""
   attribution: "*Analects* 2:4"
+  checked: https://vsna.org/wp-content/uploads/2025/06/8.-The-Analects-Sayings-of-Confucius-DC-Lau.pdf
 - id: philosophy-he-who-learns-but
   text: '"He who learns but does not think is lost. He who thinks but does not learn is in great danger."'
   attribution: "*Analects* 2:15"
+  checked: https://wist.info/confucius/64470/
 - id: philosophy-the-tao-that-can
   text: |-
     "The Tao that can be told is not the eternal Tao.
@@ -38,21 +49,27 @@
     The nameless is the beginning of heaven and earth.
     The named is the mother of ten thousand things."
   attribution: Chapter 1 (trans. Gia-Fu Feng & Jane English)
+  checked: https://terebess.hu/english/tao/gia.html
 - id: philosophy-a-man-is-born
   text: '"A man is born gentle and weak. At his death he is hard and stiff. Green plants are tender and filled with sap. At their death they are withered and dry. Therefore the stiff and unbending is the disciple of death. The gentle and yielding is the disciple of life."'
-  attribution: Chapter 76
+  attribution: Chapter 76 (trans. Gia-Fu Feng and Jane English)
+  checked: https://terebess.hu/english/tao/gia.html
 - id: philosophy-we-are-what-we
   text: '"We are what we think. All that we are arises with our thoughts. With our thoughts we make the world."'
-  attribution: Verse 1 (trans. Thomas Byrom)
+  attribution: Verse 1 (a free rendering by Thomas Byrom)
+  checked: https://fakebuddhaquotes.com/we-are-what-we-think-all-that-we-are-arises-with-our-thoughts/
 - id: philosophy-hatred-does-not-cease
   text: '"Hatred does not cease by hatred, but only by love; this is the eternal rule."'
   attribution: Verse 5
+  checked: https://www.gutenberg.org/cache/epub/2017/pg2017.txt
 - id: philosophy-if-i-am-not
   text: '"If I am not for myself, who will be for me? But if I am only for myself, what am I? And if not now, when?"'
   attribution: Hillel the Elder, 1:14
+  checked: https://www.gutenberg.org/cache/epub/8547/pg8547.txt
 - id: philosophy-it-is-not-upon
   text: '"It is not upon you to finish the work, but neither are you free to desist from it."'
   attribution: Rabbi Tarfon, 2:16
+  checked: https://voices.sefaria.org/sheets/247438
 - id: philosophy-this-being-human-is
   text: |-
     "This being human is a guest house.
@@ -61,11 +78,14 @@
     some momentary awareness comes
     as an unexpected visitor.
     Welcome and entertain them all!"
-  attribution: '"The Guest House" (trans. Coleman Barks)'
+  attribution: '"The Guest House" (version by Coleman Barks)'
+  checked: https://cumming.ucalgary.ca/sites/default/files/teams/345/Rumi%201997%20The%20Guest%20House.pdf
 - id: philosophy-in-the-beginning-there
   text: "\"In the beginning there was Existence alone — One only, without a second. It thought to itself: 'Let me become many, let me grow forth.' Thus it projected the universe... That which is the finest essence — this whole world has that as its soul. That is Reality. That is the Self. *Tat tvam asi* — Thou art that.\""
-  attribution: 6.2–6.12 (trans. Eknath Easwaran, adapted)
+  attribution: 6.2–6.12 (adapted from several translations)
+  checked: https://ocoy.org/svetaketu/
 - id: philosophy-what-the-mind-cannot
   text: '"What the mind cannot think, but by which the mind thinks — know that alone as Brahman, not this which people worship here. What the eye cannot see, but by which the eye sees — know that alone as Brahman."'
   attribution: Kena Upanishad 1.5–6
-  cite: Kena Upanishad 1.5–7
+  cite: "*Kena Upanishad* 1.5-6"
+  checked: https://en.wikisource.org/wiki/Kena_Upanishad

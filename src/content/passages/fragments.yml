@@ -1,92 +1,116 @@
 - id: fragments-no-man-ever-steps
   text: "\"No man ever steps in the same river twice, for it's not the same river and he's not the same man.\""
-  attribution: Fragment 12 (paraphrase, widely attributed)
-  cite: Heraclitus, Fragment 12
+  attribution: A modern paraphrase of fragments 12 and 91
+  cite: After Heraclitus, a modern paraphrase of fragments 12 and 91
+  checked: https://en.wikiquote.org/wiki/Heraclitus
 - id: fragments-the-way-up-and
   text: '"The way up and the way down are one and the same."'
   attribution: Fragment 60
-  cite: Heraclitus, Fragment 60 (c. 500 BCE)
+  cite: Heraclitus, fragment 60
+  checked: https://en.wikiquote.org/wiki/Heraclitus
 - id: fragments-nature-loves-to-hide
   text: '"Nature loves to hide."'
   attribution: Fragment 123
-  cite: Heraclitus, Fragment 123 (c. 500 BCE)
+  cite: Heraclitus, fragment 123 (trans. John Burnet)
+  checked: https://en.wikisource.org/wiki/Fragments_of_Heraclitus
 - id: fragments-listening-not-to-me
   text: '"Listening not to me but to the Logos, it is wise to agree that all things are one."'
-  attribution: Fragment 50 (trans. G.S. Kirk)
+  attribution: Fragment 50
+  checked: https://en.wikiquote.org/wiki/Heraclitus
 - id: fragments-the-waking-have-one
   text: '"The waking have one world in common; sleepers have each a private world of their own."'
   attribution: Fragment 89
+  checked: https://en.wikiquote.org/wiki/Heraclitus
 - id: fragments-opposition-brings-concord-out
   text: '"Opposition brings concord. Out of discord comes the fairest harmony."'
   attribution: Fragment 8 (trans. Philip Wheelwright)
+  checked: https://en.wikiquote.org/wiki/Heraclitus
 - id: fragments-you-cannot-step-into
   text: '"You cannot step into the same river twice. New waters flow constantly."'
-  attribution: Fragment 91
+  attribution: Fragments 91 and 12, joined and paraphrased
+  checked: https://en.wikiquote.org/wiki/Heraclitus
 - id: fragments-accustom-yourself-to-believing
   text: '"Accustom yourself to believing that death is nothing to us, for good and evil imply the capacity for sensation, and death is the privation of all sentience. Therefore a correct understanding that death is nothing to us makes the mortality of life enjoyable, not by adding to life an unlimited time, but by taking away the yearning after immortality."'
-  attribution: "*Letter to Menoeceus* (trans. Robert Drew Hicks)"
+  attribution: "*Letter to Menoeceus* (trans. Robert Drew Hicks, modernized)"
+  checked: http://classics.mit.edu/Epicurus/menoec.html
 - id: fragments-of-all-the-things
   text: '"Of all the things which wisdom provides to make us entirely happy, much the greatest is the possession of friendship."'
-  attribution: "*Vatican Sayings*, 52"
+  attribution: "*Principal Doctrines*, 27"
+  checked: https://lexundria.com/epic_kd/27/cf
 - id: fragments-it-is-not-the
   text: "\"It is not the young man who should be considered fortunate but the old man who has lived well, because the young man in his prime is still at the mercy of fortune's reversals, while the old man has come to anchor in old age as though in a harbor.\""
-  attribution: "*Letter to Menoeceus*"
+  attribution: "*Vatican Sayings*, 17 (abridged)"
+  checked: http://web.archive.org/web/20101121053824/http://www.epicurus.net/en/vatican.html
 - id: fragments-one-swallow-does-not
   text: '"One swallow does not make a summer, nor does one day; and so too one day, or a short time, does not make a man blessed and happy."'
   attribution: "*Nicomachean Ethics*, Book I (trans. W.D. Ross)"
+  checked: http://classics.mit.edu/Aristotle/nicomachaen.1.i.html
 - id: fragments-we-become-just-by
   text: '"We become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts."'
   attribution: "*Nicomachean Ethics*, Book II, Ch. 1"
-  cite: Aristotle, Nicomachean Ethics II.1
+  cite: Aristotle, *Nicomachean Ethics* II.1 (trans. W.D. Ross)
+  checked: http://classics.mit.edu/Aristotle/nicomachaen.2.ii.html
 - id: fragments-the-whole-is-more
   text: '"The whole is more than the sum of its parts."'
-  attribution: "*Politics*, 1253a (paraphrase)"
-- id: fragments-educating-the-mind-without
-  text: '"Educating the mind without educating the heart is no education at all."'
-  attribution: (attributed, widely paraphrased from the Ethics)
+  attribution: "A modern paraphrase of *Metaphysics* VIII.6"
+  checked: http://classics.mit.edu/Aristotle/metaphysics.8.viii.html
 - id: fragments-at-fifteen-i-set
   text: "\"At fifteen I set my heart on learning. At thirty I stood firm. At forty I had no doubts. At fifty I understood Heaven's will. At sixty my ear was attuned. At seventy I could follow my heart without transgressing the right.\""
-  attribution: "*Analects* 2:4 (trans. D.C. Lau)"
-  cite: Confucius, Analects 2:4
+  attribution: "*Analects* 2:4"
+  cite: Confucius, *Analects* 2.4
+  checked: https://vsna.org/wp-content/uploads/2025/06/8.-The-Analects-Sayings-of-Confucius-DC-Lau.pdf
 - id: fragments-he-who-learns-but
   text: '"He who learns but does not think is lost. He who thinks but does not learn is in great danger."'
   attribution: "*Analects* 2:15"
-  cite: Confucius, Analects 2:15
+  cite: Confucius, *Analects* 2.15 (trans. Arthur Waley)
+  checked: https://wist.info/confucius/64470/
 - id: fragments-the-man-of-virtue
   text: '"The man of virtue, wishing to be established himself, seeks also to establish others; wishing to be enlarged himself, he seeks also to enlarge others. The ability to judge of others by what is nigh in ourselves — this may be called the art of virtue."'
-  attribution: "*Analects* 6:28"
+  attribution: "*Analects* 6:28 (trans. James Legge, adapted)"
+  checked: https://www.gutenberg.org/cache/epub/3330/pg3330.txt
 - id: fragments-the-superior-man-is
   text: '"The superior man is catholic and no partisan. The mean man is partisan and not catholic."'
   attribution: "*Analects* 2:14"
+  checked: https://www.gutenberg.org/cache/epub/3330/pg3330.txt
 - id: fragments-to-know-what-you
   text: '"To know what you know and to allow that you do not know what you do not know — this is knowledge."'
-  attribution: "*Analects* 2:17 (trans. Arthur Waley)"
+  attribution: "*Analects* 2:17 (after James Legge)"
+  checked: https://www.slideshare.net/slideshow/from-the-analects-64751968/64751968
 - id: fragments-do-not-impose-on
   text: '"Do not impose on others what you yourself do not want."'
-  attribution: "*Analects* 12:2 (the Golden Rule, stated negatively — the formulation Confucius preferred: do not do, not must do)"
+  attribution: "*Analects* 12:2 (the Golden Rule, stated negatively)"
+  checked: https://vsna.org/wp-content/uploads/2025/06/8.-The-Analects-Sayings-of-Confucius-DC-Lau.pdf
 - id: fragments-cattle-die-kindred-die
   text: '"Cattle die, kindred die, every man is mortal. I know one thing that does not die: the good name of one who has done well."'
-  attribution: Stanzas 76–77 (trans. anonymous, widely adapted)
-  cite: Hávamál, stanzas 76–77 (Norse, c. 9th century)
+  attribution: Stanzas 76–77 (joined and adapted)
+  cite: "*Hávamál*, stanzas 76–77 (joined and adapted)"
+  checked: https://www.gutenberg.org/cache/epub/14726/pg14726.txt
 - id: fragments-the-unwise-man-is
   text: '"The unwise man is awake all night and ponders everything over; when morning comes he is weary in mind, and all is a burden as ever."'
-  attribution: Stanza 23
+  attribution: Stanza 23 (trans. Olive Bray)
+  checked: https://archive.org/stream/elderorpoeticedd01brayuoft/elderorpoeticedd01brayuoft_djvu.txt
 - id: fragments-a-man-should-be
   text: '"A man should be moderately wise, not over-wise — for those who know too much are often the least happy."'
-  attribution: Stanza 54 (adapted)
+  attribution: Stanza 55 (adapted)
+  checked: https://www.gutenberg.org/cache/epub/14726/pg14726.txt
 - id: fragments-better-a-house-of
-  text: '"Better a house of your own, though small it be — here you are master. Two goats and a well-thatched roof are better than begging from the wealthy."'
-  attribution: Stanza 36 (adapted)
+  text: '"Better a house of your own, though small it be — here you are master. Two goats and a straw-thatched roof are better than begging."'
+  attribution: Stanza 36 (after Benjamin Thorpe, adapted)
+  checked: https://www.gutenberg.org/cache/epub/14726/pg14726.txt
 - id: fragments-at-every-doorway-before
   text: '"At every doorway before you enter, look carefully around — you never know what enemies may be sitting within."'
   attribution: Stanza 1 (adapted)
-  cite: Hávamál, stanza 1 (Norse, Poetic Edda)
+  cite: "*Hávamál*, stanza 1 (adapted)"
+  checked: https://www.gutenberg.org/cache/epub/14726/pg14726.txt
 - id: fragments-a-guest-needs-fire
-  text: '"A guest needs fire on entering a cold hall. He needs food, and a dry place to sit, and water. The man who arrives at a strange house knows nothing of the people within until he has sat among them and listened."'
-  attribution: Stanza 2–3 (adapted; on hospitality and the obligation of host and guest alike)
+  text: '"A guest needs fire on entering a cold hall. He needs food, and a dry place to sit, and water."'
+  attribution: Stanzas 3–4 (adapted; on hospitality)
+  checked: https://www.gutenberg.org/cache/epub/14726/pg14726.txt
 - id: fragments-i-know-that-i
   text: '"I know that I hung on a wind-rocked tree / nine whole nights, / with a spear wounded, and to Odin offered, / myself to myself; / on that tree of which no man knows / from what roots it springs. / Bread no one gave me, nor a horn of mead. / Downward I peered, took up the runes, / shrieking I took them — then fell back."'
   attribution: Stanzas 138–139 (trans. Benjamin Thorpe, adapted; Odin's self-sacrifice on Yggdrasil to win the runes — wisdom purchased through ordeal)
+  checked: https://www.gutenberg.org/cache/epub/14726/pg14726.txt
 - id: fragments-the-lame-can-ride
   text: '"The lame can ride a horse; the one-handed can herd sheep; the deaf can fight and prevail. It is better to be blind than to be burned. A dead man is useful to no one."'
   attribution: Stanza 71 (adapted; on working with limitation rather than surrender to it)
+  checked: https://www.gutenberg.org/cache/epub/14726/pg14726.txt

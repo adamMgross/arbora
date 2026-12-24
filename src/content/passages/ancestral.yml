@@ -1,17 +1,21 @@
-- id: ancestral-the-jews-have-survived
-  text: '"The Jews have survived the mightiest empires of antiquity — Egypt, Assyria, Babylon, Greece, Rome — because they possessed an inner strength that did not depend on territory or political power, but on the life of the spirit and the solidarity of the community."'
-  attribution: Simon Dubnow, *History of the Jews* (paraphrased from multiple passages)
+- id: ancestral-a-nationality-which-lacks
+  text: '"A nationality which lacks a defensive protection of state or territory develops, instead, forces of inner defense and employs its national energy to strengthen the social and spiritual factors for unity."'
+  attribution: Simon Dubnow, quoted by Ruth R. Wisse in *Azure*
+  checked: https://azure.org.il/article.php?id=281
 - id: ancestral-just-to-be-is
   text: '"Just to be is a blessing. Just to live is holy."'
-  attribution: Abraham Joshua Heschel, *Man Is Not Alone* (1951)
-  cite: Abraham Joshua Heschel, Man Is Not Alone
+  attribution: Abraham Joshua Heschel, *Moral Grandeur and Spiritual Audacity*
+  cite: Abraham Joshua Heschel, *Moral Grandeur and Spiritual Audacity*
+  checked: https://en.wikiquote.org/wiki/Abraham_Joshua_Heschel
 - id: ancestral-life-is-routine-and
   text: '"Life is routine and routine is resistance to wonder."'
-  attribution: Abraham Joshua Heschel, *Man Is Not Alone*
-  cite: Abraham Joshua Heschel, Man Is Not Alone
+  attribution: Abraham Joshua Heschel
+  cite: Abraham Joshua Heschel
+  checked: https://www.myjewishlearning.com/article/make-yourself-a-wonder/
 - id: ancestral-wonder-or-radical-amazement
   text: "\"Wonder or radical amazement is the chief characteristic of the religious man's attitude toward history and nature. One attitude is alien to his spirit: taking things for granted, regarding events as a natural course of things.\""
   attribution: Abraham Joshua Heschel, *God in Search of Man* (1955)
+  checked: https://www.goodreads.com/work/quotes/4217
 - id: ancestral-consider-if-this-is
   text: |-
     "Consider if this is a man,
@@ -30,8 +34,9 @@
     When you are in your house, when you walk on your way,
     When you go to bed, when you rise.
     Repeat them to your children."
-  attribution: Primo Levi, epigraph to *If This Is a Man* (1947)
-  cite: Primo Levi, epigraph to If This Is a Man (1947)
+  attribution: Primo Levi, epigraph to *If This Is a Man* (after Ruth Feldman and Brian Swann, abridged)
+  cite: Primo Levi, epigraph to *If This Is a Man* (after Ruth Feldman and Brian Swann, abridged)
+  checked: https://www.poemhunter.com/poem/shema/
 - id: ancestral-black-milk-of-daybreak
   text: |-
     "Black milk of daybreak we drink it at evening
@@ -42,22 +47,20 @@
     he writes when dusk falls to Germany your golden hair Margarete
     your ashen hair Shulamith we shovel a grave in the air there
     you won't lie too cramped."
-  attribution: Paul Celan, "Death Fugue" (trans. Michael Hamburger)
-- id: ancestral-lord-of-the-universe
-  text: "\"Lord of the Universe, it is revealed and known before You that if You had a little spare time and came down to our world to see how Your children the Jews are getting along, You would be appalled... Help us! Help us — for if You don't, who will?\""
-  attribution: Sholem Aleichem, Tevye the Dairyman (adapted)
-- id: ancestral-no-matter-what-happens
-  text: '"No matter what happens to you, keep going. You are a Jew, which means you have practice."'
-  attribution: Sholem Aleichem (widely attributed, in the spirit of Tevye)
-- id: ancestral-jews-in-the-land
-  text: "\"Jews in the Land of Israel...we forget where we came from. Our Jewish names from the Exile give us away, bring back the memory of flower and fruit, medieval cities, metals, knights who turned to feedback, the yearning of ships' masts for distance, spice boxes, gold, scarlet thread.\""
-  attribution: Yehuda Amichai (trans. Benjamin and Barbara Harshav)
-- id: ancestral-not-only-are-the
-  text: '"Not only are the dead among the living, but the living are among the dead. The whole world is one great chain, and every link connects to every other."'
-  attribution: S. Ansky, *The Dybbuk* (1914, adapted)
+  attribution: Paul Celan, "Death Fugue" (after the translations of John Felstiner and Michael Hamburger, abridged)
+  checked: https://mason.gmu.edu/~lsmithg/deathfugue.html
+- id: ancestral-whenever-i-feel-miserable
+  text: "\"Whenever I feel miserable and wretched, I pour my heart out to the ruler of the universe about the way he deals with me. He is a merciful Father. He has pity on me, but He also turns against me... I try to reason with Him as with a father, but you might as well cry out to the heavens!\""
+  attribution: Sholem Aleichem, *Tevye the Dairyman*
+  checked: https://www.shmoop.com/study-guides/tevye-dairyman/religion-quotes.html
+- id: ancestral-we-forget-where-we
+  text: "\"We forget where we came from. Our Jewish names from the Exile give us away, bring back the memory of flower and fruit, medieval cities, metals, knights who turned to stone, roses, spices whose scent drifted away, precious stones, lots of red, handicrafts long gone from the world (the hands are gone too).\""
+  attribution: Yehuda Amichai (trans. Chana Bloch)
+  checked: https://www.poemhunter.com/poem/jews-in-the-land-of-israel/
 - id: ancestral-i-have-often-been
   text: '"I have often been utterly astonished, since I came to the north, to find persons who could speak of the singing, among slaves, as evidence of their contentment and happiness. It is impossible to conceive of a greater mistake. Slaves sing most when they are most unhappy. The songs of the slave represent the sorrows of his heart; and he is relieved by them, only as an aching heart is relieved by its tears."'
   attribution: Frederick Douglass, *Narrative* (1845)
+  checked: https://www.gutenberg.org/cache/epub/23/pg23.txt
 - id: ancestral-what-is-poetry-which
   text: |-
     "What is poetry which does not save
@@ -66,6 +69,7 @@
     A song of drunkards whose throats will be cut in a moment,
     Readings for sophomore girls.
     That I wanted good poetry without knowing it,
-    That I discovered, late, its survey purpose,
+    That I discovered, late, its salutary aim,
     In this and only this I find salvation."
-  attribution: Czeslaw Milosz, "Dedication" (trans. the author)
+  attribution: Czeslaw Milosz, "Dedication" (1945)
+  checked: https://www.poemhunter.com/poem/dedication/

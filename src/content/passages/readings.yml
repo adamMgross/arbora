@@ -1,30 +1,23 @@
 - id: readings-do-not-go-by
   text: "Do not go by what you have heard; do not go by tradition; do not go by what is in scripture; do not go by logical inference; do not go by appearances; do not go by the thought “this is our teacher.” But when you yourselves know: “These things are unwholesome, blameworthy, censured by the wise” — then abandon them. And when you know: “These things are wholesome, blameless, praised by the wise; when practiced they lead to welfare and happiness” — then take them up."
-  attribution: Kalama Sutta, Anguttara Nikaya 3.65
-- id: readings-in-the-indigenous-worldview
-  text: In the indigenous worldview, a gift is not a commodity but a way of creating relationship. The plant gives to the animal, the animal gives to the earth, the earth gives to the plant. Round and round the gifts go, weaving a web of reciprocity.
-  attribution: Robin Wall Kimmerer, Braiding Sweetgrass
+  attribution: Kalama Sutta, Anguttara Nikaya 3.65 (abridged paraphrase)
+  checked: https://www.accesstoinsight.org/tipitaka/an/an03/an03.065.than.html
 - id: readings-form-is-emptiness-emptiness
   text: Form is emptiness, emptiness is form. Form does not differ from emptiness; emptiness does not differ from form. Whatever is form, that is emptiness; whatever is emptiness, that is form. The same is true of feelings, perceptions, mental formations, and consciousness.
-  attribution: Heart Sutra (trans. Thich Nhat Hanh)
+  attribution: Heart Sutra (after Thich Nhat Hanh)
+  checked: https://terebess.hu/zen/mesterek/Thich%20Nhat%20Hanh%20-%20The%20Heart%20of%20Understanding.pdf
 - id: readings-bring-me-a-fruit
   text: "“Bring me a fruit from the banyan tree.” — “Here it is, sir.” — “Break it.” — “What do you see?” — “Some very small seeds.” — “Break one of them. What do you see?” — “Nothing, sir.” The father said: “From that subtle essence which you do not see, this great banyan tree has grown. That which is the subtle essence — in that have all things their existence. That is the truth. That is the Self. And you, Shvetaketu, are that.”"
-  attribution: Chandogya Upanishad 6.12
+  attribution: Chandogya Upanishad 6.12 (after Swami Prabhavananda and Frederick Manchester, abridged)
+  checked: https://archive.org/details/upanishads-1-swami-prabhavananda-frederick-manchester
 - id: readings-my-mind-works-along
   text: My mind works along without the control of the senses. Falling back upon eternal principles, I glide through the great joints and cavities as they exist, according to the natural constitution of the animal. A good cook changes his chopper once a year — because he cuts. An ordinary cook, once a month — because he hacks. But I have had this chopper for nineteen years, and its edge is as keen as if fresh from the grindstone. There are spaces in the joints; the edge of a chopper has no thickness; to insert that which has no thickness into such spaces — there is plenty of room.
-  attribution: Zhuangzi, Ch. 3 (trans. James Legge, adapted)
+  attribution: Zhuangzi, Ch. 3 (after Lin Yutang)
+  checked: https://bopsecrets.org/gateway/passages/chuang-tzu.htm
 - id: readings-one-generation-passes-away
   text: One generation passes away, and another generation comes, but the earth abides forever. The sun also rises, and the sun goes down, and hastens to its place where it arose. The wind goes toward the south, and turns around to the north; it whirls about continually, and the wind returns again according to its circuits. All the rivers run into the sea, yet the sea is not full; to the place from which the rivers come, there they return again.
-  attribution: Ecclesiastes 1:4–7
-- id: readings-all-this-whatever-moves
-  text: All this — whatever moves in this moving world — is enveloped by the Lord. Enjoy what is given up; do not covet what belongs to another. By this giving up, indeed, do you wish to live?
-  attribution: Isha Upanishad 1 (trans. Patrick Olivelle)
-- id: readings-the-man-who-is
-  text: The man who is moderately wise is the best of men; he does not demand too much wisdom. The noblest life is lived by those who know enough.
-  attribution: Hávamál, stanza 54
-- id: readings-we-are-each-called
-  text: We are each called to be a hollow bone — a conduit for the healing and balancing energies that are needed in the world. Our obligation is not to seek our own balance alone, but to restore balance in the places where we live and in the relationships we carry.
-  attribution: Sherri Mitchell (Weh’na Ha’mu Kwasset), Sacred Instructions
+  attribution: Ecclesiastes 1:4-7
+  checked: https://biblehub.com/parallel/ecclesiastes/1-6.htm
 - id: readings-furu-ike-ya-kawazu
   text: |-
     furu ike ya
@@ -34,85 +27,80 @@
     The old pond —
     a frog jumps in.
     Sound of water.
-  attribution: Matsuo Bashō (1686)
-- id: readings-strive-to-be-a
-  text: Strive to be a person, and in a place where there are no persons, strive to be a person.
-  attribution: Hillel the Elder, Pirkei Avot 2:6
-- id: readings-when-you-arise-in
-  text: When you arise in the morning, think of what a precious privilege it is to be alive — to breathe, to think, to enjoy, to love.
-  attribution: Marcus Aurelius, Meditations V.1
+  attribution: Matsuo Bashō, "furu ike ya" (1686)
+  checked: https://en.wikipedia.org/wiki/Matsuo_Bash%C5%8D
 - id: readings-as-the-same-fire
   text: As the same fire assumes different shapes when it consumes objects differing in shape, so does the one Self take the shape of every creature in whom he is present.
-  attribution: Katha Upanishad 2.2.9
-- id: readings-let-us-rise-up
-  text: Let us rise up and be thankful, for if we did not learn a lot today, at least we learned a little, and if we did not learn a little, at least we did not get sick, and if we got sick, at least we did not die; so let us all be thankful.
-  attribution: Attributed to Siddhārtha Gautama
+  attribution: Katha Upanishad 2.2.9 (trans. Eknath Easwaran)
+  checked: https://www.bmcm.org/inspiration/passages/immortal/
 - id: readings-every-blade-of-grass
   text: Every blade of grass has its angel that bends over it and whispers, grow, grow.
-  attribution: Bereishit Rabbah 10:6 (Midrash)
+  attribution: After Bereishit Rabbah 10:6 (Midrash)
+  checked: https://wist.info/talmud/36816/
 - id: readings-the-soul-that-has
   text: The soul that has seen the most truth shall come to the birth as a philosopher, or artist, or some musical and loving nature.
-  attribution: Plato, Phaedrus 248d
+  attribution: Plato, *Phaedrus* 248d (trans. Benjamin Jowett)
+  checked: https://www.gutenberg.org/cache/epub/1636/pg1636.txt
 - id: readings-the-highest-good-is
   text: The highest good is like water. Water gives life to the ten thousand things and does not strive. It flows in places men reject and so is like the Tao.
   attribution: Lao Tzu, Tao Te Ching Ch. 8
+  checked: https://terebess.hu/english/tao/gia.html
+  cite: Lao Tzu, *Tao Te Ching* 8 (trans. Gia-Fu Feng and Jane English)
 - id: readings-loss-is-nothing-else
   text: Loss is nothing else but change, and change is Nature’s delight.
-  attribution: Marcus Aurelius, Meditations IX.35
-- id: readings-in-a-culture-of
-  text: In a culture of gratitude, everyone knows that gifts will follow the circle of reciprocity and flow back to you again. Gratitude is the most powerful force for abundance.
-  attribution: Robin Wall Kimmerer, Braiding Sweetgrass
+  attribution: Marcus Aurelius, *Meditations* IX.35
+  checked: https://www.gutenberg.org/cache/epub/15877/pg15877.txt
 - id: readings-before-enlightenment-chop-wood
   text: Before enlightenment, chop wood, carry water. After enlightenment, chop wood, carry water.
-  attribution: Zen proverb
+  attribution: Modern Zen saying, after a verse of Layman Pang
+  checked: https://tricycle.org/article/green-koans-case-36-pang-splits-wood/
 - id: readings-where-there-is-ruin
   text: Where there is ruin, there is hope for a treasure.
-  attribution: Rumi, Masnavi
+  attribution: After Rumi, Masnavi II.2154
+  checked: https://archive.org/details/RUMITheMathnawiVol1Vol2
 - id: readings-look-again-at-that
   text: Look again at that dot. That’s here. That’s home. That’s us. On it everyone you love, everyone you know, everyone you ever heard of, every human being who ever was, lived out their lives.
-  attribution: Carl Sagan, Pale Blue Dot (1994)
+  attribution: Carl Sagan, *Pale Blue Dot* (1994)
+  checked: https://en.wikiquote.org/wiki/Carl_Sagan
 - id: readings-he-who-knows-others
   text: He who knows others is wise. He who knows himself is enlightened. He who conquers others has physical strength. He who conquers himself is truly strong.
   attribution: Lao Tzu, Tao Te Ching Ch. 33
+  checked: https://terebess.hu/english/tao/chan.html
+  cite: Lao Tzu, *Tao Te Ching* 33 (trans. Wing-tsit Chan)
 - id: readings-the-torah-was-not
   text: The Torah was not given to angels.
   attribution: Babylonian Talmud, Berakhot 25b
+  checked: https://www.halakhah.com/berakoth/berakoth_25.html
 - id: readings-waste-no-more-time
   text: Waste no more time arguing about what a good man should be. Be one.
-  attribution: Marcus Aurelius, Meditations X.16
+  attribution: Marcus Aurelius, *Meditations* X.16
+  checked: https://www.gutenberg.org/cache/epub/15877/pg15877.txt
 - id: readings-as-a-mother-would
   text: As a mother would risk her life to protect her child, her only child, even so should one cultivate a limitless heart with regard to all beings. With good will for the entire cosmos, cultivate a limitless heart.
-  attribution: Karaniya Metta Sutta, Sutta Nipata 1.8
-- id: readings-we-are-all-visitors
-  text: We are all visitors to this time, this place. We are just passing through. Our purpose here is to observe, to learn, to grow, to love, and then we return home.
-  attribution: Australian Aboriginal proverb
-- id: readings-that-which-permeates-all
-  text: That which permeates all, which nothing transcends and which, like the universal space around us, fills everything completely from within and without, that Supreme non-dual Brahman — that thou art.
-  attribution: Shankara, Vivekachudamani
-- id: readings-a-tree-is-not
-  text: A tree is not just a tree. It is a crossroads — a gathering place for fungi, insects, birds, bacteria, other plants. Everything in the forest is connected to everything else through a web of underground relationships.
-  attribution: Peter Wohlleben, The Hidden Life of Trees
+  attribution: Karaniya Metta Sutta, *Sutta Nipata* 1.8 (trans. Thanissaro Bhikkhu)
+  checked: https://www.accesstoinsight.org/tipitaka/kn/snp/snp.1.08.than.html
 - id: readings-a-man-should-be
   text: A man should be learned and wise, but not over-wise. For a wise man’s heart is seldom glad, if he is truly wise.
-  attribution: Hávamál, stanza 55
+  attribution: "*Hávamál*, stanza 55"
+  checked: https://www.gutenberg.org/cache/epub/14726/pg14726.txt
 - id: readings-the-master-said-is
   text: "The Master said: Is it not a joy to learn something and regularly practice it? Is it not a delight to have friends visit from afar? Is it not a superior person who is not annoyed when people fail to recognize their abilities?"
-  attribution: Confucius, Analects 1:1
-- id: readings-the-world-is-new
-  text: The world is new to us every morning — this is the gift of the Holy One. Every person should believe they are reborn each day.
-  attribution: Baal Shem Tov (adapted)
+  attribution: Confucius, *Analects* 1.1
+  checked: http://www.acmuller.net/con-dao/analects.html
 - id: readings-the-nitrogen-in-our
   text: The nitrogen in our DNA, the calcium in our teeth, the iron in our blood, the carbon in our apple pies were made in the interiors of collapsing stars. We are made of starstuff.
-  attribution: Carl Sagan, Cosmos (1980)
+  attribution: Carl Sagan, *Cosmos* (1980)
+  checked: https://www.goodreads.com/quotes/search?q=nitrogen+in+our+dna
 - id: readings-as-rivers-flowing-into
   text: As rivers flowing into the ocean find their final peace and their name and form disappear, so the wise, freed from name and form, find their way to the Supreme Being beyond all this.
-  attribution: Mundaka Upanishad 3.2.8
+  attribution: Mundaka Upanishad 3.2.8 (after Juan Mascaró)
+  checked: https://archive.org/details/UpanishadsbyJMascaro
 - id: readings-do-not-spoil-what
   text: Do not spoil what you have by desiring what you have not; remember that what you now have was once among the things you only hoped for.
-  attribution: Epicurus, Vatican Sayings
+  attribution: Epicurus, Vatican Sayings 35
+  checked: https://graciousquotes.com/quotes-with-sources/epicurus/
 - id: readings-those-who-know-do
   text: Those who know do not speak. Those who speak do not know.
   attribution: Lao Tzu, Tao Te Ching Ch. 56
-- id: readings-i-ask-not-for
-  text: I ask not for a lighter burden, but for broader shoulders.
-  attribution: Jewish proverb
+  checked: https://mpgtaijiquan.blogspot.com/2012/07/dao-de-jing-laozi-chapter-56.html
+  cite: Lao Tzu, *Tao Te Ching* 56 (trans. Dwight Goddard, 1919)

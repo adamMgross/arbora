@@ -1,9 +1,11 @@
 - id: companions-wind-extinguishes-a-candle
   text: '"Wind extinguishes a candle and energizes fire. Likewise with randomness, uncertainty, chaos: you want to use them, not hide from them. You want to be the fire and wish for the wind."'
   attribution: Nassim Nicholas Taleb, *Antifragile*
+  checked: https://perpetualcanon.blogspot.com/2020/02/book-review-nassim-nicholas-taleb.html
 - id: companions-the-antifragile-loves-randomness
   text: '"The antifragile loves randomness and uncertainty, which also means — crucially — a love of a certain class of errors. Antifragility has a singular property of allowing us to deal with the unknown, to do things without understanding them."'
-  attribution: Nassim Nicholas Taleb, *Antifragile*
+  attribution: Nassim Nicholas Taleb, *Antifragile* (abridged)
+  checked: https://fs.blog/antifragile/
 - id: companions-a-trackers-question-is
   text: "\"A tracker's question is not 'What do I want to find?' but 'What is here?' The difference is everything. One is about you. The other is about the world.\""
   attribution: Boyd Varty, *Lion Tracker's Guide to Life*

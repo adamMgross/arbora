@@ -1,72 +1,90 @@
 - id: principles-when-this-exists-that
   text: '"When this exists, that comes to be; with the arising of this, that arises. When this does not exist, that does not come to be; with the cessation of this, that ceases."'
   attribution: The Buddha, *Majjhima Nikaya* 115
+  checked: https://suttacentral.net/api/bilarasuttas/mn115/sujato?lang=en
 - id: principles-a-bay-is-a
-  text: '"A bay is a noun only if water is dead. When bay is a verb, it is alive... To be a hill, to be a sandy beach, to be a Saturday, all are possible verbs in a world where everything is alive."'
+  text: '"A bay is a noun only if water is dead. When bay is a noun, it is defined by humans, trapped between its shores and contained by the word... To be a hill, to be a sandy beach, to be a Saturday, all are possible verbs in a world where everything is alive."'
   attribution: Robin Wall Kimmerer, *Braiding Sweetgrass*
+  checked: https://www.goodreads.com/quotes/search?q=bay+is+a+noun+only+if+water+is+dead
 - id: principles-constantly-regard-the-universe
   text: '"Constantly regard the universe as one living being, having one substance and one soul; and observe how all things have reference to one perception, the perception of this one living being."'
   attribution: Marcus Aurelius, *Meditations* IV.40
+  checked: https://classics.mit.edu/Antoninus/meditations.mb.txt
 - id: principles-think-of-the-life
   text: "\"Think of the life you have lived until now as over and, as a dead man, see what's left as a bonus and live it according to Nature. Love the hand that fate deals you and play it as your own, for what could be more fitting?\""
-  attribution: Marcus Aurelius, *Meditations* VII.56
+  attribution: Marcus Aurelius, *Meditations* VII.56–57
+  checked: https://app.simplenote.com/publish/HHWgts
 - id: principles-all-conditioned-things-are
   text: '"All conditioned things are impermanent. When one sees this with wisdom, one turns away from suffering."'
   attribution: "*Dhammapada*, verse 277"
+  checked: https://www.accesstoinsight.org/tipitaka/kn/dhp/dhp.20.budd.html
 - id: principles-the-summit-of-mt
-  text: '"The summit of Mt. Everest is marine limestone... This is the kind of observation that makes geologists rapt and a little bit wild."'
+  text: '"If by some fiat I had to restrict all this writing to one sentence, this is the one I would choose: The summit of Mt. Everest is marine limestone."'
   attribution: John McPhee, *Annals of the Former World*
+  checked: https://en.wikiquote.org/wiki/John_McPhee
 - id: principles-more-than-those-who
   text: '"More than those who hate you, more than all your enemies, an undisciplined mind does greater harm."'
   attribution: "*Dhammapada*, verse 42"
+  checked: https://bmcm.org/inspiration/passages/blessing-well-trained-mind
 - id: principles-sit-and-forget-let
   text: '"Sit and forget. Let your limbs and body fall away, drive out perception and intellect, cast off form, do away with understanding, and make yourself identical with the Great Thoroughfare."'
-  attribution: Zhuangzi, Chapter 6
+  attribution: Zhuangzi, Chapter 6 (adapted from Burton Watson)
+  checked: https://terebess.hu/english/tao/Zhuangzi-Burton-Watson.pdf
 - id: principles-if-you-are-distressed
   text: '"If you are distressed by anything external, the pain is not due to the thing itself, but to your estimate of it; and this you have the power to revoke at any moment."'
   attribution: Marcus Aurelius, *Meditations* VIII.47
+  checked: https://graciousquotes.com/quotes-with-sources/marcus-aurelius/
 - id: principles-know-the-ways-of
   text: '"Know the ways of the ones who take care of you, so that you may take care of them. Introduce yourself. Be accountable as the one who comes asking for life. Ask permission before taking. Abide by the answer. Never take the first. Never take the last."'
   attribution: Robin Wall Kimmerer, *Braiding Sweetgrass*, "The Honorable Harvest"
+  checked: https://www.goodreads.com/quotes/search?q=know+the+ways+of+the+ones+who+take+care+of+you
 - id: principles-if-beings-knew-as
   text: '"If beings knew, as I know, the results of giving and sharing, they would not eat without having given."'
   attribution: The Buddha, *Itivuttaka* 26
+  checked: https://suttacentral.net/api/bilarasuttas/iti26/sujato?lang=en
 - id: principles-justice-is-nothing-other
   text: '"Justice is nothing other than the love of the wise, that is, love acting according to wisdom, directed above all to the common good."'
-  attribution: Seneca, paraphrased from *Letters to Lucilius*
+  attribution: After Gottfried Wilhelm Leibniz, who called justice the charity of the wise
+  checked: https://plato.stanford.edu/entries/leibniz-ethics/
 - id: principles-it-is-not-upon
   text: '"It is not upon you to finish the work, but neither are you free to desist from it."'
   attribution: Rabbi Tarfon, *Pirkei Avot* 2:16
+  checked: https://voices.sefaria.org/sheets/247438
 - id: principles-we-do-not-inherit
   text: '"We do not inherit the earth from our ancestors; we borrow it from our children."'
-  attribution: Attributed to indigenous teaching, widely cited
+  attribution: Modern saying, after Wendell Berry, *The Unforeseen Wilderness* (1971)
+  checked: https://quoteinvestigator.com/2013/01/22/borrow-earth/
 - id: principles-to-forget-your-ancestors
   text: '"To forget your ancestors is to be a brook without a source, a tree without a root."'
   attribution: Chinese proverb
 - id: principles-if-i-am-not
   text: '"If I am not for myself, who will be for me? But if I am only for myself, what am I? And if not now, when?"'
   attribution: Hillel the Elder, *Pirkei Avot* 1:14
+  checked: https://www.gutenberg.org/cache/epub/8547/pg8547.txt
 - id: principles-what-would-you-think
   text: '"What would you think of a person who could cure the illness of loneliness and chose not to?"'
   attribution: Sebastian Junger, *Tribe*
 - id: principles-thousands-of-candles-can
   text: '"Thousands of candles can be lighted from a single candle, and the life of the candle will not be shortened. Happiness never decreases by being shared."'
-  attribution: Attributed traditional Buddhist verse
+  attribution: "*The Teaching of Buddha* (Bukkyo Dendo Kyokai), modern commentary"
+  checked: https://www.goodreads.com/author_blog_posts/2071354-thousands-of-candles-can-be-lighted-from-a-single-candle-and-the-life
 - id: principles-do-not-accept-anything
   text: '"Do not accept anything by mere tradition... Do not accept anything just because it accords with your scriptures... Do not accept anything merely because it agrees with your pre-conceived notions... But when you know for yourselves that certain things are wholesome and good, then accept them and live up to them."'
-  attribution: The Buddha, *Kalama Sutta* (AN 3.65)
+  attribution: After the *Kalama Sutta* (AN 3.65), abridged paraphrase
+  checked: https://www.accesstoinsight.org/tipitaka/an/an03/an03.065.soma.html
 - id: principles-who-is-wise-one
   text: '"Who is wise? One who learns from every person. Who is mighty? One who subdues their own inclination. Who is rich? One who is happy with their lot."'
   attribution: Ben Zoma, *Pirkei Avot* 4:1
+  checked: https://www.sefaria.org/api/texts/Pirkei_Avot.4.1?context=0
 - id: principles-i-know-that-i
   text: '"I know that I know nothing."'
-  attribution: Socrates, as reported by Plato in the *Apology*
+  attribution: A later paraphrase of Socrates, in Plato, *Apology* 21d
+  checked: https://en.wikipedia.org/wiki/I_know_that_I_know_nothing
 - id: principles-the-tao-that-can
   text: '"The Tao that can be told is not the eternal Tao. The name that can be named is not the eternal name. The nameless is the beginning of heaven and earth."'
   attribution: Lao Tzu, *Tao Te Ching*, Chapter 1 (trans. Gia-Fu Feng & Jane English)
-- id: principles-if-i-spend-all
-  text: "\"If I spend all my time with creatures, this follows me and drags me down. Even the idea of God can drag me down... But in the breakthrough, where I become free of the will of God and of all God's works, there I am above all creatures and am neither God nor creature.\""
+  checked: https://terebess.hu/english/tao/gia.html
+- id: principles-in-the-breakthrough-on
+  text: "\"In the breakthrough, on the other hand, where I stand devoid of my own will and of the will of God and of all his works and of God himself, there I am above all created kind and am neither God nor creature.\""
   attribution: Meister Eckhart, Sermon 52
-- id: principles-you-are-not-a
-  text: '"You are not a drop in the ocean. You are the entire ocean in a drop."'
-  attribution: Rumi
+  checked: https://archive.org/download/minibooks/Blessed%20are%20the%20Poor%20%28Meister%20Eckhart%29_djvu.txt

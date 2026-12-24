@@ -1,15 +1,19 @@
 - id: prayers-i-woke-today-this
   text: "*I woke today. This is not guaranteed and never was. My ancestors — in every place of passage and peril — woke on mornings far harder than this and chose to continue. I continue in their name. Let me use this day with the seriousness it deserves.*"
-  attribution: Adapted from the Jewish *Modeh Ani* (morning gratitude prayer)
+  attribution: Inspired by the Jewish *Modeh Ani* (morning gratitude prayer)
+  checked: https://en.wikipedia.org/wiki/Modeh_Ani
 - id: prayers-waking-i-vow-with
   text: "*Waking, I vow with all beings to be grateful for each moment and to attend to it fully — not rehearsing the past, not drafting the future, but arriving here.*"
-  attribution: Adapted from Robert Aitken's Buddhist morning verse
+  attribution: Inspired by Robert Aitken's Buddhist morning verse
+  checked: https://terebess.hu/zen/mesterek/ait.pdf
 - id: prayers-we-give-thanks-for
   text: "*We give thanks for this food — for the soil that grew it, the sun and rain that fed it, the hands that harvested and prepared it. We eat not alone but together, and in doing so we remember that every meal connects us to the living world and to each other.*"
-  attribution: Adapted from the Jewish *hamotzi* and indigenous gratitude practices
+  attribution: Inspired by the Jewish *hamotzi*
+  checked: https://en.wikipedia.org/wiki/List_of_Jewish_prayers_and_blessings
 - id: prayers-this-food-is-the
   text: "*This food is the gift of the whole universe — the earth, the sky, and much hard work. May we eat in mindfulness so as to be worthy to receive it. May we transform our unskillful states of mind and learn to eat with moderation. May we take only foods that nourish us and prevent illness. We accept this food to realize the path of understanding and love.*"
   attribution: Adapted from Thich Nhat Hanh's Five Contemplations
+  checked: https://sites.google.com/site/caloosahatcheerisingtidesangha/practice-resources/gathas-for-the-practice
 - id: prayers-consider-this-plate-someone
   text: "*Consider this plate. Someone plowed. Someone planted. Someone harvested in heat. An animal, perhaps, gave its life. Rain fell on fields I will never see. All of it arrived here, ordinary and complete, asking nothing in return. Let me receive it without greed, eat what is sufficient, and waste nothing — remembering that the simplest meal, taken with awareness, is enough.*"
   attribution: Adapted from the Stoic practice of *prosoche* (attention) and Epictetus on simplicity at table
