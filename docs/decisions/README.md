@@ -15,6 +15,9 @@
 | 0011 | The decks are designed for phones first | accepted |
 | 0012 | The decks show the picture first, open the book on request, and draw without a daily limit | accepted |
 | 0013 | The Sky holds sixty-two plates, and its dome names only the seven heavens | accepted |
-| 0014 | The decks show public-domain pictures, committed as cropped masters and sized at build | accepted |
+| 0014 | The decks show public-domain pictures, committed as cropped masters and sized at build | accepted, whole-picture rule amended for Today by 0017 |
 | 0015 | Build a root-path candidate for servr | accepted |
 | 0016 | Every response carries a strict Content-Security-Policy | accepted |
+| 0017 | Today opens inside the window's painting, with one text and one answer | accepted |
+| 0018 | Every quotation in the canon names a source that was checked | accepted |
+| 0019 | Printed sheets are PDFs built with the site | accepted |

@@ -17,7 +17,7 @@ Node 22.22 or newer. `npm run build` writes the root-path build to `dist/`. `npm
 ## Layout
 
 ```
-src/content/    canon, prose pages, quotations, invocations, principles, Today's pools, the decks' cards
+src/content/    canon, prose pages, quotations, invocations, principles, Today's readings and portions, the printed sheets, the decks' cards
 src/pages/      routes ([slug].astro serves every canon and prose page)
 src/layouts/    page shells
 src/components/ markup pieces, with a stylesheet of the same name where they have one

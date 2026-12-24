@@ -51,9 +51,11 @@ Breaking one of these is a defect, not a tradeoff.
 
 ## Recipes
 
-- **Add a quotation:** append `{id, text, attribution}` to `src/content/passages/<page>.yml`, then add `<Passage id="..." />` where it belongs in `src/content/canon/<page>.mdx`. Text uses `*em*` for italics, `[text](url)` for links, and newlines for verse breaks.
+- **Add a quotation:** find its source first, then append `{id, text, attribution, checked}` to `src/content/passages/<page>.yml`. The id is the page and the opening words, and `checked` is the page you read it on. Say so in the attribution when it is adapted or abridged. Add `cite`, the full credit, if it will also be shown away from its page. Then add `<Passage id="..." />` where it belongs in `src/content/canon/<page>.mdx`. Text uses `*em*` for italics, `[text](url)` for links, and newlines for verse breaks.
 - **Add a canon page:** create `src/content/canon/<id>.mdx` with the frontmatter in `src/content.config.ts`. It is served at `canon-<id>.html`, so add its link to `canon.astro`. `npm run verify:dist` fails if the sitemap and the pages disagree.
-- **Add Today content:** edit `src/content/today.yml`. The pick is `dayOfYear % length`, so adding or removing an entry changes which entry every day maps to.
+- **Add a portion:** append an entry to `src/content/portions.yml` with the window (1 to 72), two passages from different traditions, a ground and ink color taken from the print, and `focus`, the horizontal percent of the picture to stand in. Run `npm run art:fetch stage`, commit the master, and look at `today.html#window-<n>` at phone size.
+- **Add a printed sheet:** append an entry to `src/content/sheets.yml` and link `<id>.pdf` from Rituals. The build stops if a panel overflows.
+- **Add a Today reading:** add a passage id to `readings` in `src/content/today.yml`. Readings show only in windows with no portion. The pick is `dayOfYear % length`, so adding or removing one changes which reading every day maps to.
 - **Add a styled component:** put its CSS beside it and add one `@import` line to `src/styles/index.css` in cascade order.
 - **Add browser behavior:** one file in `src/scripts/`, started from `main.ts`. Put any logic worth testing in `src/lib/` first.
 - **Add a deck card:** append an entry to `src/content/decks/wood.yml` or `sky.yml` with a `picture` record (title, artist, year, Commons file page, license, alt, and an optional `trim` in percent that cuts away any text), then run `npm run art:fetch <deck>`, check the contact sheet in `.art/` by eye, and commit the master. The Year's pictures are a list beside its 72 windows. A passage is `{text, attribution}` or `{ref: <canon passage id>}` when the canon already holds it. Wood cards in the Passage circle also need `question` and `table`.
@@ -64,7 +66,7 @@ Breaking one of these is a defect, not a tradeoff.
 - `CHARTER.md` holds personal details about the owner. It is gitignored and was purged from history on 2026-10-18 (`docs/decisions/0007`). Never track it, stage it with `git add -f`, or copy biographical details from it into site content, commits, tickets, or docs.
 - `.parity/` holds the recorded font HAR and built copies of old refs. It is gitignored. Delete `.parity/fonts.har` to re-record, then rerun the baseline self-comparison before trusting any result.
 - Parity candidates must be built with `npm run build:parity`. A different `SITE` changes the `og:image` and fails the head check.
-- Today's output depends on the local date, the hour, and `Math.random`. The harness freezes all three. Do not compare it by hand.
+- Today's output depends on the date, the sun's height at the reader's place, and the time zone. The harness freezes the clock. Do not compare it by hand. `today.html#window-<n>` opens any window.
 - `tests/unit/daily.test.ts` keeps the original day-number formula as an oracle, including its off-by-one in the first hour of each day under daylight saving time (`arb-65hn`). Fixing the bug means replacing that test.
 - Only Chromium is tested (`arb-589u`). The `phone` Playwright project is Chromium at an iPhone viewport with touch, not WebKit, though iOS Safari and iOS Chrome both run WebKit.
 - The prose pre-commit hook rejects em dashes and semicolons in added Markdown lines and in comments. Rendered copy in HTML, YAML values, and `.mdx` is exempt.

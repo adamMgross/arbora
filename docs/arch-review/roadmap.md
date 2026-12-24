@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated 2026-12-23, from the [first principal review](2026-12-23.md). Nothing here is approved yet.
+Last updated 2026-12-23, from the [first principal review](2026-12-23.md). The owner approved every recommendation the same day.
 
 Arbora becomes a year that people read together. Each five-day window has a painting, an ancient text, and an answer from another tradition. You arrive inside the picture, and next year the window returns with what you wrote.
 
@@ -22,10 +22,8 @@ flowchart LR
 
 | Outcome | Bet | Work items | Waiting to learn |
 |---|---|---|---|
-| Every ancient voice on the site really said it | Foundation 1 | Proposed | How many lines fail, and the owner's rule for them |
-| Passages have lasting names | Foundation 2 | [arb-g4c9](../../.tickets/arb-g4c9.md), then [arb-fcfg](../../.tickets/arb-fcfg.md) | Which wording wins |
-| Today opens on this window's painting, text and answer | Portion, Painted Hours | Proposed | Whether it is still wanted on the eighth day |
-| One sheet carries the spring equinox, March 20 | Folded Page | Proposed | Whether a guest will read from it |
+| Live with the new Today through the winter windows | Portion, Painted Hours | None, the owner uses it | Whether it is still wanted on the eighth day, and which pairs to change |
+| Put the equinox sheet on a table, March 20 | Folded Page | None, the owner prints it | Whether a guest will read from it |
 
 ## Next
 
@@ -45,7 +43,14 @@ flowchart LR
 
 ## Shipped
 
-Nothing yet.
+| Outcome | Bet | Work items | When |
+|---|---|---|---|
+| Every ancient voice on the site has a checked source | Foundation 1 | [arb-3b59ab](../../.tickets/arb-3b59ab.md) | 2026-12-23 |
+| Passages have lasting names, and Today points at them | Foundation 2 | [arb-fcfg](../../.tickets/arb-fcfg.md) | 2026-12-23 |
+| One clock for the season, the window, and the hour | Foundation 3 | [arb-0d248d](../../.tickets/arb-0d248d.md) | 2026-12-23 |
+| Thirteen windows have a text and an answer | Portion | [arb-5d8be2](../../.tickets/arb-5d8be2.md) | 2026-12-23 |
+| Today opens inside the window's painting | Painted Hours | [arb-a5c31c](../../.tickets/arb-a5c31c.md) | 2026-12-23 |
+| The spring equinox fits on one folded sheet | Folded Page | [arb-3097f7](../../.tickets/arb-3097f7.md) | 2026-12-23 |
 
 ## Parked
 

@@ -4,7 +4,7 @@ Where Arbora could go, reviewed from time to time. Each review is fixed once com
 
 | Date | The picture | Bets proposed | Taken up | Shipped | Tasks clean |
 |---|---|---|---|---|---|
-| [2026-12-23](2026-12-23.md) | A year that people read together, seen from inside a painting | 4 | 0 | 0 | 4 of 9 |
+| [2026-12-23](2026-12-23.md) | A year that people read together, seen from inside a painting | 4 | 3 | 3 | 4 of 9 |
 
 ## People
 

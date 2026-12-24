@@ -4,19 +4,19 @@ Read Current State first. The Log is append-only, newest last, and is corrected 
 
 ## Current State
 
-**Phase:** Restructure complete and the site is live. The three reflection decks show the picture first, open the book on request, and draw without a daily limit (decision 0012). All three decks show public-domain pictures (decision 0014): the Wood's 52 American landscape paintings, the Sky's 62 Doré, Flammarion, and Verne engravings with NASA's Island Three, and the Year's 72 Hokusai and Hiroshige prints. Each deck's YAML is the record of its pictures. `docs/research/deck-pictures/` keeps the matches as first approved, and 24 cards now show a different work, listed in the Log for the owner's review (`arb-sevh`).
+**Phase:** Restructure complete and the site is live. Today opens inside the painting for the current five-day window, with one text and an answer from another tradition (decision 0017). Thirteen of the 72 windows have a pair: 64 to 72, 1 to 3, and 10. Every quotation in the canon's traditions names the source it was checked against (decision 0018). The spring equinox has a printable folded sheet (decision 0019). The three reflection decks show the picture first, open the book on request, and draw without a daily limit (decision 0012). All three decks show public-domain pictures (decision 0014): the Wood's 52 American landscape paintings, the Sky's 62 Doré, Flammarion, and Verne engravings with NASA's Island Three, and the Year's 72 Hokusai and Hiroshige prints. Each deck's YAML is the record of its pictures. `docs/research/deck-pictures/` keeps the matches as first approved, and 24 cards now show a different work, listed in the Log for the owner's review (`arb-sevh`).
 
 **Deployed vs main:** The iMac serves https://arbora.tailcf72eb.ts.net/ through Tailscale Funnel. Use `servr ship arbora` for authorized releases from `main`. GitHub runs CI on pushes to `main` and pull requests targeting it. [Release workflow](deploy/README.md)
 
-**What works, verified 2026-12-23:** `npm run ci` checks format and types, runs 140 unit tests and 8 content-integrity tests, verifies the 25-page builds under `/` and `/arbora/`, and runs 64 Chromium tests at each base path, all under the Content-Security-Policy in `deploy/nginx.conf` (decision 0016). The live service serves the root and nested routes and hashed assets over public HTTPS. On 2026-10-18 the three decks were walked through in Playwright's WebKit build on iPhone SE, iPhone 15, iPhone 15 Pro Max, and iPhone 15 landscape, and in Chromium on a Galaxy S24, with no console errors, no page errors, and no horizontal overflow.
+**What works, verified 2026-12-23:** `npm run ci` checks format and types, runs 190 unit tests and 8 content-integrity tests, verifies the 25-page builds under `/` and `/arbora/`, and runs 70 Chromium tests at each base path, all under the Content-Security-Policy in `deploy/nginx.conf` (decision 0016). The live service serves the root and nested routes and hashed assets over public HTTPS. On 2026-10-18 the three decks were walked through in Playwright's WebKit build on iPhone SE, iPhone 15, iPhone 15 Pro Max, and iPhone 15 landscape, and in Chromium on a Galaxy S24, with no console errors, no page errors, and no horizontal overflow.
 
-**Sizes, measured from `dist/`:** main script 4.3 KB gzipped, stylesheet 11,891 bytes gzipped (ceiling 12 KB), scene chunks 4.4 KB (Wood), 9.9 KB (Sky), 3.8 KB (Year) gzipped, loaded only on their pages. The 186 masters are 46 MB in the repository (Wood 8.5, Sky 22, Year 15), and `dist/` is 71 MB with 548 WebP files, largest 508 KB (the Sky's Mars) against the 600 KB budget `verify:dist` enforces. A draw loads one picture, two on the Year.
+**Sizes, measured from `dist/`:** main script 8.4 KB gzipped (ceiling 10 KB), stylesheet 12,180 bytes gzipped (ceiling 12 KB, or 12,288 bytes), `today.html` 32 KB gzipped, scene chunks 4.4 KB (Wood), 9.9 KB (Sky), 3.8 KB (Year) gzipped, loaded only on their pages. The 186 masters are 46 MB in the repository (Wood 8.5, Sky 22, Year 15), and `dist/` is 87 MB. Today's 13 large pictures add 6.1 MB of masters, and the largest WebP is 547 KB (the longest night) against the 600 KB budget `verify:dist` enforces. A draw loads one picture, two on the Year.
 
 **Blockers:** none. Orphaned pre-rewrite commits on GitHub still hold personal details until the move to a fresh repository (`arb-54cu`, decision 0007). The workflow's action majors target the deprecated Node 20 (`arb-nlmj`).
 
-**Direction:** The first principal review proposes four bets and is waiting for the owner's choice. [Roadmap](docs/arch-review/roadmap.md)
+**Direction:** The owner approved every recommendation in the first principal review. Three of its four bets have shipped a first version, and the lamp waits for an owned domain. [Roadmap](docs/arch-review/roadmap.md)
 
-**Open questions:** Which wording wins where Today and the canon pages disagree (`arb-g4c9`). Two deck items need people rather than code: the owner's read for tone (`arb-y8k3`) and a reading of the Native-sourced cards by Native readers, with a packet on the ticket (`arb-kbpk`). Which Meditations translation the canon's V.24 passage really is (`arb-w81y`).
+**Open questions:** Whether Today's morning invocations and the ones on Practices should be one set (`arb-g4c9`). The owner has not yet read the thirteen pairs or the restored quotations. S. Ansky's section needs a real line from *The Dybbuk*. Two deck items need people rather than code: the owner's read for tone (`arb-y8k3`) and a reading of the Native-sourced cards by Native readers, with a packet on the ticket (`arb-kbpk`).
 
 **Untested assumptions:**
 
@@ -30,6 +30,9 @@ Read Current State first. The Log is append-only, newest last, and is corrected 
 | The web app manifest and its icons load under the policy | medium, `manifest-src` and `img-src` allow them, but headless Chromium never fetches a manifest |
 | Cache-first HTML shows a new deploy one navigation late | high, read from `src/pwa/sw.template.js` |
 | A tall picture fits a phone screen, by the `62svh` cap on the card | medium, seen at 390 by 844, but the drawn card is random, so no test pins the tallest |
+| The picture draws back smoothly while a thumb scrolls on a real iPhone | medium, checked frame by frame in Chromium at an iPhone viewport, not on a device |
+| The equinox sheet prints and folds true on a home printer | medium, seen as an image, not printed |
+| The credits of lines from books still in copyright | medium, checked against excerpts and secondary pages (`docs/research/quotation-check-2026-12-23.md`) |
 | No two cards show two impressions of one design | medium, checked by eye on 2026-10-20, while the test compares only source files |
 | Commons keeps serving the recorded sources, which matters only when `npm run art:fetch` reruns | medium, masters are committed so builds never fetch |
 | Parity screenshots are stable across machines | medium, shown on this machine with recorded fonts only, and the deck pages differ even against themselves (`arb-0yit`) |
@@ -223,3 +226,13 @@ Three pairs of Year cards had picked one print, and two more impressions of one 
 **Findings:** Four lines credited to Marcus Aurelius, the Buddha, and Aristotle fail a source check, and the Hafiz readings are Daniel Ladinsky's own poems. Relighting a painting by the hour looked like a photo filter, and a depth effect split a painted figure in two, so both ideas were dropped. A picture can persist across pages under the current security policy, but the page scripts run once and leave Today blank.
 
 **Left unfinished:** No work items are filed. The owner chooses the bets first.
+
+### 2026-12-23 (the new Today, checked quotations, and the equinox sheet)
+
+**Done:** Built the approved recommendations. Today opens inside the window's print, draws back to show all of it, and gives a text and an answer (`arb-a5c31c`, `arb-5d8be2`, decision 0017). One clock now decides the window, season, and hour (`arb-0d248d`). Passages are named by their opening words and Today points at them (`arb-fcfg`, `arb-ceno`). A source check of 240 lines removed 20, changed the wording of 15, and corrected the credit of 71 (`arb-3b59ab`, `arb-w81y`, decision 0018, [results](docs/research/quotation-check-2026-12-23.md)). The spring equinox sheet is linked from Rituals (`arb-3097f7`, decision 0019). The shuffle buttons are gone, and so is their bug (`arb-uzsg`).
+
+**Findings:** The ancestral page had a garbled Amichai poem and a wrong word in Milosz, both restored. A new `.day` class on Today hid the Sky's dome at noon, because the Sky uses the same name. The Sky's daytime test caught it.
+
+**Verification:** 190 unit tests, 8 integration tests, and 70 browser tests at each base path passed. A text comparison of every other page against the previous build showed only quotations, credits, and the sheet link. The thirteen windows, a window with no pair, reduced motion, and an iPhone SE size were checked by eye.
+
+**Left unfinished:** 59 windows have no pair. Four modern lines on Principles and Science could not be settled and are listed in the results. `npm audit` reports 8 advisories in the build tools, one critical, in Vite.

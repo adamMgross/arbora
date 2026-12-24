@@ -4,10 +4,12 @@ A static site built by Astro from validated content files. Facts live in YAML an
 
 ```
  src/content/            canon/*.mdx  pages/*.mdx  passages/*.yml  invocations.yml
-                         principles.yml  today.yml  decks/{wood,sky,year}.yml
+                         principles.yml  today.yml  portions.yml  sheets.yml
+                         decks/{wood,sky,year}.yml
         |   src/content.config.ts: Zod schemas, yamlListLoader, reference() checks
         v
- src/lib/                routes.ts  canon.ts  pages.ts  sitemap.ts  today-pools.ts
+ src/lib/                routes.ts  canon.ts  pages.ts  sitemap.ts  hour.ts  stage.ts
+        |                portions.ts  today-view.ts  sheet.ts  pictures.ts
         |                sky-math.ts  sky-dome.ts  year-windows.ts  journal.ts  wood-walk.ts
         |                (pure: values in, values out)
         v
@@ -15,7 +17,8 @@ A static site built by Astro from validated content files. Facts live in YAML an
         |                   Passage Invocation Breadcrumb CanonNav CanonToc TreeDiagram decor/*
         |                   Deck (renders <arbora-scene> with the deck's JSON)  DeckBacks
         v
- src/pages/              [slug].astro  index  today  tree  canon  sitemap.xml.ts  robots.txt.ts
+ src/pages/              [slug].astro  index  today  tree  canon  [sheet].pdf.ts
+                         sitemap.xml.ts  robots.txt.ts
         |
         v  astro build  (format: 'file', so today.html stays today.html)
  dist/                   *.html  _astro/<hash>.css  _astro/<hash>.js  _astro/{wood,sky,year}.<hash>.js
@@ -35,12 +38,18 @@ A static site built by Astro from validated content files. Facts live in YAML an
 
 | Module | Owns | Must not know about |
 |---|---|---|
-| `src/content/` | Every authored fact: passages, invocations, principles, Today's rotation pools, canon and prose pages, and the three decks' cards under `decks/`. | Markup, styling, URLs beyond page ids. |
+| `src/content/` | Every authored fact: passages, invocations, principles, Today's readings, the portions, the printed sheets, canon and prose pages, and the three decks' cards under `decks/`. | Markup, styling, URLs beyond page ids. |
 | `src/content.config.ts` | The schema of each collection and the references between them. | Rendering. |
 | `src/lib/yaml-list-loader.ts` | Reading YAML lists from disk, rejecting duplicate ids. The only content-side file I/O. | What a passage or invocation is. |
 | `src/lib/routes.ts` | The named pages and the nav order. | Content. |
 | `src/lib/canon.ts` | Turning a canon entry into layout props: title, breadcrumb, pager, table of contents. | Astro. |
-| `src/lib/daily.ts`, `season.ts`, `saved-readings.ts` | Pure Today logic: day number, season, time of day, shuffle, saved-reading storage rules. | The DOM, the clock (callers pass `Date` and `random`). |
+| `src/lib/hour.ts` | The one clock: which window, season, and part of the day it is, and whether the moon is full. | The DOM, the clock (callers pass `Date` and a place). |
+| `src/lib/portions.ts`, `today-view.ts` | What makes a pair valid, and what Today shows for a window. | The DOM, drawing. |
+| `src/lib/stage.ts` | Where the opening picture sits at each scroll position. | The DOM. |
+| `src/lib/daily.ts`, `saved-readings.ts` | The day number, the pick for the day, and the storage rules for saved readings. | The DOM, the clock (callers pass `Date`). |
+| `src/lib/sheet.ts` | Laying out one folded sheet as a PDF. | Where the text comes from. |
+| `src/lib/pictures.ts` | Sizing a committed master, for cards and for Today's opening. | Which page asked. |
+| `src/lib/year-notes.ts` | The shape of a notebook line, shared by the Year and Today. | Storage, the DOM. |
 | `src/lib/sitemap.ts`, `pages.ts` | Sitemap and robots text, the list of built pages. | The filesystem. |
 | `src/lib/sky-math.ts`, `sky-dome.ts` | Approximate positions of the Sun, Moon, and planets, their altitude over a place, and the dome's state: which lights are up, where every plate's light stands, where a drawn plate lands, and the heavens line kept with a saved entry. | The DOM, the clock (callers pass `Date`), drawing. |
 | `src/lib/year-windows.ts`, `wood-walk.ts` | The 72-window calendar math and the walk's rules: order of positions, the last kept line, light positions. | The DOM, content. |
@@ -59,7 +68,7 @@ A static site built by Astro from validated content files. Facts live in YAML an
 
 Raw bytes become typed values at two boundaries. At build time `yamlListLoader` and Astro's `glob` loader parse YAML and MDX frontmatter, and the Zod schemas in `src/content.config.ts` validate every field. An unknown field, a duplicate id, a dangling `reference()`, or a deck card naming art that is not drawn, or a picture record with a source outside Commons or a license other than public domain or CC0, fails the build. `Deck.astro` fails the build when a card's master is missing from `src/assets/decks`. `Deck.astro` resolves a card's passage references against the canon and fails the build on a missing one. In the browser, `parseSaved` in `src/lib/saved-readings.ts` and `parseJournal` in `src/lib/journal.ts` validate what `localStorage` returns before anything uses it. Today's pools and each deck's cards arrive as one JSON script element that the page's script parses once.
 
-Typed values become wire format in four places: HTML (rendered by components), the Today pools and deck JSON in their pages, the saved-readings array in `localStorage`, and the three deck journals in `localStorage`.
+Typed values become wire format in four places: HTML (rendered by components), the Today and deck JSON in their pages, the saved-readings array in `localStorage`, and the three deck journals in `localStorage`.
 
 ## External systems
 
@@ -80,7 +89,7 @@ Source Sans 3 and the tree page's Source Code Pro are requested and unused (`arb
 | The Wood's walks | `localStorage` key `arbora-wood`, one journal object | Entries are `{iso, cards, line, status, outcome}` with `status` kept or branch. |
 | The Sky's ascents | `localStorage` key `arbora-sky`, one journal object | Entries are `{iso, plate, heavens, line, status}` with `status` kept or set. |
 | The reader's place | `localStorage` key `arbora-place`, `{lat, lon}` | Written only when the reader taps "Read the sky over where you are", rounded to a tenth of a degree. An empty value means the California default (`docs/decisions/0010`). |
-| The Year's notebook | `localStorage` key `arbora-year`, one journal object | Entries are `{iso, w, y, text}`, one line per window per year. |
+| The Year's notebook | `localStorage` key `arbora-year`, one journal object | Entries are `{iso, w, y, text}`, one line per window per year. The Year and Today both write it. |
 | Offline cache | Cache Storage, one cache named `arbora-<10 hex>` | Replaced when the build changes. The worker only deletes older caches starting with `arbora-`. |
 
 A journal is `{entries}`. Journals written before `docs/decisions/0012` also carry `lastDay` and `draw`, which are read and dropped. `parseJournal` keeps every field an entry carries, reads a missing field as null, and returns an empty journal for anything it cannot read, so a new field is added beside the old ones and an older page still reads a newer record.
@@ -115,7 +124,7 @@ Invariants a reviewer can check. Where the code does not hold one yet, the ticke
 
 1. **Pure core.** `src/lib/` imports no DOM and does no I/O, except `yaml-list-loader.ts` (reads files at build time) and `pages.ts` (reads Astro collections). Only `src/scripts/` and `src/scenes/*/index.ts` touch the DOM.
 2. **One scroll listener.** `src/scripts/scroll.ts` registers the only `scroll` listener. Handlers register through `onScroll`.
-3. **Closed sets are types.** `Season` and `TimeOfDay` are unions, and Today's heading lookup is a record keyed by `TimeOfDay`, so a new value fails the type check.
+3. **Closed sets are types, and there is one clock.** `Season` and `PartOfDay` are unions in `src/lib/hour.ts`, and Today's lookup is a record keyed by `PartOfDay`, so a new value fails the type check. Pinned by `tests/unit/hour.test.ts`.
 4. **Content is validated.** Every collection schema is `strictObject`. Passage, invocation, principle, and today ids are unique. Pinned by `tests/integration/content-integrity.test.ts`.
 5. **Saved readings accrete.** `parseSaved` accepts the original shape and preserves unknown fields. Pinned by `tests/unit/saved-readings.test.ts`.
 6. **URLs are stable.** Every page and asset of the original site is still built. Pinned by the route check in `tests/parity/run.mjs`.
@@ -129,10 +138,11 @@ Invariants a reviewer can check. Where the code does not hold one yet, the ticke
 14. **The picture first, and no limit on draws.** Until the reader asks, a drawn card shows its picture and its name and no other text, the book opens only on Read, and every deck can be drawn again at once, any number of times a day (`docs/decisions/0012`). Pinned by `tests/e2e/decks.spec.ts`.
 15. **The decks work on a phone.** At an iPhone 15 viewport every deck runs edge to edge with no side scroll, touch targets are at least 44 px, and the result of each tap comes into view. Pinned by the `phone` project, which runs `tests/e2e/decks.spec.ts` and `tests/e2e/phone.spec.ts`.
 16. **Every page runs under one strict policy.** `deploy/nginx.conf` holds the security headers, no script is inline, and no page breaks the policy (`docs/decisions/0016`). Pinned by `tests/e2e/security.spec.ts` and by the fixture in `tests/e2e/test.ts`, which fails any browser test that sees a violation.
+17. **Every quotation was checked.** Passages in the canon's traditions, on Today, in a portion, and on a printed sheet carry `checked` (`docs/decisions/0018`). Pinned by `tests/unit/sources.test.ts`, `readings.test.ts`, and `portions.test.ts`.
+18. **Today opens on a picture that then shows whole.** The foot of the picture meets the text at every scroll position, and each portion's colors pass AAA for the text (`docs/decisions/0017`). Pinned by `tests/unit/stage.test.ts`, `portions.test.ts`, and `tests/e2e/today.spec.ts`.
 
 Known drift from the Shape:
 
 - About 112 `rgba()` literals copy light-mode palette values and ignore dark mode (`arb-748i`).
 - `index.astro`, `today.astro`, `tree.astro`, and `canon.astro` hold their page copy in markup (`arb-6dmi`).
 - Canon tables of contents repeat their headings, unchecked (`arb-waph`).
-- Passage ids are generated from position, so they are not yet safe to store elsewhere (`arb-fcfg`).

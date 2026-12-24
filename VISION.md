@@ -13,7 +13,7 @@ The owner, reading mostly on a phone in the spare minutes of an ordinary day, an
 ## Utility goals
 
 1. Every page is readable and navigable on a phone. Touch targets are at least 44 px and typography holds at mobile sizes. The oracle decks are opened almost only on phones, in Safari and Chrome on iOS, so they are designed for the phone first (`docs/decisions/0011`). Pinned for the decks by the `phone` project in `playwright.config.ts`, not yet for the other pages.
-2. Today shows a morning invocation, a reading, and an evening reflection that are the same for a given day and different on the next, and can be shuffled and saved. Pinned by `tests/e2e/behavior.spec.ts` and `tests/unit/daily.test.ts`.
+2. Today opens inside the painting for this five-day window, then gives one ancient text and an answer from another tradition. Everyone reads the same page, and a text can be saved or sent. A window with no pair yet shows the reading for the day. Pinned by `tests/e2e/today.spec.ts`.
 3. The site works offline after the first visit. Pinned by `tests/e2e/pwa.spec.ts`.
 4. The iMac serves the site as static files through servr. `npm run ci` verifies the root-path build and exercises subpath support.
 5. Every page path that existed before the restructure still works on the current origin. Pinned by the route check in `npm run parity`.
