@@ -46,6 +46,17 @@ const portions = defineCollection({
   }),
 });
 
+const sheets = defineCollection({
+  loader: yamlListLoader('src/content/sheets.yml'),
+  schema: z.strictObject({
+    title: z.string().min(1),
+    portion: reference('portions'),
+    together: reference('passages'),
+    question: z.string().min(1),
+    closing: reference('passages'),
+  }),
+});
+
 const invocations = defineCollection({
   loader: yamlListLoader('src/content/invocations.yml'),
   schema: z.strictObject({
@@ -212,6 +223,7 @@ const year = defineCollection({
 export const collections = {
   passages,
   portions,
+  sheets,
   invocations,
   canon,
   pages,

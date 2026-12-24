@@ -25,9 +25,13 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@astrojs/mdx": "^8.1.0",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/eb-garamond": "^5.3.1",
+    "@pdf-lib/fontkit": "^1.1.1",
     "@playwright/test": "^1.64.1",
     "@types/node": "^26.6.5",
     "astro": "^7.4.0",
+    "pdf-lib": "^1.17.1",
     "pixelmatch": "^8.0.0",
     "pngjs": "^7.0.0",
     "prettier": "^3.9.10",

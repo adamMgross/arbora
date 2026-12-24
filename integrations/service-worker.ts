@@ -6,7 +6,7 @@ export interface BuiltFile {
 }
 
 const WORKER = 'sw.js';
-const CACHED_ON_VIEW = /\.webp$/;
+const CACHED_ON_VIEW = /\.(webp|pdf)$/;
 
 export function renderServiceWorker(template: string, files: BuiltFile[], serverConfig = ''): string {
   if (!template.includes('__CACHE_NAME__') || !template.includes('__PRECACHE_URLS__')) {
