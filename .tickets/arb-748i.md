@@ -17,3 +17,7 @@ src/styles/tokens.css redefines the palette in dark mode with inverted meanings,
 
 Dark mode changes only semantic tokens, palette colors are referenced through color-mix or tokens, and a check forbids palette rgba literals.
 
+
+## Note 2026-12-24T05:36:29Z
+
+Settled by the redesign: The dark scheme and its palette were removed by decision 0020 (99a7323). No check forbids color literals.
