@@ -26,6 +26,14 @@ async function expectNoSideScroll(page: Page) {
 }
 
 async function expectTouchSized(page: Page) {
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity)
+        .map((animation) => animation.finished),
+    ).then(() => undefined),
+  );
   const small = await page.evaluate(() =>
     [
       ...document.querySelectorAll(

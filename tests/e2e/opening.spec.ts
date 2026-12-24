@@ -63,15 +63,30 @@ test('a door opens its chapter, the end leads to the next, and back returns to t
   await expect(door).toBeInViewport();
 });
 
-test('a link to a principle on the old long page lands on its door', async ({ page }) => {
-  await page.goto('principles.html#principle-5');
-  await expect(page.locator('.door', { hasText: 'Remember Your Ancestors' })).toBeInViewport({ ratio: 0.6 });
-});
-
-test('a link to a voice in the canon lands on that voice', async ({ page }) => {
-  await page.goto('canon-stoics.html#seneca');
-  await expect(page.locator('#seneca')).toBeInViewport();
-});
+for (const [path, target] of [
+  ['principles.html#principle-5', '#principle-5'],
+  ['canon-stoics.html#seneca', '#seneca'],
+  ['canon-poetry.html#kabir', '#kabir'],
+] as const) {
+  test(`a link to ${path} settles with the top of ${target} in view`, async ({ page }) => {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    const top = () => page.locator(target).evaluate((element) => Math.round(element.getBoundingClientRect().top));
+    let settled = Number.NaN;
+    await expect
+      .poll(
+        async () => {
+          const before = settled;
+          settled = await top();
+          return settled === before;
+        },
+        { intervals: [250] },
+      )
+      .toBe(true);
+    expect(settled).toBeGreaterThanOrEqual(0);
+    expect(settled).toBeLessThan(40);
+  });
+}
 
 test('home names the current window and leads into Today', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-23T21:00:00-08:00'));

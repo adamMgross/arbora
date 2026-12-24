@@ -90,6 +90,7 @@ test.describe('the year', () => {
     await page.locator('#year-draw').click();
     await expect(page.locator('#year-book')).toBeEmpty();
     await page.reload();
+    await page.locator('arbora-scene').scrollIntoViewIfNeeded();
     await page.locator('arbora-scene.mounted').waitFor();
     await expect(page.locator('#year-pair > div').nth(1).locator('.face')).toHaveCount(0);
     await expect(page.locator('#year-draw')).toBeEnabled();
@@ -108,11 +109,13 @@ test.describe('the year', () => {
     await expect(page.locator('.nb-line')).toHaveCount(2);
     await expect(page.locator('.nb-line').nth(1).locator('.seal')).toHaveText('2026');
     await page.reload();
+    await page.locator('arbora-scene').scrollIntoViewIfNeeded();
     await page.locator('arbora-scene.mounted').waitFor();
     await page.locator('#year-notes').click();
     await expect(page.locator('.nb-line').nth(1)).toContainText('Goldfields all the way to the levee.');
     await page.clock.setSystemTime(new Date('2027-04-22T12:00:00-07:00'));
     await page.reload();
+    await page.locator('arbora-scene').scrollIntoViewIfNeeded();
     await page.locator('arbora-scene.mounted').waitFor();
     await page.locator('#year-notes').click();
     await expect(page.locator('.nb-line').first()).toContainText('Goldfields all the way to the levee.');
@@ -210,6 +213,7 @@ test.describe('the sky', () => {
     expect(stored.entries[0]).toMatchObject({ line: 'Quiet, and the moon low.', status: 'kept' });
     expect(String(stored.entries[0]!.heavens)).toContain('Tonight · The Moon in');
     await page.reload();
+    await page.locator('arbora-scene').scrollIntoViewIfNeeded();
     await page.locator('arbora-scene.mounted').waitFor();
     await adjustEyes(page);
     await look(page);
@@ -253,6 +257,7 @@ test.describe('the sky', () => {
       plates.map((p) => p.id),
     );
     await page.reload();
+    await page.locator('arbora-scene').scrollIntoViewIfNeeded();
     await page.locator('arbora-scene.mounted').waitFor();
     await adjustEyes(page);
     for (let i = 0; i < 4; i++) {
@@ -332,6 +337,7 @@ test.describe('the wood', () => {
     expect(Object.values(stored.entries[0]!.cards as Record<string, string>)).toEqual([name]);
     expect(stored.entries[1]).toMatchObject({ status: 'branch' });
     await page.reload();
+    await page.locator('arbora-scene').scrollIntoViewIfNeeded();
     await page.locator('arbora-scene.mounted').waitFor();
     await expect(page.locator('#wood-enter')).toBeVisible();
   });
@@ -386,6 +392,7 @@ test.describe('the wood', () => {
     await page.locator('#wood-outcome-save').click();
     await expect(page.locator('#wood-return .return')).toContainText('What came of it: It fed the garden.');
     await page.reload();
+    await page.locator('arbora-scene').scrollIntoViewIfNeeded();
     await page.locator('arbora-scene.mounted').waitFor();
     await page.locator('#wood-past').click();
     await expect(page.locator('#wood-return .return')).toContainText('What came of it: It fed the garden.');
@@ -441,6 +448,7 @@ test.describe('the sky over where you are', () => {
     expect(await page.evaluate(() => localStorage.getItem('arbora-place'))).toBe('{"lat":-33.9,"lon":151.2}');
     expect(await labels()).not.toEqual(californiaLabels);
     await page.reload();
+    await page.locator('arbora-scene').scrollIntoViewIfNeeded();
     await page.locator('arbora-scene.mounted').waitFor();
     await expect(page.locator('#sky-place')).toHaveText('Return to the California sky');
     await page.locator('#sky-place').click();
