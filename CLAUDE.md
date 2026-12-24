@@ -43,7 +43,7 @@ Breaking one of these is a defect, not a tradeoff.
 
 - A restructuring commit passes `npm run parity` against the previous version with zero differences. A behavior change is its own commit, and the parity run then shows only the intended differences.
 - Every page keeps its path on the current origin (`docs/decisions/0002`).
-- Content moves verbatim. Rewording, deduplicating, or normalizing a quotation is a separate commit and, where two copies disagree, the owner's call (`arb-g4c9`).
+- Content moves verbatim. Rewording, deduplicating, or normalizing a quotation is a separate commit. Where two copies disagree the canon's wording stands, checked against its source (`docs/decisions/0018`).
 - Facts have one home. Adding a quotation, invocation, principle, or Today reading means editing a content file, not markup.
 - Content goes in YAML values and `.mdx`, never `.md`, so the prose hook does not reject its em dashes.
 - `src/styles/index.css` is the only importer of stylesheets and no CSS uses `@layer` (`docs/decisions/0005`).

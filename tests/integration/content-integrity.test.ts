@@ -69,6 +69,19 @@ describe('content integrity', () => {
     expect(output).toContain('Unknown passage id "no-such-passage"');
   }, 120_000);
 
+  it('fails the build when Today names an invocation that does not exist', () => {
+    const dir = freshCopy();
+    const file = join(dir, 'src/content/today.yml');
+    writeFileSync(
+      file,
+      readFileSync(file, 'utf8').replace('invocation: practice-ancestors', 'invocation: no-such-one'),
+    );
+    const { ok, output } = build(dir);
+    rmSync(dir, { recursive: true, force: true });
+    expect(ok).toBe(false);
+    expect(output).toContain('Unknown invocation id "no-such-one"');
+  }, 120_000);
+
   it('fails the build when a canon entry points at a neighbor that does not exist', () => {
     const dir = freshCopy();
     const file = join(dir, 'src/content/canon/stoics.mdx');

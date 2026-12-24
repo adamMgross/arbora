@@ -21,7 +21,7 @@ Today also kept its own copies of the canon's passages, in different words.
 - A line with no source is removed. A line by a known modern writer is credited to that writer, so the Hafiz poems are Daniel Ladinsky's.
 - A paraphrase, a splice, or an adaptation says so in its credit.
 - A garbled quotation is restored from the source, or replaced by a line the same writer did write.
-- The canon's wording wins over Today's. Today's readings are now references to passages, and a passage may carry `cite`, its full credit for use away from its page.
+- The canon's wording wins over Today's. Today's readings are now references to passages, and a passage may carry `cite`, its full credit for use away from its page. The same holds for the eleven invocations that Today shared with Practices. They differed in one closing sentence, and Today now shows the Practices text.
 - A reading links to a canon page only when the passage is on that page.
 
 ## Consequences

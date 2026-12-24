@@ -102,6 +102,8 @@ const pages = defineCollection({
   }),
 });
 
+const hourText = z.union([z.string().min(1), z.strictObject({ invocation: reference('invocations') })]);
+
 const today = defineCollection({
   loader: yamlListLoader('src/content/today.yml'),
   schema: z.strictObject({
@@ -111,9 +113,9 @@ const today = defineCollection({
       autumn: z.string().min(1),
       winter: z.string().min(1),
     }),
-    morningInvocations: z.array(z.string().min(1)).min(1),
+    morningInvocations: z.array(hourText).min(1),
     readings: z.array(reference('passages')).min(1),
-    eveningReflections: z.array(z.string().min(1)).min(1),
+    eveningReflections: z.array(hourText).min(1),
   }),
 });
 

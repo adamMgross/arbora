@@ -28,6 +28,13 @@ const voiceOf = (id: string, pageId?: string): Voice => {
 };
 const voice = ({ passage, voice, page }: PortionVoice): Voice => ({ ...voiceOf(passage, page), voice });
 
+const hourText = async (entry: (typeof today.morningInvocations)[number]): Promise<string> => {
+  if (typeof entry === 'string') return entry;
+  const invocation = await getEntry(entry.invocation);
+  if (!invocation) throw new Error(`Unknown invocation id "${entry.invocation.id}" on the Today page`);
+  return plain(invocation.data.text);
+};
+
 const portions = await Promise.all(
   (await getCollection('portions')).map(async ({ id, data }) => {
     const flat = ({ passage, page, ...rest }: typeof data.text) => ({ ...rest, passage: passage.id, page: page?.id });
@@ -58,8 +65,8 @@ const day: TodayData = {
   ),
   portions,
   readings: today.readings.map(({ id }) => voiceOf(id)),
-  morning: today.morningInvocations,
-  evening: today.eveningReflections,
+  morning: await Promise.all(today.morningInvocations.map(hourText)),
+  evening: await Promise.all(today.eveningReflections.map(hourText)),
 };
 const json = JSON.stringify(day).replace(/</g, '\\u003c');
 const description = 'One ancient text for these five days, an answer from another tradition, and a picture to stand in.';
