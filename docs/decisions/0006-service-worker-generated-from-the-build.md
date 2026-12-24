@@ -19,7 +19,7 @@ An Astro integration (`integrations/pwa.ts`) renders `src/pwa/sw.template.js` af
 
 ## Consequences
 
-Any change to any shipped file renames the cache, so a deploy evicts the old pages. The strategy is still cache-first, so a visitor sees the new version one navigation after the worker updates. `tests/unit/service-worker.test.ts` pins the naming rules, `scripts/verify-dist.mjs` checks every precache entry exists, and `tests/e2e/pwa.spec.ts` installs the worker and loads a page offline.
+Any change to any shipped file renames the cache, so a deploy evicts the old pages. Pages were cache-first until decision 0021. `tests/unit/service-worker.test.ts` pins the naming rules, `scripts/verify-dist.mjs` checks every precache entry exists, and `tests/e2e/pwa.spec.ts` installs the worker and loads a page offline.
 
 ## Alternatives rejected
 

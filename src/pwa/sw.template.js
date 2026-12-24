@@ -5,7 +5,9 @@ const PRECACHE_URLS = __PRECACHE_URLS__;
 self.addEventListener('install', function(event) {
     event.waitUntil(
         caches.open(CACHE_NAME).then(function(cache) {
-            return cache.addAll(PRECACHE_URLS);
+            return cache.addAll(PRECACHE_URLS.map(function(url) {
+                return new Request(url, { cache: 'reload' });
+            }));
         }).then(function() {
             return self.skipWaiting();
         })
@@ -35,6 +37,17 @@ self.addEventListener('fetch', function(event) {
         event.respondWith(
             fetch(event.request).catch(function() {
                 return caches.match(event.request);
+            })
+        );
+        return;
+    }
+
+    if (event.request.mode === 'navigate') {
+        event.respondWith(
+            fetch(event.request, { cache: 'no-cache' }).catch(function() {
+                return caches.match(event.request).then(function(cached) {
+                    return cached || Response.error();
+                });
             })
         );
         return;

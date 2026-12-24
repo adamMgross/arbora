@@ -71,7 +71,7 @@ Breaking one of these is a defect, not a tradeoff.
 - Parity candidates must be built with `npm run build:parity`. A different `SITE` changes the `og:image` and fails the head check.
 - Today's output depends on the date, the sun's height at the reader's place, and the time zone. The harness freezes the clock. Do not compare it by hand. `today.html#window-<n>` opens any window.
 - `tests/unit/daily.test.ts` keeps the original day-number formula as an oracle, including its off-by-one in the first hour of each day under daylight saving time (`arb-65hn`). Fixing the bug means replacing that test.
-- Only Chromium is tested (`arb-589u`). The `phone` Playwright project is Chromium at an iPhone viewport with touch, not WebKit, though iOS Safari and iOS Chrome both run WebKit.
+- The `iphone` Playwright project runs the opening and Today in WebKit, the engine of every iPhone browser. The `phone` project is Chromium at an iPhone viewport, and the decks run only there (`arb-589u`). WebKit can run page scripts before the stylesheet applies, so never trust one measurement taken at startup.
 - The prose pre-commit hook rejects em dashes and semicolons in added Markdown lines and in comments. Rendered copy in HTML, YAML values, and `.mdx` is exempt.
 - Deck elements toggled with the `hidden` attribute also carry `display` rules, so `Deck.css` ends with a doubled-class `[hidden]` rule. Keep it last in that file.
 - `deploy/nginx.conf` sends a strict Content-Security-Policy that `npm run dev` does not. A new outside origin or inline script works in development and is blocked in production, and `npm run test:e2e` catches it. Specs import `test` from `tests/e2e/test.ts`, not from Playwright, to get that check.

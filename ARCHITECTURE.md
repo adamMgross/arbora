@@ -64,7 +64,7 @@ A static site built by Astro from validated content files. Facts live in YAML an
 | `src/layouts/` | The page shell: head, nav, footer, and the two ways a page opens, a painting or a deck. | Where content comes from. |
 | `src/components/` | One piece of markup each, with a stylesheet of the same name where it has one. | Other components' internals. |
 | `src/pages/` | Routes. `[slug].astro` serves every canon, prose, chapter, and deck page. | Prose. |
-| `src/scripts/` | Browser behavior, one file per concern, started in order by `main.ts`. `scenes.ts` defines `<arbora-scene>` and imports a scene module when the element nears the viewport. | Astro and the content layer. |
+| `src/scripts/` | Browser behavior, one file per concern, started in order by `main.ts`. `scenes.ts` defines `<arbora-scene>` and imports its scene module. | Astro and the content layer. |
 | `src/styles/` | Global tokens, base, opening, prose, shell, motion, print, and Today's styles. | Components' private rules. |
 | `integrations/` | Build-time work after Astro finishes: generating `sw.js`. | Page content. |
 | `tests/parity/` | Comparing a build to a prior version of the site. A refactoring tool. | The site's source. |
@@ -114,7 +114,7 @@ CI builds twice. `npm run quality` builds for the site root and runs the tests. 
 
 The three decks are the first scenes, and they set the shape (`docs/decisions/0008`).
 
-- A scene is a custom element (`<arbora-scene data-scene="...">`) defined once in `src/scripts/scenes.ts`. When the element comes within 400 px of the viewport it imports its module from `src/scenes/<name>/index.ts` and calls `mount(root, env)`. Pages without a scene ship none of the scene code, and each scene is its own chunk.
+- A scene is a custom element (`<arbora-scene data-scene="...">`) defined once in `src/scripts/scenes.ts`. It imports its module from `src/scenes/<name>/index.ts` and calls `mount(root, env)`. Pages without a scene ship none of the scene code, and each scene is its own chunk.
 - A scene reads its content from the JSON script `Deck.astro` renders inside the element, and builds its own markup. Astro renders no deck markup beyond the element and a `<noscript>` line.
 - `env` carries the clock, the random source, the storage, and the location lookup. Nothing in a scene calls `new Date()`, `Math.random`, or `localStorage` directly, so the end-to-end tests install a clock and a seeded random.
 - Colors are CSS custom properties referenced with `var()` inside the SVG strings and defined per deck in `Deck.css`. Script never carries a color.
@@ -134,7 +134,7 @@ Invariants a reviewer can check. Where the code does not hold one yet, the ticke
 5. **Saved readings accrete.** `parseSaved` accepts the original shape and preserves unknown fields. Pinned by `tests/unit/saved-readings.test.ts`.
 6. **URLs are stable.** Every page and asset of the original site is still built. Pinned by the route check in `tests/parity/run.mjs`.
 7. **The deployed path works.** Every internal reference resolves under the base path every link into a page names a place that exists, and the sitemap matches the built pages. Pinned by `scripts/verify-dist.mjs` in `npm run ci`.
-8. **The cache name tracks the content.** `sw.js` is generated, its name is a hash of every built file and of `deploy/nginx.conf`, and it precaches exactly the built files. Cached pages keep the headers they arrived with, so a header change must rename the cache too. Pinned by `tests/unit/service-worker.test.ts`.
+8. **The cache name tracks the content.** `sw.js` is generated, its name is a hash of every built file and of `deploy/nginx.conf`, and it precaches exactly the built files. Pages come from the network first and the cache only offline, so a release shows at once. Cached pages keep the headers they arrived with, so a header change must rename the cache too. Pinned by `tests/unit/service-worker.test.ts` and `tests/e2e/pwa.spec.ts`.
 9. **CSS has one order.** `src/styles/index.css` is the only importer of stylesheets and lists every owner file in cascade order. There is no `@layer`. `!important` appears only in `motion.css` and `print.css`.
 10. **Refactors are inert.** A restructuring commit passes `npm run parity` with zero differences.
 11. **Scenes load only where they are used.** A page without an `<arbora-scene>` requests no scene chunk, and a deck page requests only its own. Pinned by the hub test in `tests/e2e/decks.spec.ts`.

@@ -9,6 +9,7 @@ export function createStage(page: HTMLElement) {
   const frame = page.querySelector<HTMLElement>('.opening-stage')!;
   const image = frame.querySelector('img')!;
   let box: StageBox | null = null;
+  let styled = false;
 
   const place = (scrollY: number) => {
     if (!box) return;
@@ -18,6 +19,7 @@ export function createStage(page: HTMLElement) {
   };
 
   const measure = () => {
+    styled = getComputedStyle(frame).position === 'fixed';
     if (reducedMotion() || !matchMedia(PHONE).matches) {
       box = null;
       image.removeAttribute('style');
@@ -36,12 +38,10 @@ export function createStage(page: HTMLElement) {
   };
 
   onScroll(place);
-  let width = window.innerWidth;
-  window.addEventListener('resize', () => {
-    if (window.innerWidth === width) return;
-    width = window.innerWidth;
-    measure();
-  });
+  // WebKit can run this before the stylesheet applies, and a phone's toolbar changes the height while reading.
+  new ResizeObserver(() => {
+    if (!styled || frame.clientWidth !== box?.width) measure();
+  }).observe(frame);
   return { measure };
 }
 

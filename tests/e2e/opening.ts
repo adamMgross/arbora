@@ -1,4 +1,4 @@
-import type { Page } from './test';
+import { expect, type Page } from './test';
 
 export const picture = (page: Page) =>
   page.evaluate(() => {
@@ -19,5 +19,16 @@ export const wholeAt = (page: Page) =>
   page.evaluate(() => {
     const image = document.querySelector<HTMLImageElement>('.opening-stage img')!;
     const stage = document.querySelector('.opening-stage')!;
-    return stage.clientHeight - (stage.clientWidth * image.height) / image.width;
+    return Math.ceil(stage.clientHeight - (stage.clientWidth * image.height) / image.width);
   });
+
+/** The picture once the stylesheet has applied, since WebKit runs scripts before it does. */
+export async function filledPicture(page: Page) {
+  await expect
+    .poll(async () => {
+      const { top, bottom, stage } = await picture(page);
+      return Math.abs(bottom - top - stage);
+    })
+    .toBeLessThan(1);
+  return picture(page);
+}

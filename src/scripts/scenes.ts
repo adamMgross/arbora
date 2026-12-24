@@ -12,20 +12,7 @@ class ArboraScene extends HTMLElement {
   private started = false;
 
   connectedCallback(): void {
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((e) => e.isIntersecting)) {
-            io.disconnect();
-            void this.start();
-          }
-        },
-        { rootMargin: '400px 0px' },
-      );
-      io.observe(this);
-    } else {
-      void this.start();
-    }
+    void this.start();
   }
 
   private async start(): Promise<void> {

@@ -1,20 +1,19 @@
 import { resolve } from 'node:path';
 import { listPages } from '../parity/site.mjs';
-import { picture, wholeAt } from './opening';
+import { filledPicture, picture, wholeAt } from './opening';
 import { expect, test } from './test';
 
 const pages: string[] = listPages(resolve(process.env.E2E_DIR ?? 'dist'));
 const DECKS = ['wood.html', 'sky.html', 'year.html'];
-const phoneOnly = () => test.skip(test.info().project.name !== 'phone', 'the painting fills only a phone');
+const phoneOnly = () => test.skip(test.info().project.name === 'e2e', 'the painting fills only a phone');
 
 for (const path of ['index.html', 'principles.html', 'cosmology-tao.html', 'canon-stoics.html'])
   test(`${path} opens inside its painting, then shows all of it`, async ({ page }) => {
     phoneOnly();
     await page.goto(path);
-    const filled = await picture(page);
+    const filled = await filledPicture(page);
     expect(filled.left).toBeLessThanOrEqual(0);
     expect(filled.right).toBeGreaterThanOrEqual(filled.width);
-    expect(filled.bottom - filled.top).toBeCloseTo(filled.stage, 0);
     await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), await wholeAt(page));
     await expect
       .poll(async () => {
@@ -87,6 +86,18 @@ for (const [path, target] of [
     expect(settled).toBeLessThan(40);
   });
 }
+
+test('a toolbar that shrinks mid-scroll does not move the text', async ({ page }) => {
+  phoneOnly();
+  await page.goto('principles.html');
+  await filledPicture(page);
+  await page.evaluate(() => scrollTo(0, 100));
+  await expect.poll(async () => (await picture(page)).text).toBeLessThan(600);
+  const before = await picture(page);
+  await page.setViewportSize({ width: before.width, height: 740 });
+  await expect.poll(async () => (await picture(page)).stage).toBe(740);
+  expect((await picture(page)).text).toBeCloseTo(before.text, 0);
+});
 
 test('home names the current window and leads into Today', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-23T21:00:00-08:00'));

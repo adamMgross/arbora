@@ -21,6 +21,7 @@ export default defineConfig({
   },
   projects: [
     { name: 'e2e', testIgnore: /(phone|today)\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
+    { name: 'iphone', testMatch: /(opening|today)\.spec\.ts/, use: { ...devices['iPhone 15'] } },
     {
       name: 'phone',
       testMatch: /(decks|opening|phone|today)\.spec\.ts/,

@@ -23,12 +23,12 @@ Read Current State first. The Log is append-only, newest last, and is corrected 
 | Assumption | Confidence |
 |---|---|
 | The CI workflow runs on GitHub after the Pages cutover | medium, the YAML declares push and pull request events and the full test command passed locally (`arb-nlmj`) |
-| Safari and Firefox render the site as Chromium does, including `var()` inside SVG presentation attributes and `transform-box: fill-box` on the Year's needle | medium for the decks in WebKit, checked by hand on 2026-10-18 with Playwright's WebKit build, low for Firefox and for the other pages (`arb-589u`) |
+| Firefox and the decks in Safari render as Chromium does, including `var()` inside SVG presentation attributes and `transform-box: fill-box` on the Year's needle | medium for the decks in WebKit, checked by hand on 2026-10-18 with Playwright's WebKit build, low for Firefox and for the other pages (`arb-589u`) |
 | A real iPhone behaves like the WebKit build at an iPhone viewport, including `svh` units, the 3D card flip, smooth scrolling, and the tap feedback | medium, not tried on a device |
 | Older Safari still gets a nav blur, since the minifier keeps only the unprefixed `backdrop-filter` | medium, depends on the build's browser targets |
 | Safari and Firefox accept the Content-Security-Policy as Chromium does, and Safari before 15.4 loses only inline styles | medium, read from the directive support tables, not run (`arb-589u`) |
 | The web app manifest and its icons load under the policy | medium, `manifest-src` and `img-src` allow them, but headless Chromium never fetches a manifest |
-| Cache-first HTML shows a new deploy one navigation late | high, read from `src/pwa/sw.template.js` |
+| A phone that still holds the worker from before 2026-12-24 shows its saved page once more, then stays current | medium, read from `src/pwa/sw.template.js`, seen on the owner's phone |
 | A tall picture fits a phone screen, by the `62svh` cap on the card | medium, seen at 390 by 844, but the drawn card is random, so no test pins the tallest |
 | The picture draws back smoothly while a thumb scrolls on a real iPhone | medium, checked frame by frame in Chromium at an iPhone viewport, not on a device |
 | The equinox sheet prints and folds true on a home printer | medium, seen as an image, not printed |
@@ -246,3 +246,13 @@ Three pairs of Year cards had picked one print, and two more impressions of one 
 **Verification:** `npm run ci` passed 314 unit tests, 10 integration tests, and 71 browser tests at each base path. The 13 painting tests were then added to the phone run, where they had been left out, and passed under `/arbora/`. Every line of text on the old build was looked for in the new one, and only the parts cut from Home and one label on the Canon are gone. No old in-page link lost its place outside Home and Today. About 45 views were checked by eye at iPhone 15 and SE size in Chromium.
 
 **Left unfinished:** Not tried on a real iPhone. Fonts still load from Google (`arb-7r1s`).
+
+### 2026-12-24 (new releases show at once, and the paintings work on an iPhone)
+
+**Done:** Pages now come from the server whenever the reader is online, and from the saved copy only when offline (`arb-cc1c4f`, decision 0021). Hashed styles, scripts, and pictures still come from the saved copy first. The opening measures itself again once the stylesheet applies, and ignores the browser toolbar growing or shrinking. Links into a page jump to their place instead of gliding (`arb-60868b`, fixed the same day in another session), and a deck loads at once, so reloading below it no longer leaves it blank. The phone tests now also run in WebKit, the engine every iPhone browser uses, here and on GitHub.
+
+**Findings:** The owner opened the site after the redesign and saw the old Home with its broken menu. The server had the new site, and the service worker had answered with the saved page first. Checking the new menu in WebKit showed a second fault: WebKit runs the page script before the stylesheet applies, so the painting was measured at its full height, filled the screen far too large, and never drew back properly. Every painted page had this, and Chromium never showed it. A third was a link into the canon stopping about 900 px past its heading, because the page shrank under the glide when the fonts loaded.
+
+**Verification:** Each fault was reproduced by a failing test or trace first. A stale saved page gives way online and still opens offline. The painting tests fail in WebKit on the old script and pass on the new one. Links into the Stoics missed 72 of 72 times in Chromium and 2 of 72 in WebKit, and none after. An independent reviewer passed the change in WebKit and named the toolbar risk, which a test then reproduced as an 81 px jump.
+
+**Left unfinished:** A weak signal has no time limit, and a picture that cannot load shows a broken icon (`arb-ec9b49`). Not tried on a real iPhone.

@@ -7,7 +7,7 @@
 | 0003 | Migrate in refactor commits behind a parity gate, then fix behavior separately | accepted |
 | 0004 | Authored facts live in validated content collections | accepted |
 | 0005 | The stylesheet is plain global CSS from owner files in one explicit order | accepted |
-| 0006 | The service worker is generated from the build output | accepted, cache name amended by 0016 |
+| 0006 | The service worker is generated from the build output | accepted, cache name amended by 0016 and page strategy by 0021 |
 | 0007 | Personal details are kept out of the repository and its history | accepted |
 | 0008 | The reflection decks are lazy scene modules over validated collections with one journal shape | accepted, journal shape amended by 0012 |
 | 0009 | The Sky deck reads the real heavens for a fixed California location and shows no numbers | accepted, heavens line amended by 0012 |
@@ -22,3 +22,4 @@
 | 0018 | Every quotation in the canon names a source that was checked | accepted |
 | 0019 | Printed sheets are PDFs built with the site | accepted |
 | 0020 | A painting opens every page, and long pages open one chapter at a time | accepted |
+| 0021 | Pages come from the network first, and from the saved copy only offline | accepted |

@@ -1,4 +1,4 @@
-import { picture, wholeAt } from './opening';
+import { filledPicture, picture, wholeAt } from './opening';
 import { expect, test, type Page } from './test';
 
 const LONGEST_NIGHT = new Date('2026-12-23T21:00:00-08:00');
@@ -14,10 +14,9 @@ async function openToday(page: Page, at: Date, hash = '') {
 
 test('the picture fills the screen, then draws back until all of it is showing', async ({ page }) => {
   await openToday(page, LONGEST_NIGHT);
-  const filled = await picture(page);
+  const filled = await filledPicture(page);
   expect(filled.left).toBeLessThanOrEqual(0);
   expect(filled.right).toBeGreaterThanOrEqual(filled.width);
-  expect(filled.bottom - filled.top).toBeCloseTo(filled.stage, 0);
 
   await page.evaluate((y) => scrollTo(0, y), await wholeAt(page));
   await expect
@@ -54,8 +53,7 @@ test('a window with no pair yet still opens inside its picture, with the reading
   await expect(page.locator('h1')).toHaveText('May Gray settles on the coast');
   await expect(page.locator('#day-answer')).toBeHidden();
   await expect(page.locator('#text-words')).not.toBeEmpty();
-  const filled = await picture(page);
-  expect(filled.bottom - filled.top).toBeCloseTo(filled.stage, 0);
+  const filled = await filledPicture(page);
   expect(filled.left).toBeLessThanOrEqual(0);
 });
 
