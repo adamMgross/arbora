@@ -1,6 +1,7 @@
 import type { YearData } from '../../lib/decks';
-import { loadJournal, storeJournal, withEntry, type Journal, type JournalEntry } from '../../lib/journal';
+import { loadJournal, storeJournal, withEntry, type Journal } from '../../lib/journal';
 import { esc, f } from '../../lib/svg';
+import { YEAR_KEY, isNote, notesFor } from '../../lib/year-notes';
 import {
   formatRange,
   needleAngle,
@@ -14,17 +15,6 @@ import { byId, credit, passageHtml, question, readData } from '../book';
 import type { SceneEnv } from '../env';
 import { reveal, wait } from '../motion';
 import { ringSvg, windowFace, yearBack, type WindowCard } from './art';
-
-const KEY = 'arbora-year';
-
-interface NoteEntry extends JournalEntry {
-  w: number;
-  y: number;
-  text: string;
-}
-
-const isNote = (e: JournalEntry): e is NoteEntry =>
-  typeof e.w === 'number' && typeof e.y === 'number' && typeof e.text === 'string';
 
 const STAGE = `
 <div class="year-layout">
@@ -62,10 +52,10 @@ export function mount(root: HTMLElement, env: SceneEnv): void {
     picture: data.pictures[index]!,
   });
 
-  let journal: Journal = loadJournal(env.storage, KEY);
+  let journal: Journal = loadJournal(env.storage, YEAR_KEY);
   const save = (next: Journal) => {
     journal = next;
-    storeJournal(env.storage, KEY, journal);
+    storeJournal(env.storage, YEAR_KEY, journal);
   };
   let drawn: number | null = null;
   let rotation = needleAngle(today);
@@ -89,11 +79,7 @@ export function mount(root: HTMLElement, env: SceneEnv): void {
     pair.innerHTML = `<div>${windowFace(card(today))}</div><div>${yours}</div>`;
   };
 
-  const notes = (w: number) =>
-    journal.entries
-      .filter(isNote)
-      .filter((n) => n.w === w)
-      .sort((a, b) => a.y - b.y);
+  const notes = (w: number) => notesFor(journal, w);
 
   const notebookText = () =>
     journal.entries
