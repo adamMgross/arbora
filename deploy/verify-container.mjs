@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { assertSecurityHeaders } from './security-headers.mjs';
 
 const [address, expectedOrigin] = process.argv.slice(2);
 const origin = new URL(expectedOrigin).origin;
@@ -7,7 +8,13 @@ async function read(path, type) {
   const response = await fetch(new URL(path, address), { redirect: 'error', signal: AbortSignal.timeout(5000) });
   assert.equal(response.status, 200, path);
   assert.match(response.headers.get('content-type') ?? '', type, path);
+  checkHeaders(response, path);
   return response;
+}
+
+function checkHeaders(response, path) {
+  assertSecurityHeaders((name) => response.headers.get(name), path);
+  assert.doesNotMatch(response.headers.get('server') ?? '', /\d/, `${path}: Server must not name a version`);
 }
 
 const page = async (path) => (await read(path, /^text\/html\b/)).text();
@@ -48,5 +55,7 @@ await (await read('/sw.js', /javascript/)).arrayBuffer();
 for (const path of ['/arbora/', '/_astro/missing.js', '/missing-page']) {
   const response = await fetch(new URL(path, address), { redirect: 'error', signal: AbortSignal.timeout(5000) });
   assert.equal(response.status, 404, path);
+  checkHeaders(response, path);
 }
 console.log('ok: service worker and HTTP 404 for missing routes and assets');
+console.log('ok: security headers on every response, errors included');

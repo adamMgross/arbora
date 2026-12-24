@@ -58,8 +58,9 @@ const types = {
   '.woff2': 'font/woff2',
 };
 
-export function serve(dir, port = 0, prefix = '') {
+export function serve(dir, port = 0, prefix = '', headers = {}) {
   const server = createServer((req, res) => {
+    for (const [name, value] of Object.entries(headers)) res.setHeader(name, value);
     let pathname = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     if (prefix) {
       if (pathname !== prefix && !pathname.startsWith(`${prefix}/`)) return void res.writeHead(404).end('not found');

@@ -8,7 +8,7 @@ Read Current State first. The Log is append-only, newest last, and is corrected 
 
 **Deployed vs main:** The iMac serves https://arbora.tailcf72eb.ts.net/ through Tailscale Funnel. Use `servr ship arbora` for authorized releases from `main`. GitHub runs CI on pushes to `main` and pull requests targeting it. [Release workflow](deploy/README.md)
 
-**What works, verified 2026-12-15:** `npm run ci` checks format and types, runs 139 unit tests and 8 content-integrity tests, verifies the 25-page builds under `/` and `/arbora/`, and runs 60 Chromium tests at each base path. The live service serves the root and nested routes and hashed assets over public HTTPS. On 2026-10-18 the three decks were walked through in Playwright's WebKit build on iPhone SE, iPhone 15, iPhone 15 Pro Max, and iPhone 15 landscape, and in Chromium on a Galaxy S24, with no console errors, no page errors, and no horizontal overflow.
+**What works, verified 2026-12-23:** `npm run ci` checks format and types, runs 140 unit tests and 8 content-integrity tests, verifies the 25-page builds under `/` and `/arbora/`, and runs 64 Chromium tests at each base path, all under the Content-Security-Policy in `deploy/nginx.conf` (decision 0016). The live service serves the root and nested routes and hashed assets over public HTTPS. On 2026-10-18 the three decks were walked through in Playwright's WebKit build on iPhone SE, iPhone 15, iPhone 15 Pro Max, and iPhone 15 landscape, and in Chromium on a Galaxy S24, with no console errors, no page errors, and no horizontal overflow.
 
 **Sizes, measured from `dist/`:** main script 4.3 KB gzipped, stylesheet 11,891 bytes gzipped (ceiling 12 KB), scene chunks 4.4 KB (Wood), 9.9 KB (Sky), 3.8 KB (Year) gzipped, loaded only on their pages. The 186 masters are 46 MB in the repository (Wood 8.5, Sky 22, Year 15), and `dist/` is 71 MB with 548 WebP files, largest 508 KB (the Sky's Mars) against the 600 KB budget `verify:dist` enforces. A draw loads one picture, two on the Year.
 
@@ -24,6 +24,8 @@ Read Current State first. The Log is append-only, newest last, and is corrected 
 | Safari and Firefox render the site as Chromium does, including `var()` inside SVG presentation attributes and `transform-box: fill-box` on the Year's needle | medium for the decks in WebKit, checked by hand on 2026-10-18 with Playwright's WebKit build, low for Firefox and for the other pages (`arb-589u`) |
 | A real iPhone behaves like the WebKit build at an iPhone viewport, including `svh` units, the 3D card flip, smooth scrolling, and the tap feedback | medium, not tried on a device |
 | Older Safari still gets a nav blur, since the minifier keeps only the unprefixed `backdrop-filter` | medium, depends on the build's browser targets |
+| Safari and Firefox accept the Content-Security-Policy as Chromium does, and Safari before 15.4 loses only inline styles | medium, read from the directive support tables, not run (`arb-589u`) |
+| The web app manifest and its icons load under the policy | medium, `manifest-src` and `img-src` allow them, but headless Chromium never fetches a manifest |
 | Cache-first HTML shows a new deploy one navigation late | high, read from `src/pwa/sw.template.js` |
 | A tall picture fits a phone screen, by the `62svh` cap on the card | medium, seen at 390 by 844, but the drawn card is random, so no test pins the tallest |
 | No two cards show two impressions of one design | medium, checked by eye on 2026-10-20, while the test compares only source files |
@@ -201,3 +203,13 @@ Three pairs of Year cards had picked one print, and two more impressions of one 
 **Done:** The owner approved the move to https://arbora.tailcf72eb.ts.net/. Public checks passed for the homepage, nested pages, and hashed assets before GitHub Pages was retired. The old address returned HTTP 404 after retirement. The GitHub CI workflow runs the full test gate on pushes and pull requests targeting `main`. The [release runbook](deploy/README.md) covers shipping to the iMac from either development machine (`arb-wj6m`, servr A04).
 
 **Verification:** `npm run ci` passed 139 unit tests, 8 integration tests, and 60 browser tests at each of the two base paths. Both 25-page builds passed distribution verification. The updated CI workflow has been checked locally and will get its first GitHub-hosted run after landing.
+
+### 2026-12-23 (security headers and pinned base images)
+
+**Done:** Every Nginx response, errors included, now carries a strict Content-Security-Policy, `nosniff`, frame denial, and `Referrer-Policy: no-referrer`, and the `Server` header no longer names a version (`arb-097404`, decision 0016). The browser tests serve the build under the headers in `deploy/nginx.conf`, and a shared fixture fails any test that sees a policy violation. Both base images are pinned by digest at the versions the tags named today, Node 22.24.0 and Nginx 1.30.9.
+
+**Findings:** the service worker answers from its cache, and a cached page keeps the headers it arrived with. A header change alone would not have renamed the cache, so returning visitors would have kept pages without a policy. The cache name now hashes `deploy/nginx.conf` too.
+
+**Verification:** without the headers, 3 of the 4 new security tests failed, and removing any one outside source, `data:`, or `style-src-attr` from the policy failed at least one test. With them, `npm run ci` passed 140 unit tests, 8 integration tests, and 64 browser tests at each base path. The image built from this branch, run as user 101 with no capabilities and a read-only root, passed `deploy/verify-container.mjs` and 22 browser tests, and `curl` showed the headers on `/`, a hashed script, a 404, and a 400.
+
+**Left unfinished:** the change is on a branch and not deployed.

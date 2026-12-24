@@ -69,4 +69,5 @@ Breaking one of these is a defect, not a tradeoff.
 - Only Chromium is tested (`arb-589u`). The `phone` Playwright project is Chromium at an iPhone viewport with touch, not WebKit, though iOS Safari and iOS Chrome both run WebKit.
 - The prose pre-commit hook rejects em dashes and semicolons in added Markdown lines and in comments. Rendered copy in HTML, YAML values, and `.mdx` is exempt.
 - Deck elements toggled with the `hidden` attribute also carry `display` rules, so `Deck.css` ends with a doubled-class `[hidden]` rule. Keep it last in that file.
+- `deploy/nginx.conf` sends a strict Content-Security-Policy that `npm run dev` does not. A new outside origin or inline script works in development and is blocked in production, and `npm run test:e2e` catches it. Specs import `test` from `tests/e2e/test.ts`, not from Playwright, to get that check.
 - The deck end-to-end tests install a fake clock. The Sky's dark adaptation starts from an IntersectionObserver, so a test scrolls the dome into view and waits for the `adapting` class before advancing the clock.

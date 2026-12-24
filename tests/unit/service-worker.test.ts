@@ -45,6 +45,11 @@ describe('renderServiceWorker', () => {
     expect(nameOf(renderServiceWorker(template, site.slice(1)))).not.toBe(before);
   });
 
+  it('changes the cache name when the response headers change, so cached pages with the old headers are evicted', () => {
+    const name = (headers: string) => nameOf(renderServiceWorker(template, site, headers));
+    expect(name('add_header A "1" always;')).not.toBe(name('add_header A "2" always;'));
+  });
+
   it('ignores the previous worker when naming the cache, so rebuilding is stable', () => {
     const rebuilt = site.map((f) => (f.path === 'sw.js' ? { ...f, bytes: 'different old worker' } : f));
     expect(nameOf(renderServiceWorker(template, rebuilt))).toBe(nameOf(renderServiceWorker(template, site)));

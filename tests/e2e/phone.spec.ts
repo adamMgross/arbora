@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from './test';
 
 const NIGHT = new Date('2026-10-18T21:00:00-07:00');
 

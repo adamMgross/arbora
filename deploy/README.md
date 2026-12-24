@@ -2,6 +2,10 @@
 
 The iMac serves Arbora at https://arbora.tailcf72eb.ts.net/ through Tailscale Funnel. Compose passes `SERVR_ORIGIN` to the Astro build as `SITE` and sets `BASE_PATH=/`. Nginx serves the built files on port 8080.
 
+`deploy/nginx.conf` is the one home of the security headers. The browser tests read it and serve the build under the same policy, and any test fails on a policy violation. A page that needs a new outside origin, an inline script, or an inline handler needs a policy change first ([decision 0016](../docs/decisions/0016-a-strict-content-security-policy.md)).
+
+Both base images in `deploy/Dockerfile` are pinned by digest, so security updates arrive only when someone moves the pin. To move one, run `docker pull` on the tag, read the digest with `docker image inspect --format '{{.RepoDigests}}'`, replace it, and repeat the checks below.
+
 ## Verify locally
 
 Use Node 22 as in `.node-version` and Docker Compose. From the repository root, run the GitHub CI gate, which checks both root and subpath builds, and build a test image with an example origin.
@@ -13,7 +17,7 @@ npm run ci
 SERVR_ORIGIN=https://arbora.example.ts.net docker compose -f deploy/compose.yaml build app
 ```
 
-Start the image in a disposable Compose project with a loopback port. `--wait` uses the health check from `compose.yaml`. The smoke test verifies HTTP routes, the build origin, and real CSS, JavaScript, and WebP assets.
+Start the image in a disposable Compose project with a loopback port. `--wait` uses the health check from `compose.yaml`. The smoke test verifies HTTP routes, the security headers, the build origin, and real CSS, JavaScript, and WebP assets.
 
 ```sh
 (

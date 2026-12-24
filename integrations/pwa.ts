@@ -11,13 +11,15 @@ function walk(dir: string, prefix = ''): BuiltFile[] {
   });
 }
 
-export function pwa(templatePath: string): AstroIntegration {
+export function pwa(templatePath: string, serverConfigPath: string): AstroIntegration {
   return {
     name: 'arbora-pwa',
     hooks: {
       'astro:build:done': ({ dir }) => {
         const out = fileURLToPath(dir);
-        writeFileSync(join(out, 'sw.js'), renderServiceWorker(readFileSync(templatePath, 'utf8'), walk(out)));
+        const template = readFileSync(templatePath, 'utf8');
+        const serverConfig = readFileSync(serverConfigPath, 'utf8');
+        writeFileSync(join(out, 'sw.js'), renderServiceWorker(template, walk(out), serverConfig));
       },
     },
   };

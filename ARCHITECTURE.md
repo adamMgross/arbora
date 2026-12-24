@@ -120,7 +120,7 @@ Invariants a reviewer can check. Where the code does not hold one yet, the ticke
 5. **Saved readings accrete.** `parseSaved` accepts the original shape and preserves unknown fields. Pinned by `tests/unit/saved-readings.test.ts`.
 6. **URLs are stable.** Every page and asset of the original site is still built. Pinned by the route check in `tests/parity/run.mjs`.
 7. **The deployed path works.** Every internal reference resolves under the base path and the sitemap matches the built pages. Pinned by `scripts/verify-dist.mjs` in `npm run ci`.
-8. **The cache name tracks the content.** `sw.js` is generated, its name is a hash of every built file, and it precaches exactly those files. Pinned by `tests/unit/service-worker.test.ts`.
+8. **The cache name tracks the content.** `sw.js` is generated, its name is a hash of every built file and of `deploy/nginx.conf`, and it precaches exactly the built files. Cached pages keep the headers they arrived with, so a header change must rename the cache too. Pinned by `tests/unit/service-worker.test.ts`.
 9. **CSS has one order.** `src/styles/index.css` is the only importer of stylesheets and lists every owner file in cascade order. There is no `@layer`. `!important` appears only in `motion.css` and `print.css`.
 10. **Refactors are inert.** A restructuring commit passes `npm run parity` with zero differences.
 11. **Scenes load only where they are used.** A page without an `<arbora-scene>` requests no scene chunk, and a deck page requests only its own. Pinned by the hub test in `tests/e2e/decks.spec.ts`.
@@ -128,6 +128,7 @@ Invariants a reviewer can check. Where the code does not hold one yet, the ticke
 13. **A card's art and quotations exist.** The art enum and the passage references are validated at build time. Pinned by `tests/integration/content-integrity.test.ts`.
 14. **The picture first, and no limit on draws.** Until the reader asks, a drawn card shows its picture and its name and no other text, the book opens only on Read, and every deck can be drawn again at once, any number of times a day (`docs/decisions/0012`). Pinned by `tests/e2e/decks.spec.ts`.
 15. **The decks work on a phone.** At an iPhone 15 viewport every deck runs edge to edge with no side scroll, touch targets are at least 44 px, and the result of each tap comes into view. Pinned by the `phone` project, which runs `tests/e2e/decks.spec.ts` and `tests/e2e/phone.spec.ts`.
+16. **Every page runs under one strict policy.** `deploy/nginx.conf` holds the security headers, no script is inline, and no page breaks the policy (`docs/decisions/0016`). Pinned by `tests/e2e/security.spec.ts` and by the fixture in `tests/e2e/test.ts`, which fails any browser test that sees a violation.
 
 Known drift from the Shape:
 

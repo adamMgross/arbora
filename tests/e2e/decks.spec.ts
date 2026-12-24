@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './test';
 
 const SPRING_NIGHT = new Date('2026-04-22T21:00:00-07:00');
 const SPRING_NOON = new Date('2026-04-22T12:00:00-07:00');
