@@ -126,7 +126,7 @@ export function initToday(): void {
       picture,
       portion ? `(max-width: 700px) ${Math.round((picture.width / picture.height) * 100)}vh, 700px` : '100vw',
     );
-    stage.show(portion);
+    stage.show(portion && { ratio: picture.width / picture.height, focus: portion.focus });
     showVoice('text', text);
     byId('day-answer').hidden = !portion;
     if (portion) {

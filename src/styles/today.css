@@ -36,33 +36,33 @@
   color: inherit;
 }
 
-.day-page h2,
-.day-line,
+.opening-page h2,
+.opening-line,
 .day-source,
 .note-year {
   opacity: 0.78;
 }
 
-.day-view {
+.opening {
   color: var(--ink);
   visibility: hidden;
 }
 
-.day-view.is-ready {
+.opening.is-ready {
   visibility: visible;
 }
 
-.day-stage img {
+.opening-stage img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.day-title {
+.opening-title {
   display: none;
 }
 
-.day-page {
+.opening-page {
   max-width: 40rem;
   margin: 0 auto;
   padding: 1.75rem 1.5rem 5rem;
@@ -70,31 +70,31 @@
   line-height: 1.5;
 }
 
-.day-page h1,
-.day-title-name {
+.opening-page h1,
+.opening-name {
   font-family: var(--font-display);
   font-weight: 500;
   line-height: 1.05;
   text-wrap: balance;
 }
 
-.day-page h1 {
+.opening-page h1 {
   font-size: 2rem;
 }
 
-.day-page h2 {
+.opening-page h2 {
   font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 400;
   margin-bottom: 0.5rem;
 }
 
-.day-line {
+.opening-line {
   margin-top: 0.5rem;
 }
 
-.day-line,
-.day-title p {
+.opening-line,
+.opening-title p {
   white-space: pre-line;
 }
 
@@ -124,7 +124,7 @@
   font-size: 0.95rem;
 }
 
-.day-page a {
+.opening-page a {
   color: inherit;
   text-underline-offset: 0.2em;
 }
@@ -163,7 +163,7 @@
   background: var(--ink);
 }
 
-.day-page section:not(.day-answer) {
+.opening-page section:not(.day-answer) {
   margin-top: 3rem;
 }
 
@@ -215,19 +215,19 @@
   margin-top: 0.5rem;
 }
 
-.day-view.is-inside .day-stage {
+.opening.is-inside .opening-stage {
   position: fixed;
   inset: 0 0 auto;
   height: 100svh;
   overflow: hidden;
 }
 
-.day-view.is-inside .day-stage img {
+.opening.is-inside .opening-stage img {
   max-width: none;
   transform-origin: 0 0;
 }
 
-.day-view.is-inside .day-title {
+.opening.is-inside .opening-title {
   position: absolute;
   inset: 0 0 auto;
   height: 100svh;
@@ -241,18 +241,18 @@
   pointer-events: none;
 }
 
-.day-title-name {
+.opening-name {
   font-size: clamp(2.4rem, 11.5vw, 3.2rem);
 }
 
-.day-view.is-inside .day-page {
+.opening.is-inside .opening-page {
   position: relative;
   margin-top: var(--space);
   background: var(--ground);
 }
 
 @media (min-width: 701px) {
-  .day-stage {
+  .opening-stage {
     max-width: 700px;
     margin: 0 auto;
     padding-top: 5rem;
@@ -264,7 +264,7 @@
 }
 
 @media print {
-  .day-view {
+  .opening {
     color: #000;
   }
 

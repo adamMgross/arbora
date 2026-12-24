@@ -1,12 +1,16 @@
-import type { Portion } from '../lib/today-view';
 import { reducedMotion } from '../scenes/motion';
 import { stagePose, stageSpace, type StageBox } from '../lib/stage';
 import { onScroll } from './scroll';
 
+export interface StageView {
+  ratio: number;
+  focus: number;
+}
+
 const PHONE = '(max-width: 700px)';
 
 export function createStage(page: HTMLElement, frame: HTMLElement, image: HTMLImageElement) {
-  let portion: Portion | null = null;
+  let view: StageView | null = null;
   let box: StageBox | null = null;
 
   const place = (scrollY: number) => {
@@ -17,16 +21,15 @@ export function createStage(page: HTMLElement, frame: HTMLElement, image: HTMLIm
   };
 
   const measure = () => {
-    const inside = portion !== null && !reducedMotion() && matchMedia(PHONE).matches;
+    const inside = view !== null && !reducedMotion() && matchMedia(PHONE).matches;
     page.classList.toggle('is-inside', inside);
-    if (!inside || !portion) {
+    if (!inside || !view) {
       box = null;
       image.removeAttribute('style');
       page.style.removeProperty('--space');
       return;
     }
-    const { width, height, focus } = { ...portion.picture, focus: portion.focus };
-    box = { width: frame.clientWidth, height: frame.clientHeight, ratio: width / height, focus };
+    box = { width: frame.clientWidth, height: frame.clientHeight, ...view };
     image.style.width = `${box.height * box.ratio}px`;
     image.style.height = `${box.height}px`;
     page.style.setProperty('--space', `${stageSpace(box)}px`);
@@ -42,8 +45,8 @@ export function createStage(page: HTMLElement, frame: HTMLElement, image: HTMLIm
   });
 
   return {
-    show(next: Portion | null) {
-      portion = next;
+    show(next: StageView | null) {
+      view = next;
       measure();
     },
   };
