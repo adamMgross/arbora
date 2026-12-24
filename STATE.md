@@ -14,6 +14,8 @@ Read Current State first. The Log is append-only, newest last, and is corrected 
 
 **Blockers:** none. Orphaned pre-rewrite commits on GitHub still hold personal details until the move to a fresh repository (`arb-54cu`, decision 0007). The workflow's action majors target the deprecated Node 20 (`arb-nlmj`).
 
+**Direction:** The first principal review proposes four bets and is waiting for the owner's choice. [Roadmap](docs/arch-review/roadmap.md)
+
 **Open questions:** Which wording wins where Today and the canon pages disagree (`arb-g4c9`). Two deck items need people rather than code: the owner's read for tone (`arb-y8k3`) and a reading of the Native-sourced cards by Native readers, with a packet on the ticket (`arb-kbpk`). Which Meditations translation the canon's V.24 passage really is (`arb-w81y`).
 
 **Untested assumptions:**
@@ -213,3 +215,11 @@ Three pairs of Year cards had picked one print, and two more impressions of one 
 **Verification:** without the headers, 3 of the 4 new security tests failed, and removing any one outside source, `data:`, or `style-src-attr` from the policy failed at least one test. With them, `npm run ci` passed 140 unit tests, 8 integration tests, and 64 browser tests at each base path. The image built from this branch, run as user 101 with no capabilities and a read-only root, passed `deploy/verify-container.mjs` and 22 browser tests, and `curl` showed the headers on `/`, a hashed script, a 404, and a 400.
 
 **Left unfinished:** the change is on a branch and not deployed.
+
+### 2026-12-23 (first principal review)
+
+**Done:** Reviewed the core ideas and the visual experience, with mockups at phone size. The review proposes four bets, three foundations, and six work items. [Review](docs/arch-review/2026-12-23.md), [roadmap](docs/arch-review/roadmap.md)
+
+**Findings:** Four lines credited to Marcus Aurelius, the Buddha, and Aristotle fail a source check, and the Hafiz readings are Daniel Ladinsky's own poems. Relighting a painting by the hour looked like a photo filter, and a depth effect split a painted figure in two, so both ideas were dropped. A picture can persist across pages under the current security policy, but the page scripts run once and leave Today blank.
+
+**Left unfinished:** No work items are filed. The owner chooses the bets first.
