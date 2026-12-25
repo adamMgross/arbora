@@ -10,7 +10,9 @@ export interface PictureRecord {
   alt: string;
 }
 
-const MASTERS = import.meta.glob<{ default: ImageMetadata }>('../assets/decks/*/*.jpg', { eager: true });
+const MASTERS = import.meta.glob<{ default: ImageMetadata }>('../assets/decks/{wood,sky}/*.jpg', { eager: true });
+
+const TABLES = import.meta.glob<{ default: ImageMetadata }>('../assets/decks/tables/*.jpg', { eager: true });
 
 const PAINTINGS = import.meta.glob<{ default: ImageMetadata }>('../assets/paintings/*.jpg', { eager: true });
 
@@ -41,14 +43,26 @@ async function sized(master: ImageMetadata, record: PictureRecord, widths: numbe
   return picture;
 }
 
-export async function cardPicture(deck: DeckName, id: string, record: PictureRecord): Promise<CardPicture> {
-  const master = MASTERS[`../assets/decks/${deck}/${id}.jpg`]?.default;
-  if (!master) throw new Error(`No picture for ${deck} card "${id}". Run npm run art:fetch ${deck}.`);
-  return sized(master, record, [480, 800, 1200]);
-}
-
 const STAGE_QUALITY = 50;
 const STAGE_WIDTH = 2200;
+
+const cardWidths = ({ width }: ImageMetadata) => [...[480, 900, 1500].filter((w) => w < width), width];
+
+export async function cardPicture(
+  deck: Exclude<DeckName, 'year'>,
+  id: string,
+  record: PictureRecord,
+): Promise<CardPicture> {
+  const master = MASTERS[`../assets/decks/${deck}/${id}.jpg`]?.default;
+  if (!master) throw new Error(`No picture for ${deck} card "${id}". Run npm run art:fetch ${deck}.`);
+  return sized(master, record, cardWidths(master), STAGE_QUALITY);
+}
+
+export async function tablePicture(id: string, record: PictureRecord): Promise<CardPicture> {
+  const master = TABLES[`../assets/decks/tables/${id}.jpg`]?.default;
+  if (!master) throw new Error(`No picture for the deck table "${id}".`);
+  return sized(master, record, cardWidths(master), STAGE_QUALITY);
+}
 
 const stageWidths = ({ width }: ImageMetadata) => {
   const full = Math.min(width, STAGE_WIDTH);

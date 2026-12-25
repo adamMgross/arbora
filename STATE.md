@@ -4,13 +4,13 @@ Read Current State first. The Log is append-only, newest last, and is corrected 
 
 ## Current State
 
-**Phase:** The site is live, and every page but the three decks opens inside its own painting, which draws back to show itself whole (decision 0020). The four long pages are introductions with doors to 33 chapter pages, the canon has one reading order, and Home leads into Today. Today opens inside the painting for the current five-day window, with one text and an answer from another tradition (decision 0017). Thirteen of the 72 windows have a pair: 64 to 72, 1 to 3, and 10. The others open on their print with the day's reading. Every quotation in the canon's traditions names the source it was checked against (decision 0018). The spring equinox has a printable folded sheet (decision 0019). The three reflection decks show the picture first, open the book on request, and draw without a daily limit (decision 0012). All three decks show public-domain pictures (decision 0014): the Wood's 52 American landscape paintings, the Sky's 62 Doré, Flammarion, and Verne engravings with NASA's Island Three, and the Year's 72 Hokusai and Hiroshige prints. Each deck's YAML is the record of its pictures. `docs/research/deck-pictures/` keeps the matches as first approved, and 24 cards now show a different work, listed in the Log for the owner's review (`arb-sevh`).
+**Phase:** The site is live, and every page but the three decks opens inside its own painting, which draws back to show itself whole (decision 0020). The four long pages are introductions with doors to 33 chapter pages, the canon has one reading order, and Home leads into Today. Today opens inside the painting for the current five-day window, with one text and an answer from another tradition (decision 0017). Thirteen of the 72 windows have a pair: 64 to 72, 1 to 3, and 10. The others open on their print with the day's reading. Every quotation in the canon's traditions names the source it was checked against (decision 0018). The spring equinox has a printable folded sheet (decision 0019). The three reflection decks are handled like cards (decision 0022). In the Wood the reader picks a back from a fan and turns it over, up to three. In the Sky they touch one of tonight's real stars, or the dark. In the Year this week's print is dealt, and they stop the year on its companion. The Wood has 36 cards by the northern storytellers, the Sky 40 from illuminated books, and the Year 72 Hokusai and Hiroshige prints, shared with Today. Each deck's YAML is the record of its pictures.
 
 **Deployed vs main:** The iMac serves https://arbora.tailcf72eb.ts.net/ through Tailscale Funnel. Use `servr ship arbora` for authorized releases from `main`. GitHub runs CI on pushes to `main` and pull requests targeting it. [Release workflow](deploy/README.md)
 
-**What works, verified 2026-12-23:** `npm run ci` checks format and types, runs 314 unit tests and 10 content-integrity tests, verifies the 58-page builds under `/` and `/arbora/`, and runs 84 Chromium tests at each base path, all under the Content-Security-Policy in `deploy/nginx.conf` (decision 0016). The live service serves the root and nested routes and hashed assets over public HTTPS. On 2026-10-18 the three decks were walked through in Playwright's WebKit build on iPhone SE, iPhone 15, iPhone 15 Pro Max, and iPhone 15 landscape, and in Chromium on a Galaxy S24, with no console errors, no page errors, and no horizontal overflow.
+**What works, verified 2026-12-24:** `npm run ci` checks format and types, runs 315 unit tests and 10 content-integrity tests, verifies the 58-page builds under `/` and `/arbora/`, and runs the browser tests in Chromium and WebKit at each base path, all under the Content-Security-Policy in `deploy/nginx.conf` (decision 0016). The live service serves the root and nested routes and hashed assets over public HTTPS.
 
-**Sizes, measured from `dist/`:** main script 7.9 KB gzipped (ceiling 10 KB), stylesheet 6,391 bytes gzipped (ceiling 12 KB), `today.html` 31.7 KB and `index.html` 17.6 KB gzipped, scene chunks 4.5 KB (Wood), 8.1 KB (Sky), 3.3 KB (Year) gzipped, loaded only on their pages. The masters are 111 MB in the repository (decks 44, windows 37, paintings 29), and `dist/` is 135 MB. The largest WebP is 574 KB against the 600 KB budget `verify:dist` enforces. A page loads its own painting, and doors load theirs as they come near.
+**Sizes, measured from `dist/`:** main script 7.9 KB gzipped (ceiling 10 KB), stylesheet 4,954 bytes gzipped (ceiling 12 KB), scene chunks 2.7 KB (Wood), 6.7 KB (Sky), and 1.8 KB (Year) gzipped, loaded only on their pages. The masters are 94 MB in the repository (decks 28, windows 37, paintings 29), and `dist/` is 81 MB. The largest WebP is 588 KB against the 600 KB budget `verify:dist` enforces. A page loads its own painting, and doors load theirs as they come near.
 
 **Blockers:** none. Orphaned pre-rewrite commits on GitHub still hold personal details until the move to a fresh repository (`arb-54cu`, decision 0007). The workflow's action majors target the deprecated Node 20 (`arb-nlmj`).
 
@@ -23,13 +23,12 @@ Read Current State first. The Log is append-only, newest last, and is corrected 
 | Assumption | Confidence |
 |---|---|
 | The CI workflow runs on GitHub after the Pages cutover | medium, the YAML declares push and pull request events and the full test command passed locally (`arb-nlmj`) |
-| Firefox and the decks in Safari render as Chromium does, including `var()` inside SVG presentation attributes and `transform-box: fill-box` on the Year's needle | medium for the decks in WebKit, checked by hand on 2026-10-18 with Playwright's WebKit build, low for Firefox and for the other pages (`arb-589u`) |
-| A real iPhone behaves like the WebKit build at an iPhone viewport, including `svh` units, the 3D card flip, smooth scrolling, and the tap feedback | medium, not tried on a device |
+| Firefox renders the site as Chromium does | low, not run (`arb-589u`) |
+| A real iPhone behaves like the WebKit build at an iPhone viewport, including `svh` units, sliding along the fan, and sheets that open over a deck | medium, not tried on a device |
 | Older Safari still gets a nav blur, since the minifier keeps only the unprefixed `backdrop-filter` | medium, depends on the build's browser targets |
 | Safari and Firefox accept the Content-Security-Policy as Chromium does, and Safari before 15.4 loses only inline styles | medium, read from the directive support tables, not run (`arb-589u`) |
 | The web app manifest and its icons load under the policy | medium, `manifest-src` and `img-src` allow them, but headless Chromium never fetches a manifest |
 | A phone that still holds the worker from before 2026-12-24 shows its saved page once more, then stays current | medium, read from `src/pwa/sw.template.js`, seen on the owner's phone |
-| A tall picture fits a phone screen, by the `62svh` cap on the card | medium, seen at 390 by 844, but the drawn card is random, so no test pins the tallest |
 | The picture draws back smoothly while a thumb scrolls on a real iPhone | medium, checked frame by frame in Chromium at an iPhone viewport, not on a device |
 | The equinox sheet prints and folds true on a home printer | medium, seen as an image, not printed |
 | The credits of lines from books still in copyright | medium, checked against excerpts and secondary pages (`docs/research/quotation-check-2026-12-23.md`) |
@@ -256,3 +255,13 @@ Three pairs of Year cards had picked one print, and two more impressions of one 
 **Verification:** Each fault was reproduced by a failing test or trace first. A stale saved page gives way online and still opens offline. The painting tests fail in WebKit on the old script and pass on the new one. Links into the Stoics missed 72 of 72 times in Chromium and 2 of 72 in WebKit, and none after. An independent reviewer passed the change in WebKit and named the toolbar risk, which a test then reproduced as an 81 px jump.
 
 **Left unfinished:** A weak signal has no time limit, and a picture that cannot load shows a broken icon (`arb-ec9b49`). Not tried on a real iPhone.
+
+### 2026-12-24 (the decks become cards again)
+
+**Done:** Rebuilt the three decks from the approved proposal (`arb-8f94b7`, decision 0022). The Wood opens on a fan of backs, the Sky on tonight's real stars, and the Year on this week's print. The Wood has 36 cards and the Sky 40, nearly all with new pictures. Three of the Year's prints changed: weeks 7, 15, and 69. The four deck pages have new text. The decks now run in WebKit in the test suite.
+
+**Findings:** WebKit measured the Sky before the stylesheet applied, and every star bunched at the top. "Draw for the table" on the Wood's own page changed the address and dealt nothing. The close button on every sheet scrolled away, because a finished animation still held the sheet. A Today test failed about one cold start in six, because it scrolled before the fonts loaded.
+
+**Verification:** Every remaining card's words were compared with the old deck and match. Every card was looked at as it fills a phone screen. An independent reviewer sent the first version back with ten faults and checked the fixes in WebKit.
+
+**Left unfinished:** Not tried on a real iPhone. The question of substituted works (`arb-sevh`) now concerns only the Year.

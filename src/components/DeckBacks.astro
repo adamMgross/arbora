@@ -1,23 +1,36 @@
 ---
-import { sphereBack } from '../scenes/sky/art';
-import { woodBack } from '../scenes/wood/art';
-import { yearBack } from '../scenes/year/art';
+import { getEntry } from 'astro:content';
+import { tablePicture } from '../lib/pictures';
 
-const decks = [
-  { href: 'wood.html', name: 'The Wood', line: 'Three lights, a held question, and a triptych. When you are lost.', back: woodBack(), cls: 'back-wood' },
-  { href: 'sky.html', name: 'The Sky', line: 'The heavens as they stand over you tonight, read as symbol. After dark.', back: sphereBack(), cls: 'back-sky' },
-  { href: 'year.html', name: 'The Year', line: 'The California year in five-day windows, and a notebook that comes back. In the morning.', back: yearBack(), cls: 'back-year' },
+const DECKS = [
+  { href: 'wood.html', name: 'The Wood', line: 'Choose a card. For the day you are lost.', back: 'wood-back', round: false },
+  { href: 'sky.html', name: 'The Sky', line: 'Touch one of tonight’s lights. After dark.', back: 'sky-back', round: true },
+  { href: 'year.html', name: 'The Year', line: 'This week’s print, and one the year stops on. In the morning.', back: 'year-back', round: false },
 ];
+
+const decks = await Promise.all(
+  DECKS.map(async (deck) => {
+    const record = (await getEntry('tables', deck.back))!.data;
+    return { ...deck, record, picture: await tablePicture(deck.back, record) };
+  }),
+);
 ---
 
 <div class="deck-backs">
   {
-    decks.map((d) => (
-      <a class={`deck-link ${d.cls}`} href={d.href}>
-        <div class="cardbox" set:html={d.back} />
-        <span class="deck-link-name">{d.name}</span>
-        <span class="deck-link-line">{d.line}</span>
+    decks.map(({ href, name, line, round, picture }) => (
+      <a class="deck-link" href={href}>
+        <span class:list={{ round }}>
+          <img src={picture.src} srcset={picture.srcset} sizes="7rem" width={picture.width} height={picture.height} alt="" />
+        </span>
+        <span>
+          <span class="deck-link-name">{name}</span>
+          <span class="deck-link-line">{line}</span>
+        </span>
       </a>
     ))
   }
 </div>
+<p class="credit">
+  The backs: {decks.map(({ record }, i) => <>{i > 0 && ', '}<a href={record.source} target="_blank" rel="noopener">{record.title}</a>, {record.artist}, {record.year}</>)}.
+</p>

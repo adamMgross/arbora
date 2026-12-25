@@ -2,8 +2,9 @@
 import { getCollection, getEntry } from 'astro:content';
 import type { DeckName, DeckPassage, SkyData, WoodData, YearData } from '../lib/decks';
 import { inline } from '../lib/inline';
-import { cardPicture, windowPictureId } from '../lib/pictures';
-import { CALIFORNIA } from '../lib/sky-dome';
+import { CALIFORNIA } from '../lib/night-sky';
+import { cardPicture, tablePicture } from '../lib/pictures';
+import { windowData } from '../lib/windows';
 
 interface Props {
   deck: DeckName;
@@ -22,12 +23,20 @@ async function resolvePassage(p: RawPassage): Promise<DeckPassage> {
 
 const resolveAll = (list: RawPassage[]) => Promise.all(list.map(resolvePassage));
 
+async function table(id: string) {
+  const entry = await getEntry('tables', id);
+  if (!entry) throw new Error(`No deck table "${id}" in src/content/decks/tables.yml`);
+  return tablePicture(id, entry.data);
+}
+
 const { deck } = Astro.props;
 
 async function load(): Promise<WoodData | SkyData | YearData> {
   if (deck === 'wood') {
     const cards = await getCollection('wood');
     return {
+      ground: await table('wood-ground'),
+      back: await table('wood-back'),
       cards: await Promise.all(
         cards.map(async ({ id, data }) => {
           const principle = await getEntry('principles', data.principle.id);
@@ -37,6 +46,7 @@ async function load(): Promise<WoodData | SkyData | YearData> {
             name: data.name,
             from: data.from,
             picture: await cardPicture('wood', id, data.picture),
+            focus: data.picture.focus,
             principle: principle.data.title,
             story: data.story,
             passages: await resolveAll(data.passages),
@@ -49,6 +59,7 @@ async function load(): Promise<WoodData | SkyData | YearData> {
   if (deck === 'sky') {
     const plates = await getCollection('sky');
     return {
+      ground: await table('sky-ground'),
       place: CALIFORNIA,
       plates: await Promise.all(
         plates.map(async ({ id, data }) => ({
@@ -58,6 +69,7 @@ async function load(): Promise<WoodData | SkyData | YearData> {
           name: data.name,
           alt: data.alt,
           picture: await cardPicture('sky', id, data.picture),
+          focus: data.picture.focus,
           above: data.above,
           set: data.set,
           receive: data.receive,
@@ -72,24 +84,16 @@ async function load(): Promise<WoodData | SkyData | YearData> {
     terms: year.terms,
     windows: year.windows,
     ko: year.ko,
-    pictures: await Promise.all(
-      year.pictures.map((p, i) => cardPicture('year', windowPictureId(i), p)),
-    ),
+    prints: (await windowData()).windows.map(({ picture, focus }) => ({ picture, focus })),
     seasons: await Promise.all(year.seasons.map(async (s) => ({ ...s, passages: await resolveAll(s.passages) }))),
   };
 }
 
 const data = await load();
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
-const FONTS: Record<DeckName, string> = {
-  wood: 'https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap',
-  sky: 'https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600&display=swap',
-  year: 'https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600&display=swap',
-};
 ---
 
-<link href={FONTS[deck]} rel="stylesheet" />
 <arbora-scene class={`deck deck-${deck}`} data-scene={deck}>
   <script is:inline type="application/json" set:html={json} />
-  <noscript><p class="deck-noscript">This deck is drawn in the browser and needs JavaScript.</p></noscript>
+  <noscript><p class="deck-noscript">This deck is dealt in the browser and needs JavaScript.</p></noscript>
 </arbora-scene>

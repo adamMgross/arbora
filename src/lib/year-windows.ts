@@ -71,16 +71,5 @@ export function seasonOf<T extends YearSeason>(index: number, seasons: T[]): T {
   return seasons.find((s) => index >= s.from && index <= s.to) ?? seasons[seasons.length - 1]!;
 }
 
-export function previousSeason<T extends YearSeason>(current: T, seasons: T[]): T {
-  const i = seasons.indexOf(current);
-  return seasons[(i + seasons.length - 1) % seasons.length]!;
-}
-
-export const needleAngle = (index: number): number => ((index - 27 + 0.5) / WINDOWS) * 360;
-
-export const windowArcStart = (index: number): number => ((index - 27) / WINDOWS) * 360;
-
-export function pickOtherWindow(today: number, random: () => number): number {
-  const draw = Math.floor(random() * (WINDOWS - 1));
-  return draw >= today ? draw + 1 : draw;
-}
+export const otherWindows = (today: number): number[] =>
+  Array.from({ length: WINDOWS }, (_, i) => i).filter((i) => i !== today);

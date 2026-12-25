@@ -4,17 +4,18 @@
   name: The Moon
   alt: change
   picture:
-    title: Around the Moon, plate facing page 85
-    artist: Émile Bayard and Alphonse de Neuville
-    year: "1870"
-    source: https://commons.wikimedia.org/wiki/File:Verne_-_Autour_de_la_Lune_(page_85_crop).jpg
+    title: The Heaven of the Moon
+    artist: Giovanni di Paolo
+    year: 1440s
+    source: https://commons.wikimedia.org/wiki/File:Giovanni_di_paolo,_paradiso_05_dante.jpg
     license: public domain
-    alt: A woman in a flowing robe, her head a glowing full moon and her arms crossed over her chest, drifts alone through a field of stars.
+    alt: Dante and Beatrice float up to a great white moon where three gowned women drift inside its light.
     trim:
-      top: 2
-      right: 2.7
-      bottom: 5.6
-      left: 2.8
+      top: 10
+      right: 6
+      bottom: 10
+      left: 6.5
+    focus: [ 42, 50 ]
   above: "The nearest and quickest of the wandering lights, and the only one that visibly changes. Chang'e rose to it with a rabbit. In the Haudenosaunee Thanksgiving Address it is Grandmother, who keeps the tides and the births. Dante placed in its heaven the souls whose vows had wavered, and the Zen masters warned not to mistake the finger pointing at it for the moon. Its lesson in every tongue is the same: light that waxes and wanes is still light. Tonight it is {phase}."
   set: the demand to be the same every day.
   receive: permission to wax and wane, and to be dark for a night without being gone.
@@ -28,17 +29,18 @@
   name: Mercury
   alt: the messenger
   picture:
-    title: Tobias and the Angel
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:110.Tobias_and_the_Angel.jpg
+    title: Justinian in the Heaven of Mercury
+    artist: Giovanni di Paolo
+    year: 1440s
+    source: https://commons.wikimedia.org/wiki/File:Giovanni_di_paolo,_paradiso_11_giustiniano.jpg
     license: public domain
-    alt: A young man crouches on a riverbank gripping a large fish while a tall robed angel with a staff stands over him, hills rolling away behind.
+    alt: Dante and Beatrice fly toward an emperor in a red gown standing in a ring of light above the towers of a city.
     trim:
-      top: 0.4
-      right: 0.6
-      bottom: 4.2
-      left: 0.4
+      top: 10
+      right: 7
+      bottom: 10
+      left: 5
+    focus: [ 20, 50 ]
   above: The light that never strays far from the sun, hard to see and quick to vanish. Hermes to the Greeks, Thoth who invented writing to the Egyptians, the planet of speech, roads, trade and the crossing of thresholds. The Hermetic books tell the whole ascent of the soul under his name. Dante found in his heaven the souls who did good for the sake of their own fame.
   set: the need to be heard before you have understood.
   receive: the word that is yours to carry, and the road it goes by.
@@ -52,17 +54,18 @@
   name: Venus
   alt: the gates
   picture:
-    title: Paradiso, Canto VIII
-    artist: Gustave Doré
-    year: "1868"
-    source: https://commons.wikimedia.org/wiki/File:Gottliche_Komodie._T._3,_Das_Paradies_1871_(148199820).jpg
+    title: Folco in the Heaven of Venus
+    artist: Giovanni di Paolo
+    year: 1440s
+    source: https://commons.wikimedia.org/wiki/File:Giovanni_di_paolo,_paradiso_17_folco.jpg
     license: public domain
-    alt: Dante and Beatrice stand small on a bank of cloud as a radiant crowned soul raises an arm to greet them under falling rays of light.
+    alt: Dante and Beatrice rise toward a figure in green inside a golden disk, above white mountains and small walled towns.
     trim:
-      top: 20.9
-      right: 23.5
-      bottom: 24.7
-      left: 14.6
+      top: 11
+      right: 6
+      bottom: 10
+      left: 6
+    focus: [ 28, 50 ]
   above: "The brightest of the wanderers, morning star and evening star, the same light under two names. Inanna went down through seven gates and at each one gave up an ornament: the crown, the lapis beads, the measuring rod, the robe. She came back up through the same seven. Aphrodite rose from the sea. Dante set the lovers in this heaven, and Sappho called the evening star the one that brings everything home."
   set: the ornament this gate asks for.
   receive: the self that remains when it is gone.
@@ -76,14 +79,18 @@
   name: The Sun
   alt: the center
   picture:
-    title: Paradiso, Canto XII
-    artist: Gustave Doré
-    year: "1868"
-    source: https://commons.wikimedia.org/wiki/File:Paradiso_by_Gustave_Dore_(148199891).jpg
+    title: The Heaven of the Sun
+    artist: Giovanni di Paolo
+    year: 1440s
+    source: https://commons.wikimedia.org/wiki/File:Giovanni_di_paolo,_paradiso_18_cielo_del_sole.jpg
     license: public domain
-    alt: Dante and Beatrice stand tiny on a cloud between a wheeling ring of blazing souls above and a row of shining angels below.
+    alt: Dante and Beatrice reach toward a golden sun whose rays fall over hills and small red towns.
     trim:
-      bottom: 5.3
+      top: 10
+      right: 5
+      bottom: 9.5
+      left: 5
+    focus: [ 45, 50 ]
   above: The middle of the seven, with three heavens below it and three above. Ra in his boat, Amaterasu drawn out of her cave by laughter and a mirror, Surya with seven horses. Francis called it Brother Sun and said it bore the likeness of the highest thing he knew. Dante filled this heaven with the wise, dancing in two rings. It is the symbol of the self that gives light without deciding to, and of the center that everything else turns around. Tonight it stands in {sign}.
   set: the wish to be the center of someone else's sky.
   receive: the light you already give without trying.
@@ -101,17 +108,18 @@
   name: Mars
   alt: the will
   picture:
-    title: Jacob Wrestles with the Angel
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:024.Jacob_Wrestles_with_the_Angel.jpg
+    title: The Heaven of Mars
+    artist: Giovanni di Paolo
+    year: 1440s
+    source: https://commons.wikimedia.org/wiki/File:Giovanni_di_paolo,_paradiso_32_cielo_di_marte.jpg
     license: public domain
-    alt: A man grapples with a tall winged angel on a rocky hilltop at dawn, both straining, a camp of tents and palms spread on the plain below.
+    alt: A red warrior shines in a burning disk beside a great cross made of golden soldiers, on deep blue.
     trim:
-      top: 0.4
-      right: 0.5
-      bottom: 3.2
-      left: 0.5
+      top: 9.5
+      right: 6.5
+      bottom: 10.5
+      left: 5
+    focus: [ 40, 50 ]
   above: The red wanderer, the one that stops and walks backward across the sky before going on. Nergal to Babylon, Ares to the Greeks, Mangala to India. The planet of will, strife and courage, and of the force that builds when it is aimed and breaks when it is not. Dante filled this heaven with those who fought for what they believed and set a cross of light in it. The Daoists would say its backward loop is the Way moving by contraries.
   set: the fight you are having with yourself.
   receive: the force that was for building.
@@ -129,17 +137,18 @@
   name: Jupiter
   alt: the just
   picture:
-    title: Paradiso, Canto XIX
-    artist: Gustave Doré
-    year: "1868"
-    source: https://commons.wikimedia.org/wiki/File:Gottliche_Komodie._T._3,_Das_Paradies_1871_(148200104).jpg
+    title: The Eagle of Justice
+    artist: Giovanni di Paolo
+    year: 1440s
+    source: https://commons.wikimedia.org/wiki/File:Giovanni_di_paolo,_paradiso_34_aquila_della_giustizia.jpg
     license: public domain
-    alt: Dante and Beatrice stand small on a cloud, looking up at a vast eagle formed of countless shining souls spreading its wings across the sky.
+    alt: Dante and Beatrice fly up to an enormous eagle whose whole body is made of the faces of just souls.
     trim:
-      top: 18.6
-      right: 21.7
-      bottom: 25
-      left: 13.3
+      top: 10
+      right: 6.5
+      bottom: 9
+      left: 6.5
+    focus: [ 78, 50 ]
   above: The slow bright king of the wanderers. Zeus, Marduk who ordered the world, Brihaspati the teacher of the gods, Thor whose day is Thursday. The planet of expansion, abundance, law and generosity, and of their shadow, appetite. In Dante's sixth heaven the souls of the just fly up as letters and spell out a sentence about loving justice, then settle into the shape of an eagle.
   set: appetite dressed as generosity.
   receive: the room your life is asking for.
@@ -153,17 +162,18 @@
   name: Saturn
   alt: time
   picture:
-    title: Paradiso, Canto XXI
-    artist: Gustave Doré
-    year: "1868"
-    source: https://commons.wikimedia.org/wiki/File:Gottliche_Komodie._T._3,_Das_Paradies_1871_(148200204).jpg
+    title: The Heaven of Saturn
+    artist: Giovanni di Paolo
+    year: 1440s
+    source: https://commons.wikimedia.org/wiki/File:Giovanni_di_paolo,_paradiso_37_cielo_di_saturno.jpg
     license: public domain
-    alt: Dante and Beatrice stand tiny on a cloud at the foot of a stair of light crowded with descending winged souls.
+    alt: Old Saturn with his sickle stands in a blue sphere, and four angels climb a golden ladder toward him.
     trim:
-      top: 20.3
-      right: 23.4
-      bottom: 25.2
-      left: 15.5
+      top: 10.5
+      right: 6
+      bottom: 11
+      left: 6
+    focus: [ 88, 50 ]
   above: The farthest and slowest light the ancients could see, and so the planet of time, age, limit and patience. Kronos with the scythe. The old man. Saturday, his day, which is also the Sabbath, when the work stops. Dante placed the contemplatives in this heaven, climbing a golden ladder out of sight. Astrologers call its return to where it stood at your birth the season when life asks which structures you will keep. In the ascent it is the last gate before the stars.
   set: the fear that time is against you.
   receive: the shape that limits give, and the rest at the end of the week.
@@ -176,17 +186,18 @@
   name: The Pleiades
   alt: the sisters
   picture:
-    title: Israelite Women Mourn with Jephthah's Daughter
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:059.Israelite_Women_Mourn_with_Jephthah%27s_Daughter.jpg
+    title: The Pleiades, from the Leiden Aratea
+    artist: Unknown Carolingian painter
+    year: c. 830
+    source: https://commons.wikimedia.org/wiki/File:Aratea_42v.jpg
     license: public domain
-    alt: A company of young women in veils and robes sits on a hillside under an evening sky, gathered around one who looks upward while another lies back against a rock.
+    alt: Seven women's faces, one of them veiled, float among small clouds on a blue field.
     trim:
-      top: 0.3
-      right: 0.3
-      bottom: 4.4
-      left: 0.3
+      top: 9.9
+      right: 12.5
+      bottom: 10.1
+      left: 11.8
+    focus: [ 50, 50 ]
   above: "A small knot of light that every people has named: seven sisters pursued by the hunter, Matariki whose rising opens the Māori year, Subaru the gathering, the nurses of the war god in India. Nearly every telling explains why one of the seven is missing. Their rising at dusk opened the planting year for the Greeks and the sailing season in the Andes."
   set: the count that insists on seven.
   receive: the sister you can almost see.
@@ -199,17 +210,18 @@
   name: Orion
   alt: the hunter
   picture:
-    title: Inferno, Canto XXXI, The Titans
-    artist: Gustave Doré
-    year: "1861"
-    source: https://commons.wikimedia.org/wiki/File:Gustave_Dor%C3%A9_-_Dante_Alighieri_-_Inferno_-_Plate_65_(Canto_XXXI_-_The_Titans).jpg
+    title: Orion, from the Leiden Aratea
+    artist: Unknown Carolingian painter
+    year: c. 830
+    source: https://commons.wikimedia.org/wiki/File:LeidenArateaFOlio48vOrion.jpg
     license: public domain
-    alt: Two small robed travelers stand on a slope below chained giants who rise bare-shouldered out of a stone pit beside dark water.
+    alt: The hunter strides away with his staff raised, a starry skin over his arm and a hare running at his feet.
     trim:
-      top: 2
-      right: 1.8
-      bottom: 5.9
-      left: 1.9
+      top: 11.9
+      right: 13.5
+      bottom: 18.3
+      left: 17.8
+    focus: [ 50, 50 ]
   above: The giant who stands up in the east as the year turns cold. The hunter killed by the scorpion and set opposite it so the two never share a sky. Sah to the Egyptians, the soul of Osiris, with the dog star at his heel. Three brothers in a canoe to the Yolŋu. The red star at his shoulder is old and swollen and may already be gone, so that what you see is what was.
   set: the hunt that has become the hunter.
   receive: the season you recognize by its first figure.
@@ -222,17 +234,18 @@
   name: The Bear
   alt: the pole
   picture:
-    title: The Rime of the Ancient Mariner, "And I had done a hellish thing"
-    artist: Gustave Doré
-    year: "1876"
-    source: https://commons.wikimedia.org/wiki/File:Der_Alte_Matrose_b_10.jpg
+    title: The Dragon and the Bears, from the Leiden Aratea
+    artist: Unknown Carolingian painter
+    year: c. 830
+    source: https://commons.wikimedia.org/wiki/File:Aratea_3v.jpg
     license: public domain
-    alt: The mariner hangs alone high in the rigging of a tilting mast, braced on a bare wooden top above a dark heaving sea.
+    alt: Two bears marked with gold stars lie back to back in the bends of a long pink serpent.
     trim:
-      top: 1.9
-      right: 2.7
-      bottom: 6.1
-      left: 2.4
+      top: 13.3
+      right: 13
+      bottom: 18.6
+      left: 21.3
+    focus: [ 50, 50 ]
   above: Seven stars that circle the one point that does not move. A bear to the Greeks and to many North American peoples, hunted round the pole each year and bleeding onto the autumn leaves. A plough, a wagon, a ladle, the Seven Sages, the drinking gourd that pointed north for people escaping slavery. Confucius compared the good ruler to the pole star, keeping its place while everything turns toward it.
   set: the course you have not checked in years.
   receive: the one point that holds while the rest turns.
@@ -245,17 +258,20 @@
   name: The Milky Way
   alt: the road
   picture:
-    title: Jacob's Dream
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:021.Jacob%27s_Dream.jpg
+    title: Tanabata
+    artist: Bertha Lum
+    year: "1913"
+    source: https://commons.wikimedia.org/wiki/File:Tanabata)_-_Bertha_Lum_LCCN90712841.jpg
     license: public domain
-    alt: Jacob sleeps on a rock beneath a tree while a radiant stairway crowded with angels climbs into heaven.
+    alt: A weaver in a long robe crosses a bridge of magpies with a glowing lantern, above water that holds its light.
     trim:
-      top: 0.5
-      right: 0.8
-      bottom: 3
-      left: 1.2
+      top: 2
+      right: 3
+      bottom: 2
+      left: 4
+    focus:
+      - 50
+      - 15
   above: The river of light that stands up out of the south on summer nights. The Silver River that keeps the Weaver from the Cowherd, who meet once a year on a bridge of magpies. Mayu, the river of the Inca sky. Milk from Hera's breast. The Emu drawn in the dark lanes for Aboriginal Australians. For the Maya and for many peoples of the north it was the road the dead walk. It is the whole we belong to, seen from inside.
   set: the need to see the whole from outside.
   receive: a place on the road.
@@ -268,17 +284,18 @@
   name: The Silence
   alt: the answer that does not come
   picture:
-    title: Purgatorio, Canto IX
-    artist: Gustave Doré
-    year: "1868"
-    source: https://commons.wikimedia.org/wiki/File:Gottliche_Komodie._T._2,_Das_Fegefeuer_1871_(148974325).jpg
+    title: Jacob's Ladder
+    artist: William Blake
+    year: "1805"
+    source: https://commons.wikimedia.org/wiki/File:Blake_jacobsladder.jpg
     license: public domain
-    alt: Two robed travelers sit still on a rocky ledge beneath towering cliffs, looking out over a calm sea under a crescent moon and a few stars.
+    alt: Jacob sleeps under the stars while figures go up and down a great winding stair that ends in light.
     trim:
-      top: 19.8
-      right: 22.6
-      bottom: 22.5
-      left: 12.6
+      top: 2
+      right: 2.4
+      bottom: 2.8
+      left: 2
+    focus: [ 50, 60 ]
   above: Every tradition that climbed the ladder met silence at the top. Elijah on the mountain heard wind, earthquake and fire, and then a still small voice. The Cloud of Unknowing says God is known by what cannot be known. The Zen hall is silent on purpose. We have listened to the sky for a long time now and nothing has answered, and the silence can be held as loneliness or as the first condition of prayer.
   set: the demand for an answer.
   receive: the quiet in which one could be heard.
@@ -291,17 +308,18 @@
   name: The Old Light
   alt: what you see is what was
   picture:
-    title: Paradiso, Canto XV
-    artist: Gustave Doré
-    year: "1868"
-    source: https://commons.wikimedia.org/wiki/File:Gottliche_Komodie._T._3,_Das_Paradies_1871_(148200021).jpg
+    title: The Light
+    artist: Giovanni di Paolo
+    year: 1440s
+    source: https://commons.wikimedia.org/wiki/File:Giovanni_di_paolo,_paradiso_51_la_luce.jpg
     license: public domain
-    alt: Two hooded figures stand on a cloud in slanting rays of light and look up at a radiant robed soul who shines down at them, with a host of spirits far above.
+    alt: Dante kneels with Beatrice before a huge golden disk of rays with a small bright center.
     trim:
-      top: 20.5
-      right: 22.3
-      bottom: 22
-      left: 12.3
+      top: 11
+      right: 6.5
+      bottom: 8
+      left: 5.5
+    focus: [ 72, 50 ]
   above: Nothing you see in the sky is there now. The light of the nearest wanderer is minutes old, the light of the red star in the hunter's shoulder left before anyone now alive was born, and some of what shines tonight has already gone out. The sky is a letter from the dead, which is what every people meant by setting their ancestors among the stars. To look up is to stand in the presence of what was.
   set: the belief that what you see is what is.
   receive: the company of the ones who sent the light.
@@ -309,67 +327,23 @@
     - text: Where is the way where light dwelleth? and as for darkness, where is the place thereof …
       attribution: Job 38:19, King James Version
   question: Whose light are you still living by?
-- id: mirror
-  kind: beyond
-  name: The Mirror
-  alt: as above, so below
-  picture:
-    title: Paradiso, Canto III
-    artist: Gustave Doré
-    year: "1868"
-    source: https://commons.wikimedia.org/wiki/File:Gottliche_Komodie._T._3,_Das_Paradies_1871_(148199779).jpg
-    license: public domain
-    alt: A kneeling robed figure and a tall woman in a veil face three pale robed women standing on clouds, with fainter, half-transparent souls behind them.
-    trim:
-      top: 18
-      right: 24.4
-      bottom: 24.8
-      left: 10.6
-  above: "The Emerald Tablet says what is below is like what is above. The Kabbalists drew the same tree in the heavens and in the body. The Upanishads say the self within is the self of the whole. And the oldest warning about the sky is that whatever we meet out there, we will meet ourselves first: the stories of gods, visitors and voices all turn out to be about the ones who told them. The sky is a mirror held very far away."
-  set: the hope that the answer is out there.
-  receive: the face in the glass.
-  passages:
-    - text: That which is below is like that which is above & that which is above is like that which is below to do the miracles of one only thing.
-      attribution: The Emerald Tablet, trans. Isaac Newton, Keynes MS 28, c. 1680–1690s, normalized text
-  question: What have you been calling the sky that is yourself?
-- id: message
-  kind: beyond
-  name: The Message
-  alt: cast upon the waters
-  picture:
-    title: A Dove Is Sent Forth from the Ark
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:008.A_Dove_Is_Sent_Forth_from_the_Ark.jpg
-    license: public domain
-    alt: A white dove flies out over a gorge strewn with the drowned dead, below the ark grounded on a mountaintop under a breaking sky.
-    trim:
-      right: 1.2
-      bottom: 3
-      left: 0.6
-  above: "People have always sent words where no answer can come back: lanterns floated on rivers for the dead, prayers written on slips and tied to trees, bread cast on the waters. In our own time a record of greetings and songs was sent out past the planets for no one, on purpose. The message is not for the one who may receive it. It is for the one who sends it, to learn what they would say."
-  set: the condition that someone must hear it.
-  receive: the knowledge of what you would say.
-  passages:
-    - text: "Cast thy bread upon the waters: for thou shalt find it after many days."
-      attribution: Ecclesiastes 11:1, King James Version
-  question: Who are you speaking to when you know they cannot answer in your lifetime?
 - id: stranger
   kind: beyond
   name: The Stranger
   alt: the visitor
   picture:
-    title: Abraham and the Three Angels
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:012.Abraham_and_the_Three_Angels.jpg
+    title: The Trinity, or the Hospitality of Abraham
+    artist: Andrei Rublev
+    year: c. 1410
+    source: https://commons.wikimedia.org/wiki/File:Angelsatmamre-trinity-rublev-1410.jpg
     license: public domain
-    alt: Abraham kneels low on a hillside with his staff as three tall winged strangers stand on the ridge above him against a wide evening sky.
+    alt: Three winged strangers sit together at a small table with one cup, in blue, green and gold.
     trim:
-      top: 0.9
-      right: 0.3
+      top: 4.5
+      right: 6.5
       bottom: 4.5
-      left: 1.3
+      left: 4.5
+    focus: [ 50, 30 ]
   above: "Three strangers came to Abraham's tent under the oaks in the heat of the day, and he ran to meet them. The gods walked the roads of Phrygia as beggars and only one old couple took them in. Every people has a story of the visitor who is more than they seem, which is the oldest answer to the question of what we would do if anyone arrived: we would be judged by how we received them. Hospitality to the unknown is the whole ethic of contact."
   set: the test you would put a stranger to.
   receive: the table already laid.
@@ -382,14 +356,18 @@
   name: The View from Above
   alt: the small earth
   picture:
-    title: St. John and Astolfo Travel to the Moon, from Orlando Furioso
-    artist: Gustave Doré
-    year: c. 1879
-    source: https://commons.wikimedia.org/wiki/File:Gustave_Dor%C3%A9_-_In_Elijah%27s_chariot,_St._John_and_Astolfo_travel_to_the_moon.jpg
+    title: The Cities of Florence
+    artist: Giovanni di Paolo
+    year: 1440s
+    source: https://commons.wikimedia.org/wiki/File:Giovanni_di_paolo,_paradiso_29_citt%C3%A0_fiorentine.jpg
     license: public domain
-    alt: Two tiny riders in a chariot drawn by winged horses sweep up toward an enormous cratered moon, with the earth a small pale disk among the stars below.
+    alt: Dante and Beatrice fly toward a shining figure, high above green hills and a row of tiny towns.
     trim:
-      bottom: 3.2
+      top: 11
+      right: 6.5
+      bottom: 11.5
+      left: 6
+    focus: [ 42, 50 ]
   above: Scipio dreamed he was carried up among the spheres and saw the earth so small that he was ashamed of the empire. Marcus Aurelius told himself to look down from a height on the herds, the harvests and the funerals. Zhuangzi's great bird rose so high that the earth below looked as blue as the sky looks from here. The ones who went up in our own time saw the same thing and came back changed. Distance is a kind of seeing.
   set: the size you have given your troubles.
   receive: the scale of what you belong to.
@@ -402,80 +380,43 @@
   name: The Net
   alt: every jewel reflects every other
   picture:
-    title: Paradiso, Canto V
-    artist: Gustave Doré
-    year: "1868"
-    source: https://commons.wikimedia.org/wiki/File:Gottliche_Komodie._T._3,_Das_Paradies_1871_(148199795).jpg
+    title: The Choirs of Angels, from Scivias
+    artist: Unknown painter, after Hildegard of Bingen
+    year: 12th century
+    source: https://commons.wikimedia.org/wiki/File:07angels-hildegard_von_bingen.jpg
     license: public domain
-    alt: A radiant figure walks forward on the clouds between two figures with clasped hands, as countless shining souls stream down rays of light behind them.
+    alt: Ring within ring of angels and faces circle a blank white center.
     trim:
-      top: 18.9
-      right: 22.2
-      bottom: 23.4
-      left: 11.9
+      top: 1
+      right: 0.5
+      bottom: 1.5
+      left: 0.5
+    focus: [ 50, 50 ]
   above: In the heaven of Indra hangs a net with a jewel at every knot, and each jewel reflects every other jewel and the reflections in them, without end. The Buddhist sutras count worlds like sands of the Ganges. The old philosophers argued that infinite space must hold other earths, and the sky has lately agreed with them. The net was never a claim about astronomy. It is a picture of what it means that nothing exists alone.
   set: the belief that you are the only jewel.
   receive: your reflection in every other.
   passages:
     - ref: cosmology-in-the-heaven-of
   question: Who is reflected in you tonight, and whom do you reflect?
-- id: deep
-  kind: beyond
-  name: The Deep
-  alt: before the first light
-  picture:
-    title: The Creation of Light
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:001.The_Creation_of_Light.jpg
-    license: public domain
-    alt: A burst of first light breaks through dark rolling clouds above a still sea and a shadowed shore.
-    trim:
-      top: 0.7
-      right: 0.3
-      bottom: 2.6
-      left: 0.3
-  above: Before the gods, the dark. Nun, the waters of Egypt. Ginnungagap, the yawning gap of the north. The Ein Sof of the Kabbalists, without end, from which the first light was drawn. The hymn of the Rig Veda says there was neither being nor non-being then, and asks who could know. Most of what there is cannot be seen, and the oldest light arriving tonight set out before there were stars to leave from. The dark is not the absence of the sky. It is most of it.
-  set: the need for the dark to be empty.
-  receive: the ground the first light stood on.
-  passages:
-    - text: Who verily knows and who can here declare it, whence it was born and whence comes this creation? The Gods are later than this world's production. Who knows then whence it first came into being?
-      attribution: Rig Veda 10.129.6, trans. Ralph T. H. Griffith
-  question: What is the dark holding for you that you have been calling nothing?
-- id: dogstar
-  kind: stars
-  name: The Dog Star
-  alt: the rising before the flood
-  picture:
-    title: The World Is Destroyed by Water
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:006.The_World_Is_Destroyed_by_Water.jpg
-    license: public domain
-    alt: Desperate people and animals crowd onto the last rocks as the flood rises, a mother lifting her child toward safety while the ark floats far off.
-    trim:
-      top: 0.5
-      right: 0.5
-      bottom: 4
-      left: 1.6
-  above: The brightest of the fixed stars, at the hunter's heel. In Egypt she was Sopdet, and her first rising before dawn in high summer announced the flooding of the Nile and opened the year. The Greeks called the heavy days of her rising the dog days. In China the same star is the Celestial Wolf, watched by an archer in the south. Every people that saw her return read her as the herald of what comes next.
-  set: the wish to be warned of nothing.
-  receive: the sign that comes before the water.
-  passages:
-    - text: Arise, shine; for thy light is come, and the glory of the LORD is risen upon thee.
-      attribution: Isaiah 60:1, King James Version
-  question: What is rising in you just before the flood?
 - id: scorpion
   kind: stars
   name: The Scorpion
   alt: the heart of fire
   picture:
-    title: Inferno, Canto XVII, Geryon's Flight
-    artist: Gustave Doré
-    year: c. 1880
-    source: https://commons.wikimedia.org/wiki/File:Gustave_Dor%C3%A9_-_Chant_17._Geryon%27s_Flight_(c._1880).jpg
-    license: public domain
-    alt: Dante and Virgil ride the back of Geryon, a bat-winged monster with a man's face and a long coiled scorpion tail, as it sinks between dark cliffs into the abyss.
+    title: Scorpio, from the De Grey Hours
+    artist: Unknown painter
+    year: c. 1390
+    source: https://commons.wikimedia.org/wiki/File:De_Grey_Hours_f.10.r_Scorpio.jpg
+    license: CC0
+    alt: A scorpion lies across a deep red field scattered with small gold suns, inside a ring of gold.
+    trim:
+      top: 1
+      right: 1
+      bottom: 1
+      left: 1
+    focus:
+      - 50
+      - 50
   above: A long curve of stars low in the summer south, with a red star at its heart. The Greeks said the scorpion was sent against the hunter and set across the sky from him, so that one rises as the other sets. To the Polynesian navigators the curve is the fishhook of Maui, which hauled the islands up out of the sea. In China the red star is the heart of the Azure Dragon. The heart of the figure is what everyone sees first.
   set: the sting you keep ready.
   receive: the heart, the brightest part of you.
@@ -488,14 +429,18 @@
   name: The Swan
   alt: the cross on the river
   picture:
-    title: Purgatorio, Canto IX
-    artist: Gustave Doré
-    year: "1868"
-    source: https://commons.wikimedia.org/wiki/File:Purgatory_(148974358).jpg
+    title: The Swan, from the Leiden Aratea
+    artist: Unknown Carolingian painter
+    year: c. 830
+    source: https://commons.wikimedia.org/wiki/File:Aratea_46v.jpg
     license: public domain
-    alt: A great eagle carries the sleeping Dante up through billowing clouds past rocky peaks, with the sun blazing behind.
+    alt: A white swan with gold stars on its body lifts both wings and stretches its neck on a violet field.
     trim:
-      bottom: 5.4
+      top: 12.3
+      right: 14.5
+      bottom: 22.2
+      left: 22.5
+    focus: [ 50, 50 ]
   above: A great cross of stars flying down the river of light on summer nights, wings spread, neck outstretched toward the south. The Greeks saw Zeus in the shape of a swan, and later Christians called it the Northern Cross. It flies along the very road that many peoples said the dead walk, and in that light it is the soul in flight, going the way everyone goes.
   set: the fear of the long flight.
   receive: wings for the road.
@@ -503,45 +448,20 @@
     - text: If I take the wings of the morning, and dwell in the uttermost parts of the sea; Even there shall thy hand lead me, and thy right hand shall hold me.
       attribution: Psalm 139:9–10, King James Version
   question: Where are you flying, and what holds you on the way?
-- id: weaver
-  kind: stars
-  name: The Weaver and the Cowherd
-  alt: the meeting across the river
-  picture:
-    title: Purgatorio, Canto XXVIII
-    artist: Gustave Doré
-    year: "1868"
-    source: https://commons.wikimedia.org/wiki/File:Gottliche_Komodie._T._2,_Das_Fegefeuer_1871_(148975446).jpg
-    license: public domain
-    alt: Dante and his two guides stand at the edge of a stream in a dark forest, looking toward the light on the other side.
-    trim:
-      top: 19.8
-      right: 22.7
-      bottom: 23.8
-      left: 12.3
-  above: Two bright stars on either side of the summer river of light. In China and Japan they are the weaver girl of heaven and the cowherd who loved her, kept apart by the Silver River and allowed to meet one night a year, when the magpies of the world fly up and make a bridge of their wings. On that night people tie wishes to bamboo. It is the oldest story of love held across a distance.
-  set: the belief that distance ends love.
-  receive: the bridge that comes when it comes.
-  passages:
-    - text: Many waters cannot quench love, neither can the floods drown it.
-      attribution: Song of Songs 8:7, King James Version
-  question: Whom do you love across a river, and what would make the bridge?
 - id: lion
   kind: stars
   name: The Lion
   alt: the heart of summer
   picture:
-    title: Daniel in the Lions' Den
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:131.Daniel_in_the_Lions%27_Den.jpg
+    title: The Sleeping Gypsy
+    artist: Henri Rousseau
+    year: "1897"
+    source: https://commons.wikimedia.org/wiki/File:Henri_Rousseau_-_La_Boh%C3%A9mienne_endormie_-_Google_Art_Project.jpg
     license: public domain
-    alt: Daniel stands calm in a shaft of light, looking upward, while lions crouch and prowl around him among scattered bones.
-    trim:
-      top: 0.4
-      right: 0.4
-      bottom: 2.5
-      left: 0.3
+    alt: A lion bends over a woman asleep in the desert beside her mandolin, under a full moon, and does not harm her.
+    focus:
+      - 62
+      - 50
   above: A sickle of stars like a lion's mane, crouched along the road of the sun, with the little king, Regulus, at its breast. When the sun passed through the lion in Egypt the river rose, and lion heads were carved on fountains and gates. The Greeks set Heracles' first labor here. Everywhere it is courage and kingship, and the summer heat when the sun is strongest.
   set: the roar that covers fear.
   receive: courage that does not need to be seen.
@@ -549,45 +469,25 @@
     - text: "The wicked flee when no man pursueth: but the righteous are bold as a lion."
       attribution: Proverbs 28:1, King James Version
   question: Where would you be bold if no one were watching?
-- id: bull
-  kind: stars
-  name: The Bull
-  alt: the rain-bringers
-  picture:
-    title: Samson Carries Away the Gates of Gaza
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:062.Samson_Carries_away_the_Gates_of_Gaza.jpg
-    license: public domain
-    alt: Samson, small and dark against a dawn sky, carries the huge city gates up a hillside above the sleeping town.
-    trim:
-      top: 0.5
-      right: 0.5
-      bottom: 5
-      left: 0.3
-  above: A V of stars for the face of a bull, a red eye, two long horns, and the Pleiades riding on its shoulder. In the oldest epic the gods loose the Bull of Heaven on the earth. Zeus took a bull's shape to carry Europa over the sea. The Greeks named the stars of the face the Hyades, the rainy ones, because their setting brought the rains. It is the strength of the earth and the patience of the plough.
-  set: the charge you keep making at the same wall.
-  receive: the strength that pulls the plough.
-  passages:
-    - text: My doctrine shall drop as the rain, my speech shall distil as the dew, as the small rain upon the tender herb, and as the showers upon the grass.
-      attribution: Deuteronomy 32:2, King James Version
-  question: Where is your strength best spent, charging or pulling?
 - id: twins
   kind: stars
   name: The Twins
   alt: the brother who shares
   picture:
-    title: David and Jonathan
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:073A.David_and_Jonathan.jpg
+    title: The Twins, from the Leiden Aratea
+    artist: Unknown Carolingian painter
+    year: c. 830
+    source: https://commons.wikimedia.org/wiki/File:Aratea_16v.jpg
     license: public domain
-    alt: Two young men stand close together at the edge of a pool in a wooded hollow, one resting his head on the other's shoulder.
+    alt: Two brothers in white caps look the same way, one with a spear and one with a lyre.
     trim:
-      top: 0.4
-      right: 0.5
-      bottom: 3
-      left: 0.5
+      top: 12.2
+      right: 8.5
+      bottom: 50
+      left: 8.8
+    focus:
+      - 100
+      - 50
   above: Two bright stars side by side in the winter sky. The Greeks said one brother was mortal and one was the son of Zeus, and when the mortal one died the other refused to live without him, so they share one life between them, a day below the earth and a day among the gods. Sailors saw them as the light on the mast in a storm. In India they are the twin horsemen who bring the dawn and heal the sick.
   set: the wish to be spared alone.
   receive: the one who shares your days.
@@ -595,42 +495,25 @@
     - text: "Two are better than one; because they have a good reward for their labour. For if they fall, the one will lift up his fellow: but woe to him that is alone when he falleth; for he hath not another to help him up."
       attribution: Ecclesiastes 4:9–10, King James Version
   question: Whose life is bound with yours, and what have you shared?
-- id: queen
-  kind: stars
-  name: The Queen
-  alt: the turning throne
-  picture:
-    title: Queen Vashti Refuses to Obey Ahasuerus' Command
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:114.Queen_Vashti_Refuses_to_Obey_Ahasuerus%27_Command.jpg
-    license: public domain
-    alt: A crowned queen in pale robes stands at the top of the palace steps and turns away the king's messengers while armed courtiers press around her.
-    trim:
-      top: 1
-      bottom: 0.1
-      left: 1.3
-  above: A crooked W of stars close to the pole, turning around it all night and all year. The Greeks said Cassiopeia boasted that she was more beautiful than the daughters of the sea, and for her pride she was set in the sky on her throne, which swings her head down for half of every night. The throne is a seat of honor and a wheel at once. What is raised up turns.
-  set: the boast that turns the sea against you.
-  receive: grace in being turned.
-  passages:
-    - text: Pride goeth before destruction, and an haughty spirit before a fall.
-      attribution: Proverbs 16:18, King James Version
-  question: What would you stop defending if you knew the wheel would turn anyway?
 - id: herdsman
   kind: stars
   name: The Herdsman
   alt: the keeper of the bear
   picture:
-    title: Jacob Tends Laban's Flocks and Meets Rachel
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:022.Jacob_Tends_Laban%27s_Flocks_and_Meets_Rachel.jpg
+    title: The Herdsman, from the Leiden Aratea
+    artist: Unknown Carolingian painter
+    year: c. 830
+    source: https://commons.wikimedia.org/wiki/File:Aratea_12v.jpg
     license: public domain
-    alt: A young woman carries a water jar on her shoulder beside a stone well, while a shepherd with a crook sits among his flock behind her.
+    alt: A man in a rose tunic holds a crook on his shoulder and lifts his other hand.
     trim:
-      right: 1
-      bottom: 4.2
+      top: 14.6
+      right: 15.7
+      bottom: 17.1
+      left: 20.5
+    focus:
+      - 50
+      - 0
   above: A kite of stars following the great bear around the pole, with a golden-orange star at its foot. Arcturus means the guardian of the bear. The herdsman drives the bear, or the ploughman follows the plough, through the year. The navigators of the Pacific steered by the same star, which passes overhead in Hawaii, and called it the star of gladness. It is the one who keeps watch and follows, and brings the travelers home.
   set: the need to lead every step.
   receive: the honor of keeping watch.
@@ -638,43 +521,23 @@
     - text: Canst thou bring forth Mazzaroth in his season? or canst thou guide Arcturus with his sons?
       attribution: Job 38:32, King James Version
   question: Whom are you keeping watch over, and who steers by you?
-- id: chained
-  kind: stars
-  name: The Chained Woman
-  alt: the one set free
-  picture:
-    title: Orlando Furioso, Canto X, Angelica chained to the rock
-    artist: Gustave Doré and Charles Barbant
-    year: "1879"
-    source: https://commons.wikimedia.org/wiki/File:Roland_furieux_-_poeme_heroique_1888_(146151587).jpg
-    license: public domain
-    alt: A woman chained by her wrists to a sea rock looks down at a winged sea monster rising through the surf, while a rider on a winged steed comes down out of the sky.
-    trim:
-      top: 18.1
-      right: 34.6
-      bottom: 33.5
-      left: 10.5
-  above: A line of stars reaching from the winged horse. The Greeks said Andromeda was chained to a rock by the sea to pay for her mother's boast, and freed by a hero who came down out of the sky. In her girdle lies a faint cloud of light that the Persian astronomers called the little cloud. The figure is a bond and a release in the same stars. Every chain in the sky is drawn with its loosing.
-  set: the chain that was never yours to carry.
-  receive: the loosing that comes from outside you.
-  passages:
-    - text: "O LORD, truly I am thy servant; I am thy servant, and the son of thine handmaid: thou hast loosed my bonds."
-      attribution: Psalm 116:16, King James Version
-  question: What are you chained to for someone else's boast?
 - id: archer
   kind: stars
   name: The Archer and the Center
   alt: where the river is widest
   picture:
-    title: Inferno, Canto XII
-    artist: Gustave Doré
-    year: "1857"
-    source: https://commons.wikimedia.org/wiki/File:Gustave_Dor%C3%A9_-_The_Inferno,_Canto_12-1.jpg
+    title: The Archer, from the Leiden Aratea
+    artist: Unknown Carolingian painter
+    year: c. 830
+    source: https://commons.wikimedia.org/wiki/File:Aratea_52v.jpg
     license: public domain
-    alt: Centaurs with drawn bows stand on a riverbank above souls in a boiling river, while two small figures watch from a dark hill.
+    alt: A centaur with a spotted cloak flying behind him draws his bow.
     trim:
-      top: 0.3
-      bottom: 3
+      top: 12.1
+      right: 15
+      bottom: 20.3
+      left: 18.8
+    focus: [ 50, 50 ]
   above: Low in the summer south, the archer draws his bow at the scorpion's heart, and just beyond his arrow the river of light is widest and brightest, because there lies the center of the great wheel of stars we turn in. The Babylonians saw a warrior god here, and the Greeks the wise centaur who taught heroes. To aim, the old archers said, is to find the center in yourself.
   set: the target outside you.
   receive: the center you aim from.
@@ -687,17 +550,18 @@
   name: The Falling Stars
   alt: the tears of August and the winter fire
   picture:
-    title: Paradise Lost, Satan's flight toward the world
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:Paradise_Lost_12.jpg
+    title: A Comet, from the Augsburg Book of Miracles
+    artist: Unknown painter, Augsburg
+    year: c. 1552
+    source: https://commons.wikimedia.org/wiki/File:Augsburger_Wunderzeichenbuch,_Folio_52.jpg
     license: public domain
-    alt: A winged figure plunges headfirst through a starry sky toward banks of cloud and the curve of the world below.
+    alt: A blazing comet with a long feathered tail falls across a starry sky above a dark city.
     trim:
-      top: 0.4
-      right: 0.6
-      bottom: 3.6
-      left: 0.6
+      top: 4.5
+      right: 4.5
+      bottom: 25.5
+      left: 4.5
+    focus: [ 80, 50 ]
   above: Twice a year the sky rains light. In August the falling stars stream from the hero who freed the chained woman, and in Italy they are called the tears of Saint Lawrence, whose feast falls in the same week. In December they come out of the Twins, on the longest nights. In many places a falling star is a soul passing, and in many more it is the moment for a wish. Each one is the only light in the heavens that never comes back.
   set: the wish you never say aloud.
   receive: what passes, while it passes.
@@ -710,14 +574,18 @@
   name: The Ram
   alt: the one sent in your place
   picture:
-    title: The Testing of Abraham's Faith
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:016.The_Testing_of_Abraham%27s_Faith.jpg
+    title: The Ram, from the Leiden Aratea
+    artist: Unknown Carolingian painter
+    year: c. 830
+    source: https://commons.wikimedia.org/wiki/File:Aratea_34v.jpg
     license: public domain
-    alt: A barefoot boy carries a bundle of firewood up a rocky slope while an old bearded man with a staff walks behind him among palms.
+    alt: A pale ram leaps through a golden ring and looks back over its shoulder.
     trim:
-      bottom: 5
+      top: 12.7
+      right: 13.8
+      bottom: 19.8
+      left: 20
+    focus: [ 50, 50 ]
   above: A short bent line of stars, the head of a ram turned to look behind it. In Babylon it was first the hired man of the fields and later the ram of Dumuzi the shepherd. Egypt gave it to Amun, the god with a ram's head. The Greeks said a golden ram came for a boy who was about to be sacrificed and carried him away through the air, though his sister fell into the sea. The sun crossed into spring in these stars, so they became the first of the signs. It is the beginning that comes in place of the sacrifice.
   set: the sacrifice no one is asking of you.
   receive: the ram in the thicket.
@@ -730,17 +598,18 @@
   name: The Crab
   alt: the gate of souls
   picture:
-    title: Purgatorio, Canto IX
-    artist: Gustave Doré
-    year: "1868"
-    source: https://commons.wikimedia.org/wiki/File:Gottliche_Komodie._T._2,_Das_Fegefeuer_1871_(148974378).jpg
+    title: The Crab, from the Leiden Aratea
+    artist: Unknown Carolingian painter
+    year: c. 830
+    source: https://commons.wikimedia.org/wiki/File:Aratea_18v.jpg
     license: public domain
-    alt: An angel with raised wings sits enthroned before a gate cut in the rock, sword in hand, as two robed travelers bow before the steps.
+    alt: A dark crab with gold stars on its shell raises both claws on a slate-blue field.
     trim:
-      top: 20.4
-      right: 23
-      bottom: 22.5
-      left: 11.8
+      top: 12.5
+      right: 16
+      bottom: 20.6
+      left: 19.8
+    focus: [ 50, 50 ]
   above: The dark sign, so faint that it was called black and without eyes, with a pale smudge of light at its breast. The Greeks said a crab came out to bite Heracles in the foot while he fought the Hydra, and when he killed it Hera set it among the stars. They called the smudge the Manger, with a star on either side for the asses that feed there. In China it is the Ghost, a spirit riding in a carriage, pale as willow pollen on the wind. Porphyry called the Crab the gate through which souls come down to be born.
   set: the armor you no longer need.
   receive: the soft light at the heart of the dark.
@@ -748,66 +617,23 @@
     - text: It has two entrances, one facing North by which mortals can go down into the cave, while the other comes from the South and is more mysterious; mortals cannot possibly get in by it, it is the way taken by the gods.
       attribution: Homer, *Odyssey* XIII, trans. Samuel Butler
   question: What soft thing is your armor protecting, and does it still need protecting?
-- id: maiden
-  kind: stars
-  name: The Maiden
-  alt: the last to leave
-  picture:
-    title: Ruth and Boaz
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:069.Ruth_and_Boaz.jpg
-    license: public domain
-    alt: A woman kneels gleaning ears of wheat in the stubble while a bearded man speaks with a young woman among reapers carrying sheaves and riders on camels.
-    trim:
-      top: 0.5
-      bottom: 3.2
-      left: 0.7
-  above: A long figure of stars along the sun's road, holding a bright ear of wheat. In Babylon these stars were the Furrow, the goddess Shala and her ear of grain. The Greeks saw Demeter and her daughter in them, and above all Justice, who lived among people in the golden age and sat with the elders in the marketplace, urging kinder judgments. As people grew harder she withdrew to the hills, and at last to the sky. She is still there, holding the harvest, near enough to see.
-  set: the harsh verdict you have already passed.
-  receive: a kinder judgment.
-  passages:
-    - text: Her men called Justice; but she assembling the elders, it might be in the market-place or in the wide-wayed streets, uttered her voice, ever urging on them judgements kinder to the people.
-      attribution: Aratus, *Phaenomena* 105–107, trans. G. R. Mair
-  question: Whom are you judging tonight, and what would a kinder judgment sound like?
-- id: scales
-  kind: stars
-  name: The Scales
-  alt: the even balance
-  picture:
-    title: Job Speaks with His Friends
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:119.Job_Speaks_with_His_Friends.jpg
-    license: public domain
-    alt: A stripped, bearded man sits on the ash heap with one arm raised to the sky, answering three robed friends who watch and judge him.
-    trim:
-      right: 1.2
-      bottom: 3.6
-      left: 0.7
-  above: Two pale stars like the pans of a balance, between the Maiden and the Scorpion. In Babylon they were the Scales, sacred to Shamash, the sun, keeper of truth and justice. The Greeks called them the Claws of the Scorpion, and the Romans gave them back to Justice as the scales in her hand. The sun stood here when day and night were equal. In Egypt the heart of the dead was weighed against a single feather of truth, and it passed if it was no heavier.
-  set: the weight you keep adding to one side.
-  receive: a heart as light as a feather.
-  passages:
-    - text: Let me be weighed in an even balance that God may know mine integrity.
-      attribution: Job 31:6, King James Version
-  question: What is weighing on your heart, and what would balance it?
 - id: goatfish
   kind: stars
   name: The Goat-Fish
   alt: the gate of ascent
   picture:
-    title: The Hidden Way, from Inferno, Canto XXXIV
-    artist: Gustave Doré
-    year: "1861"
-    source: https://commons.wikimedia.org/wiki/File:Gottliche_Komodie._T._1,_Die_Holle_1870_(148619672).jpg
+    title: The Goat-Fish, from the Leiden Aratea
+    artist: Unknown Carolingian painter
+    year: c. 830
+    source: https://commons.wikimedia.org/wiki/File:Aratea_50v.jpg
     license: public domain
-    alt: Dante and Virgil, crowned with laurel, stand on a rocky ledge inside a dark cave and look out through its mouth toward a bright sky and a distant shore.
+    alt: A goat with long horns kneels, and its body curls behind it into the tail of a fish.
     trim:
-      top: 19.3
-      right: 24.1
-      bottom: 24.2
-      left: 11.3
+      top: 13.3
+      right: 17.5
+      bottom: 20.7
+      left: 19.5
+    focus: [ 50, 50 ]
   above: A faint triangle of stars low in the south, a goat in front and a fish behind. It is one of the oldest figures in the sky. In Babylon the Goat-Fish was the emblem of Ea, god of wisdom and of the fresh waters under the earth. The Greeks said Pan dove into a river to escape a monster and came out with a fish's tail. The sun turned back from midwinter in these stars, and Porphyry called them the gate through which souls climb back to the gods.
   set: the footing you refuse to leave.
   receive: the way back up out of the deep.
@@ -815,130 +641,23 @@
     - text: And of these, theologists say, that Cancer is the gate through which souls descend; but Capricorn that through which they ascend. Cancer is indeed northern, and adapted to descent; but Capricorn is southern, and adapted to ascent.
       attribution: Porphyry, *On the Cave of the Nymphs*, trans. Thomas Taylor
   question: What deep water are you climbing out of, and what climbs with you?
-- id: waterbearer
-  kind: stars
-  name: The Water-Bearer
-  alt: the one who pours
-  picture:
-    title: Eliezer and Rebekah at the Well
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:018.Eliezer_and_Rebekah_at_the_Well.jpg
-    license: public domain
-    alt: A young woman with a tall water jar on her shoulder stands at a stone well beside a kneeling old traveler with a staff, while other women carry jars behind them and camels rest on the hill.
-    trim:
-      bottom: 5
-  above: A figure pouring a long stream of faint stars from a jar down to the mouth of the southern fish. In Babylon he was the Great One, the god Ea himself, holding a vase that overflows. In India the sign is Kumbha, the water pot. The Greeks told of Ganymede, the shepherd boy carried up to pour for the gods, and of Cecrops, the king who offered the gods water instead of wine. The stream falls freely and the fish below drinks. It is the one who pours without asking who deserves it.
-  set: the jar you keep for yourself.
-  receive: the gift of pouring out.
-  passages:
-    - text: For I will pour water upon him that is thirsty, and floods upon the dry ground …
-      attribution: Isaiah 44:3, King James Version
-  question: Who is thirsty near you, and what are you holding back?
-- id: fishes
-  kind: stars
-  name: The Fishes
-  alt: the cord that holds
-  picture:
-    title: Naomi and Her Daughters-in-Law
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:068.Naomi_and_Her_Daughters-in-Law.jpg
-    license: public domain
-    alt: Two women embrace on a bare hilltop above the sea while a third, head bowed and veiled, walks away alone.
-    trim:
-      top: 0.4
-      bottom: 4.2
-      left: 0.3
-  above: Two fishes swimming different ways across the autumn sky, tied together by a long cord with a star at the knot. When the monster Typhon came against the gods, Aphrodite and her son leapt into the Euphrates and swam away as fishes, and in Ovid's telling two fishes carried them to safety on their backs. After that, Hyginus says, the Syrians would not eat fish. The Babylonians already saw a cord in these stars, and the star at the knot is still called the cord. The two pull apart and are not parted.
-  set: the wish to be free of every tie.
-  receive: the cord that holds while you swim apart.
-  passages:
-    - text: I drew them with cords of a man, with bands of love …
-      attribution: Hosea 11:4, King James Version
-  question: What are you tied to that pulls the other way, and what does the cord keep safe?
-- id: southernfish
-  kind: stars
-  name: The Southern Fish
-  alt: the mouth that drinks
-  picture:
-    title: Hagar and Ishmael in the Wilderness
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:015.Hagar_and_Ishmael_in_the_Wilderness.jpg
-    license: public domain
-    alt: A woman kneels against a great rock with her arms raised over her head, turned away from a boy lying spent on the sand beside an empty water skin.
-    trim:
-      right: 0.5
-      bottom: 2.5
-  above: A bright star low in the autumn south, the mouth of a great fish that drinks the stream poured out by the Water-Bearer. Its Arabic name means the mouth of the fish. The Babylonians already saw a fish here, and the Greeks called it the parent of the two fishes that swim above it. In Syria it was the fish that saved the goddess Derceto, and in Egypt the fish that saved Isis. In China the star is the gate of the northern camp. It drinks from a stream that is always being poured.
-  set: the way you cling when the water runs low.
-  receive: the open water, where no one has to hold you up.
-  passages:
-    - text: When the springs are dried up, the fishes collect together on the land. Than that they should moisten one another there by the damp about them, and keep one another wet by their slime, it would be better for them to forget one another in the rivers and lakes.
-      attribution: Zhuangzi 6, trans. James Legge
-  question: What are you keeping alive on dry land that belongs back in the river?
-- id: whale
-  kind: stars
-  name: The Whale
-  alt: the wonderful star
-  picture:
-    title: Jonah Is Spewed Forth by the Whale
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:137.Jonah_Is_Spewed_Forth_by_the_Whale.jpg
-    license: public domain
-    alt: A man thrown from the sea sprawls up a rocky shore, reaching for land, as a great sea creature turns back into the stormy waves behind him.
-    trim:
-      bottom: 5.2
-  above: A long sea monster sprawled low across the autumn sky beneath the fishes. The Greeks said Poseidon sent it against the shore when the queen boasted, and that the hero who freed the chained woman killed it, or in another telling turned it to stone with the Gorgon's head. Its Arabic star names are the nostril and the whale's tail. Among its stars is the one called Mira, the wonderful, which brightens, fades until the eye cannot find it, and comes back. In the Hebrew scriptures a great fish swallowed Jonah and gave him back to the dry land.
-  set: the fear of being swallowed.
-  receive: the shore you are given back to.
-  passages:
-    - text: "I went down to the bottoms of the mountains; the earth with her bars was about me for ever: yet hast thou brought up my life from corruption, O LORD my God."
-      attribution: Jonah 2:6, King James Version
-  question: What has swallowed you, and what are you learning in its belly?
-- id: river
-  kind: stars
-  name: The River
-  alt: the river that receives
-  picture:
-    title: The Child Moses on the Nile
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:030.The_Child_Moses_on_the_Nile.jpg
-    license: public domain
-    alt: An infant sleeps in a woven basket drifting on the moonlit river between reeds, while four angels hover low over the water above him.
-    trim:
-      top: 0.3
-      right: 0.4
-      bottom: 5.2
-  above: A long river of faint stars that rises at the hunter's foot and winds away into the south, farther than this sky can follow. The Babylonians called it the star of Eridu, sacred to Enki and the waters of the abyss. The Greeks said it was the river that received Phaethon when he lost the reins of his father's sun and fell burning out of the sky. It was first the Nile and later the Po. Its last star is called the river's end, and from here it never rises. Every river runs on past where we can see.
-  set: the reins you could not hold.
-  receive: the river that receives the fallen.
-  passages:
-    - text: |-
-        Far distant from his home
-        the deep Eridanus received the lad
-        and bathed his foaming face.
-      attribution: Ovid, *Metamorphoses* 2.323–324, trans. Brookes More
-  question: Where have you fallen, and what has been there to receive you?
 - id: dolphin
   kind: stars
   name: The Dolphin
   alt: the one who carries
   picture:
-    title: Jesus Stilling the Tempest
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:Nowy_Testament_Pana_naszego_Jezusa_Chrystusa_1892_(94131277).jpg
+    title: The Dolphin, from the Leiden Aratea
+    artist: Unknown Carolingian painter
+    year: c. 830
+    source: https://commons.wikimedia.org/wiki/File:Aratea_56v.JPG
     license: public domain
-    alt: Terrified men cling together and cry out in a small boat tossed by huge waves, while one calm haloed figure sits at the bow and gulls wheel in the dark sky.
+    alt: A dark dolphin with a flowering tail curves across a deep blue field.
     trim:
-      top: 13.7
-      right: 19.6
-      bottom: 24.1
-      left: 9.4
+      top: 12.5
+      right: 24
+      bottom: 19.5
+      left: 20
+    focus: [ 50, 50 ]
   above: A small diamond of stars with a short tail, leaping high in the sky at summer's end. The Greeks said it was the dolphin who found the sea nymph Amphitrite where she hid and won her for Poseidon, and was set among the stars for it. Herodotus tells of the singer Arion, whose sailors plotted to take his money and throw him overboard. He sang one last song and leapt, and a dolphin carried him to shore. Hyginus says Apollo set the dolphin in the sky for the music. In India its four stars are a mansion of the moon whose sign is a drum.
   set: the deck you are afraid to leave.
   receive: the song, and the one who carries the singer.
@@ -946,59 +665,23 @@
     - text: He maketh the storm a calm, so that the waves thereof are still. Then are they glad because they be quiet; so he bringeth them unto their desired haven.
       attribution: Psalm 107:29–30, King James Version
   question: What would you sing now if you trusted something to carry you?
-- id: crow
-  kind: stars
-  name: The Crow and the Cup
-  alt: the errand and the excuse
-  picture:
-    title: Elijah Is Nourished by an Angel
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:091.Elijah_Is_Nourished_by_an_Angel.jpg
-    license: public domain
-    alt: A bearded man in a heavy cloak sits slumped beneath a bare tree in the wilderness, looking up as a winged angel descends toward him with food.
-    trim:
-      bottom: 5.2
-  above: A small crooked square of stars beside a faint cup, both riding on the back of the long water serpent. The Babylonians saw a raven perched on the serpent's tail, sacred to the god of rain and storm. The Greeks said Apollo sent the crow with his cup to fetch water, and the crow stopped to eat figs, then came back blaming the serpent. Apollo set all three in the sky, with the cup forever just beyond the thirsty bird. In China the four stars are a chariot. In the book of Kings, ravens brought bread to a prophet by a brook.
-  set: the excuse you made for the delay.
-  receive: the errand, and the water at the end of it.
-  passages:
-    - text: And the ravens brought him bread and flesh in the morning, and bread and flesh in the evening; and he drank of the brook.
-      attribution: 1 Kings 17:6, King James Version
-  question: What errand did you leave for figs, and what story are you telling about it?
-- id: polestar
-  kind: stars
-  name: The Pole Star
-  alt: the one that does not move
-  picture:
-    title: Ezra Kneels in Prayer
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:107.Ezra_Kneels_in_Prayer.jpg
-    license: public domain
-    alt: A robed man lies bowed in prayer on a high stone ledge, his face hidden in his arms, as a crowd gathers behind him below the city walls.
-    trim:
-      bottom: 5.2
-  above: A modest star at the end of the Little Bear's tail, the one light in the northern sky that seems to stand still while every other light wheels around it. The Greeks said the Phoenicians steered by the Little Bear, and the Old English called the pole star the ship-star. In the Puranas it is Dhruva, a boy turned away from his father's lap, who went into the forest and prayed until he forgot what he had come to ask for, and was given the one seat in heaven that does not move. The still point was never handed to him. It was found.
-  set: the place you are waiting for someone to give you.
-  receive: the stillness that was yours before anyone made room.
-  passages:
-    - text: "But Helice, appearing large at earliest night, is bright and easy to mark; but the other is small, yet better for sailors: for in a smaller orbit wheel all her stars. By her guidance, then, the men of Sidon steer the straightest course."
-      attribution: Aratus, *Phaenomena* 40–44, trans. G. R. Mair
-  question: What place are you still waiting for someone to give you?
 - id: dragon
   kind: stars
   name: The Dragon
   alt: the guardian of the old pole
   picture:
-    title: The Destruction of Leviathan
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:122.The_Destruction_of_Leviathan.jpg
+    title: Dragons over Hilpoltstein, from the Augsburg Book of Miracles
+    artist: Unknown painter, Augsburg
+    year: c. 1552
+    source: https://commons.wikimedia.org/wiki/File:Augsburger_Wunderzeichenbuch_%E2%80%94_Folio_129%3F_Drachen_Hilpoltstein_1533.jpg
     license: public domain
-    alt: An angel with a sword descends through parting clouds toward a vast coiling sea serpent thrashing in the waves.
+    alt: A flight of long crowned dragons streams across the night sky over a dark town and jagged hills.
     trim:
-      right: 0.4
+      top: 2
+      right: 2
+      bottom: 22
+      left: 1.5
+    focus: [ 45, 50 ]
   above: A long, faint dragon winding between the two Bears, with his head beneath the Kneeler's foot. The Greeks said he was Ladon, set by Hera to guard the golden apples in the garden of the Hesperides. The Arab herders saw instead four mother camels guarding a calf from two hyenas. A dim star in his tail held the pole when the pyramids of Egypt were raised, and in China it is the Right Pivot in the wall around the palace of heaven. The pole has since moved on. Even the center of the sky is a watch that passes from guard to guard.
   set: the treasure you have guarded so long you forgot what it was.
   receive: the rest that comes when the watch passes on.
@@ -1006,45 +689,25 @@
     - text: By his spirit he hath garnished the heavens; his hand hath formed the crooked serpent.
       attribution: Job 26:13, King James Version
   question: What are you guarding, and is it still yours to guard?
-- id: crown
-  kind: stars
-  name: The Crown
-  alt: the ring of the one left behind
-  picture:
-    title: Bacchus Finds Ariadne on Naxos
-    artist: Moyses van Wtenbrouck
-    year: 1600-47
-    source: https://commons.wikimedia.org/wiki/File:Moyses_van_Wtenbrouck,_Bacchus_og_Adriadne_p%C3%A5_Naxos,_,_KKSgb20100,_Statens_Museum_for_Kunst.jpg
-    license: public domain
-    alt: Ariadne sleeps sitting on a rocky shore, head on her hand, while young Bacchus stands over her holding grapes, with sailboats far out on the sea.
-    trim:
-      top: 1.7
-      right: 3.3
-      bottom: 3.6
-      left: 2.9
-  above: "A small half-ring of stars between the Herdsman and the Kneeler, with one jewel brighter than the rest. Ariadne gave Theseus the thread that led him out of the labyrinth, and he left her alone on the island of Naxos. Dionysus found her there and set her crown among the stars, so that her name would not be lost. The Welsh called the ring the castle of Arianrhod, the silver circle. The Bedouin called it the bowl of the poor. A crown and an alms bowl in the same stars: what was abandoned is set where everyone can see it."
-  set: the thread you gave to someone who sailed on.
-  receive: a crown set where it cannot be lost.
-  passages:
-    - text: Her, in time, lamenting and deserted, Bacchus found and for his love immortalized her name. He set in the dark heavens the bright crown that rested on her brows. Through the soft air it whirled, while all the sparkling jewels changed to flashing fires, assuming in the sky between the Serpent-holder and the Kneeler the well-known shape of Ariadne's Crown.
-      attribution: Ovid, *Metamorphoses* VIII.176–182, trans. Brookes More
-  question: What were you left holding when someone sailed on, and what crown is in it?
 - id: kneeler
   kind: stars
   name: The Kneeler
   alt: the nameless toiler
   picture:
-    title: Purgatorio, Canto X, The Burden of Pride
-    artist: Gustave Doré
-    year: "1868"
-    source: https://commons.wikimedia.org/wiki/File:Gustove_Dore,_The_Divine_Comedy,_Purgatory,_plate_93,_The_Burden_of_Pride.jpg
+    title: The Kneeler, from the Leiden Aratea
+    artist: Unknown Carolingian painter
+    year: c. 830
+    source: https://commons.wikimedia.org/wiki/File:Aratea_6v.jpg
     license: public domain
-    alt: Bent figures toil under great stones up a rocky slope while Dante, laurel-crowned, stands watching with Virgil beside him.
+    alt: A young man in a rose tunic with a crook and a lion skin turns to look back.
     trim:
-      top: 10
-      right: 8.7
-      bottom: 13
-      left: 8.4
+      top: 14.4
+      right: 14.2
+      bottom: 18.8
+      left: 20.3
+    focus:
+      - 60
+      - 0
   above: A great figure on one knee in the summer sky, with his foot on the Dragon's head. Aratus wrote that no one could say who he was or at what task he toiled, so people simply called him the one on his knees. Later the Greeks named him Heracles, standing over the dragon of the golden apples, and others saw Prometheus bound, or Sisyphus, or Theseus. The shape came first and the names after. He is anyone who labors without knowing what the labor is for, and keeps on.
   set: the need to know what the work is for.
   receive: the strength of the bent knee.
@@ -1052,61 +715,23 @@
     - text: Right there in its orbit wheels a Phantom form, like to a man that strives at a task. That sign no man knows how to read clearly, nor what task he is bent, but men simply call him On His Knees.
       attribution: Aratus, *Phaenomena* 63–66, trans. G. R. Mair
   question: What are you laboring at that has no name yet?
-- id: serpentbearer
-  kind: stars
-  name: The Serpent-Bearer
-  alt: the healer
-  picture:
-    title: The Bronze Serpent
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:042.The_Bronze_Serpent.jpg
-    license: public domain
-    alt: A crowd of bitten people sprawls and climbs toward a serpent coiled on a tall pole, with Moses standing beside it under a stormy sky.
-    trim:
-      top: 0.6
-      right: 0.9
-  above: A giant holding a great serpent in both hands, his feet on the Scorpion, standing across the road of the sun. The Romans said he was Asclepius, who learned to hold death back by watching one snake bring healing herbs to another. When it seemed that no one in his care would ever die, the king of the gods struck him down, and then set his image in the heavens to honor his work. His staff with one serpent coiled around it is still the sign of healing. To al-Sufi he was the snake charmer. Poison and cure are held in the same hands.
-  set: the wound you refuse to look at.
-  receive: the cure that lives inside the poison.
-  passages:
-    - text: "And the LORD said unto Moses, Make thee a fiery serpent, and set it upon a pole: and it shall come to pass, that every one that is bitten, when he looketh upon it, shall live."
-      attribution: Numbers 21:8, King James Version
-  question: What are you refusing to look at that might heal you?
-- id: berenice
-  kind: stars
-  name: Berenice's Hair
-  alt: the vow in the stars
-  picture:
-    title: Jephthah's Daughter Comes to Meet Her Father
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:058.Jephthah%27s_Daughter_Comes_to_Meet_Her_Father.jpg
-    license: public domain
-    alt: A young woman dances forward on a hilltop with arms flung wide, followed by women playing timbrels, cymbals, a harp, and a horn.
-    trim:
-      top: 0.2
-      left: 0.6
-  above: A faint spray of stars behind the Lion, like loose hair. Queen Berenice of Egypt vowed her long hair to the gods for her husband's safe return from war. She cut it and laid it in a temple, and by morning it was gone. The court astronomer said the goddess had taken it up into the sky, and the poets Callimachus and Catullus sang of it. The Arab astronomers called the same stars the braid, or the tuft at the Lion's tail. A vow kept is never lost. It is only moved somewhere higher.
-  set: the part of the vow you hold back.
-  receive: the knowledge that what is given in love is not lost.
-  passages:
-    - text: "But even the very hairs of your head are all numbered. Fear not therefore: ye are of more value than many sparrows."
-      attribution: Luke 12:7, King James Version
-  question: What have you given for someone else's safe return, and where has it gone?
 - id: hero
   kind: stars
   name: The Hero
   alt: the mirror shield
   picture:
-    title: Judith Shows the Head of Holofernes
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:113.Judith_Shows_the_Head_of_Holofernes.jpg
+    title: Perseus, from the Leiden Aratea
+    artist: Unknown Carolingian painter
+    year: c. 830
+    source: https://commons.wikimedia.org/wiki/File:Aratea_40v.jpg
     license: public domain
-    alt: A tall woman holds up a severed head before a kneeling man and a crowd of soldiers with spears.
+    alt: The hero runs through the air on winged feet with a curved blade raised and the Gorgon's head in his hand.
     trim:
-      right: 0.9
+      top: 14.2
+      right: 14.5
+      bottom: 21.8
+      left: 22.5
+    focus: [ 40, 20 ]
   above: A tall figure striding through the northern sky with a severed head in his hand. The Greeks said Perseus could not look at the Gorgon, whose face turned the living to stone, so he looked at her only in the bronze of his shield, and struck. The Romans named the figure for the hero and the head together. The star in the head the Arabs called the head of the ghoul, Hebrew folklore called it Satan's head, and in China it belongs to the Mausoleum. It dims and brightens like a slow wink. Some things can only be faced in reflection.
   set: the stare that turns you to stone.
   receive: a mirror to face it by.
@@ -1119,14 +744,18 @@
   name: The Winged Horse
   alt: the spring of the Muses
   picture:
-    title: Moses Strikes the Rock at Horeb
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:041.Moses_Strikes_the_Rock_at_Horeb.jpg
+    title: The Winged Horse, from the Leiden Aratea
+    artist: Unknown Carolingian painter
+    year: c. 830
+    source: https://commons.wikimedia.org/wiki/File:Aratea_32v.jpg
     license: public domain
-    alt: A thirsty crowd kneels and stoops to drink from water flowing out of the rock, as others raise their arms behind them.
+    alt: The front half of a white horse with tall wings springs out of the dark.
     trim:
-      top: 0.3
+      top: 13.6
+      right: 14.5
+      bottom: 18.5
+      left: 20
+    focus: [ 50, 50 ]
   above: A great square of stars for the body of a horse, with only half of him drawn in the sky. He was born from the Gorgon's blood when the hero struck. The Greeks said he stamped on the mountain of the Muses, where no spring had run, and water broke out of the rock, and whoever drank from it could make poems. The Babylonians saw a field in the same stars, and in India they hold a bed where the moon rests. The horse is the sign of what wells up from hard ground when it is struck.
   set: the waiting for the spring to come to you.
   receive: the water that rises where you strike.
@@ -1139,15 +768,20 @@
   name: The Charioteer
   alt: the one who holds the reins
   picture:
-    title: Elijah Ascends to Heaven in a Chariot of Fire
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:095.Elijah_Ascends_to_Heaven_in_a_Chariot_of_Fire.jpg
+    title: The Charioteer, from the Leiden Aratea
+    artist: Unknown Carolingian painter
+    year: c. 830
+    source: https://commons.wikimedia.org/wiki/File:Aratea_22v.jpg
     license: public domain
-    alt: Elisha lies fallen across stone steps while Elijah rises above him into dark clouds, drawn by winged horses.
+    alt: A crowned driver in rose robes runs with a goad in one hand and two small kids in the other.
     trim:
-      top: 0.4
-      left: 0.2
+      top: 11.8
+      right: 14.2
+      bottom: 18.2
+      left: 21.3
+    focus:
+      - 60
+      - 0
   above: A ring of stars for a driver with the reins in one hand and a she-goat on his shoulder, her two kids at his wrist. The Greeks said he was the first to yoke four horses to a chariot, and that the goat was Amalthea, who nursed the infant Zeus. In Mesopotamia the same stars were a shepherd's crook, and in ancient Peru the bright star kept company with shepherds. In China they were the five chariots of the celestial emperors. Here holding the reins and carrying the young are one art.
   set: the whip you use on yourself.
   receive: the reins, and the patience to hold them.
@@ -1155,43 +789,23 @@
     - text: Now the winged horses and the charioteers of the gods are all of them noble and of noble descent, but those of other races are mixed; the human charioteer drives his in a pair; and one of them is noble and of noble breed, and the other is ignoble and of ignoble breed; and the driving of them of necessity gives a great deal of trouble to him.
       attribution: Plato, *Phaedrus* 246a–b, trans. Benjamin Jowett
   question: Which of your two horses is pulling hardest tonight, and how are you holding the reins?
-- id: littlecloud
-  kind: stars
-  name: The Little Cloud
-  alt: the far wheel
-  picture:
-    title: I Watched the Water-Snakes, from The Rime of the Ancient Mariner
-    artist: Gustave Doré
-    year: "1876"
-    source: https://commons.wikimedia.org/wiki/File:Der_Alte_Matrose_b_21.jpg
-    license: public domain
-    alt: The old Mariner sits slumped at the bow with the dead albatross hung at his chest, watching sea snakes coil in the starlit water.
-    trim:
-      top: 2
-      right: 2.7
-      bottom: 6.2
-      left: 2.9
-  above: A faint smear of light that the Greek astronomers never mentioned, though it was there for them to see. The Arabs drew a great fish across that part of the sky and set the smudge in its mouth, and the Persian astronomer al-Sufi wrote it down as a small cloud. A philosopher guessed it was a whole wheel of stars like the one we turn in, seen from very far away, and so it proved. A dim thing can hold a whole sky.
-  set: the habit of passing over what is faint.
-  receive: eyes that look a seventh time.
-  passages:
-    - text: And it came to pass at the seventh time, that he said, Behold, there ariseth a little cloud out of the sea, like a man's hand.
-      attribution: 1 Kings 18:44, King James Version
-  question: What faint thing are you passing over that holds more than it shows?
 - id: egg
   kind: beyond
   name: The World Egg
   alt: the shell that broke into sky and earth
   picture:
-    title: Island Three Colony Interior
-    artist: Don Davis
-    year: "1975"
-    source: https://commons.wikimedia.org/wiki/File:Island_three_sunlight.jpg
+    title: The Cosmic Egg, from Scivias
+    artist: Unknown painter, after Hildegard of Bingen
+    year: c. 1165
+    source: https://commons.wikimedia.org/wiki/File:Meister_des_Hildegardis-Codex_001.jpg
     license: public domain
-    alt: Two tiny walkers cross a wooded valley that curves up overhead into a second land of clouds and fields, with an eclipsed sun dark at the center.
+    alt: The universe as an egg wrapped in flame, with stars, a moon and a small round earth at its center.
     trim:
-      right: 0.2
-      bottom: 2.3
+      top: 9.8
+      right: 16
+      bottom: 18
+      left: 12
+    focus: [ 50, 50 ]
   above: "In the beginning, says the Upanishad, there was only what was not yet. It grew, it turned into an egg, and the egg broke open, a silver half for the earth and a golden half for the sky. In Finland they sang of a duck that nested on the knee of the daughter of the air, and her broken eggs became the vaults of heaven and earth. The Orphics said Night laid a wind-born egg, and Love sprang from it on golden wings. Everything there is was once gathered close, inside one shell."
   set: the wish to have been born finished.
   receive: the shell that breaks so a world can come out.
@@ -1204,17 +818,18 @@
   name: The Widening
   alt: sky and earth pushed apart
   picture:
-    title: Paradiso, Canto XXXI
-    artist: Gustave Doré
-    year: "1868"
-    source: https://commons.wikimedia.org/wiki/File:Paradiso_Canto_31_(no_caption).jpg
+    title: The Six Days of Creation, from Scivias
+    artist: Unknown painter, after Hildegard of Bingen
+    year: c. 1165
+    source: https://commons.wikimedia.org/wiki/File:Bingen_Six_Days_of_Creation.jpg
     license: public domain
-    alt: Dante and Beatrice stand small on a cloud bank before an immense spiral of angels wheeling outward from a point of light.
+    alt: Rings of golden light open above a band of starry dark, and a golden figure rises between them.
     trim:
-      top: 1.8
-      right: 2.3
+      top: 5.5
+      right: 3
       bottom: 4.5
-      left: 2.2
+      left: 3.5
+    focus: [ 50, 40 ]
   above: "Te Rangikāheke of Te Arawa told how Ranginui the sky lay pressed on Papatūānuku the earth, with their children in the dark between them, until Tāne lay on his back, pushed the sky up with his arms and legs, and set posts to hold it there. In Egypt Shu, the air, holds the sky away from the earth, because without the gap nothing could live. Pangu grew each day, and the sky rose with him. The heavens are still widening, every far light drawing away from the rest. The parting is what let the light in."
   set: the wish to keep everything close.
   receive: the light let in by parting.
@@ -1227,17 +842,18 @@
   name: The Great Year
   alt: the slow return of the whole sky
   picture:
-    title: The Ninth Heaven, from Paradiso
-    artist: Gustave Doré
-    year: "1868"
-    source: https://commons.wikimedia.org/wiki/File:Gustove_Dore,_The_Divine_Comedy,_Paradise,_plate_133,_The_Ninth_Heaven.jpg
+    title: The Seven Spheres
+    artist: Giovanni di Paolo
+    year: 1440s
+    source: https://commons.wikimedia.org/wiki/File:Giovanni_di_paolo,_paradiso_41_sette_sfere.jpg
     license: public domain
-    alt: Dante and Beatrice stand on a cloud and watch vast rings of angels wheel across the sky above them.
+    alt: Rings of colored light turn around a small bright center while six figures walk hand in hand toward them.
     trim:
-      top: 10.8
-      right: 9.9
-      bottom: 12.4
-      left: 7.2
+      top: 12
+      right: 6
+      bottom: 11
+      left: 6.5
+    focus: [ 42, 50 ]
   above: "Plato wrote of a perfect year in which all the wandering lights come round together and complete their courses at once. The fixed stars turn as well, more slowly than any life. When writing was new the pole stood by a faint star of the Dragon, and the bright star of the Lyre has stood there before and will again. India counted four ages of the world that run down from perfection to the dark age and begin again. The sky tonight is one frame of a turning too long to watch."
   set: the belief that the sky has always looked like this.
   receive: a place in the long turning.
@@ -1245,45 +861,23 @@
     - text: Wherefore he resolved to have a moving image of eternity, and when he set in order the heaven, he made this image eternal but moving according to number, while eternity itself rests in unity; and this image we call time.
       attribution: Plato, *Timaeus* 37d, trans. Benjamin Jowett
   question: What in your life is turning too slowly for you to see it move?
-- id: longsleep
-  kind: beyond
-  name: The Long Sleep
-  alt: the world that moved on
-  picture:
-    title: The Sleeping Beauty
-    artist: Gustave Doré
-    year: "1862"
-    source: https://commons.wikimedia.org/wiki/File:Sleeping_Beauty_Gustav_Doré_sixth_illustration_for_Charles_Perrault_-_Il_libro_delle_fate,_Longanesi,_Milano,_1891.jpg
-    license: public domain
-    alt: A princess lies asleep in a canopied bed while vines and brambles have grown through her chamber over a hundred years, and a young prince steps toward her through the overgrowth in a shaft of light.
-    trim:
-      top: 0.9
-      right: 0.6
-      bottom: 5.1
-      left: 0.3
-  above: "Wang Zhi went up the mountain for firewood and stopped to watch two boys at a game. When he looked down, his axe handle had rotted, and when he came home his whole family was gone. Urashima spent what seemed a few days in the palace under the sea and returned to find his house gone and everyone he knew vanished. The Seven Sleepers of Ephesus woke and paid for bread with the coins of an emperor long dead. The one who travels far keeps a different time from the ones who stay."
-  set: the wish for the world to wait for you.
-  receive: the place you wake into.
-  passages:
-    - text: But, beloved, be not ignorant of this one thing, that one day is with the Lord as a thousand years, and a thousand years as one day.
-      attribution: 2 Peter 3:8, King James Version
-  question: What has gone on without you while you were elsewhere?
 - id: edge
   kind: beyond
   name: The Edge
   alt: the staff stretched past the rim
   picture:
-    title: The Flammarion engraving
-    artist: Anonymous
+    title: The Edge of the World
+    artist: Unknown engraver, for Camille Flammarion
     year: "1888"
-    source: https://commons.wikimedia.org/wiki/File:FlammarionWoodcut.jpg
+    source: https://commons.wikimedia.org/wiki/File:Flammarion.jpg
     license: public domain
-    alt: A pilgrim on his knees pushes his head through the starry rim of the sky to see the turning wheels beyond, inside an ornamental border.
+    alt: A traveler on hands and knees pushes his head through the starry dome of the sky and sees the wheels turning outside it.
     trim:
-      top: 2.1
-      right: 1.9
-      bottom: 9.5
-      left: 1.8
+      top: 0.6
+      right: 0.6
+      bottom: 0.8
+      left: 0.6
+    focus: [ 15, 60 ]
   above: "Archytas asked what would happen if he stood at the outermost edge of the heaven and stretched out his staff. If it passed through, there was more beyond, and if something stopped it, that was more beyond too. Lucretius sent a runner to the same coasts to throw a spear. Homer ran the river of Ocean round the rim of Achilles' shield, and the Norse set a serpent in the sea around all lands, biting its own tail. No one has yet reached the edge of the sky. Every horizon is a place to stand and throw again."
   set: the wall you have built at the edge of your world.
   receive: the staff, and the reach past it.
@@ -1302,17 +896,18 @@
   name: The Dust and the Stars
   alt: a child of earth and starry heaven
   picture:
-    title: Adam and Eve Are Driven out of Eden
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:003.Adam_and_Eve_Are_Driven_out_of_Eden.jpg
+    title: Saint Peter in the Ring of Stars
+    artist: Giovanni di Paolo
+    year: 1440s
+    source: https://commons.wikimedia.org/wiki/File:Giovanni_di_paolo,_paradiso_44_san_pietro.jpg
     license: public domain
-    alt: Adam and Eve walk bowed out of the garden while an angel with a sword stands in a shaft of light behind them.
+    alt: A figure in gold and rose stands inside a circle of stars, and two travelers fly toward it out of the blue.
     trim:
-      top: 0.6
-      right: 0.6
-      bottom: 4.4
-      left: 0.9
+      top: 13
+      right: 7
+      bottom: 10.5
+      left: 7
+    focus: [ 80, 50 ]
   above: "Dust thou art, Adam is told, and unto dust shalt thou return. The Orphic dead were buried with leaves of gold that told them what to say at the well of memory: I am a child of Earth and of starry Heaven. Plato wrote that every soul was first assigned to a star, and that one who lived well would go home to dwell in it. The matter of the body was made in stars and scattered when they died. The dust and the stars were never two things."
   set: the line you draw between earth and heaven.
   receive: your two lineages, the ground and the stars.
@@ -1327,16 +922,18 @@
   name: The Breath
   alt: the worlds breathe out and in
   picture:
-    title: The Vision of the Valley of Dry Bones
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:127.Ezekiel%E2%80%99s_Vision_of_the_Valley_of_Dry_Bones.jpg
+    title: The Figure in the Living Light, from Scivias
+    artist: Unknown painter, after Hildegard of Bingen
+    year: c. 1165
+    source: https://commons.wikimedia.org/wiki/File:Meister_des_Hildegardis-Codex_003_cuted.jpg
     license: public domain
-    alt: The prophet Ezekiel stands on a ridge under a crescent moon as the skeletons in the valley below rise and stretch their arms.
+    alt: A blue figure stands with open hands inside glowing gold ripples and a wide ring of silver.
     trim:
-      right: 0.9
-      bottom: 0.2
-      left: 1.3
+      top: 2.5
+      right: 3
+      bottom: 2.5
+      left: 2.5
+    focus: [ 50, 50 ]
   above: "Krishna tells Arjuna that the worlds have a day and a night. When the day of Brahma dawns the invisible is brought forth into the visible, and when that night falls all that is fades back into what sent it forth. The Daoists likened the space between heaven and earth to a bellows, emptied and never spent. The Stoics taught that the cosmos is drawn back into fire and made again, without beginning or end. No one knows whether the widening sky will be drawn back in. The oldest picture of the world is a breath."
   set: the need for every ending to be final.
   receive: the next breath, whichever way it goes.
@@ -1352,17 +949,18 @@
   name: The Far Traveler
   alt: the one who does not come back
   picture:
-    title: Abraham Goes to the Land of Canaan
-    artist: Gustave Doré
-    year: "1866"
-    source: https://commons.wikimedia.org/wiki/File:011.Abraham_Goes_to_the_Land_of_Canaan.jpg
+    title: The Departure of Siddhartha
+    artist: Abanindranath Tagore
+    year: "1914"
+    source: https://commons.wikimedia.org/wiki/File:Departure_of_Siddhartha.jpg
     license: public domain
-    alt: Abraham rides a camel at the head of his household and flocks across a wide plain under a long evening sky.
+    alt: The prince, crowned and haloed, takes leave of his grey horse among night clouds.
     trim:
       top: 0.5
-      right: 0.3
-      bottom: 5.2
-      left: 0.3
+      right: 0.8
+      bottom: 0.5
+      left: 0.4
+    focus: [ 55, 20 ]
   above: "Abram was told to leave his country, his kindred and his father's house for a land he would be shown, and he departed. Three Irishmen came to Cornwall in a boat without oars, because they wished to live in pilgrimage for the love of God and cared not where. The Seafarer of the Old English poem knows the cold and loneliness of the winter sea and still cannot stay ashore. Every age dreams of the one who sets out so far that no one at home sees them arrive. The going is the vow."
   set: the need to come back the same.
   receive: the road that is home now.
@@ -1375,17 +973,18 @@
   name: The Last Light
   alt: the green earth after the fire
   picture:
-    title: Out Again to See the Stars
-    artist: Gustave Doré
-    year: "1868"
-    source: https://commons.wikimedia.org/wiki/File:Gottliche_Komodie._T._2,_Das_Fegefeuer_1871_(148974097).jpg
+    title: The Beast from the Sea, from the Augsburg Book of Miracles
+    artist: Unknown painter, Augsburg
+    year: c. 1552
+    source: https://commons.wikimedia.org/wiki/File:Augsburger_Wunderzeichenbuch_%E2%80%94_Folio_187.jpg
     license: public domain
-    alt: Two robed travelers stand together on a rocky ledge at the edge of a dark wood, looking out past rising clouds toward a far bright land under the morning star.
+    alt: Burning stars stream down out of a dark sky over a seven-headed beast rising from the sea.
     trim:
-      top: 18.9
-      right: 20.3
-      bottom: 21
-      left: 14.8
+      top: 7
+      right: 6
+      bottom: 34
+      left: 5.5
+    focus: [ 40, 50 ]
   above: "The Norse seeress saw the sun turn black and the hot stars whirled down from heaven, and then the earth rising again all green from the waves. Othin was told that before the wolf takes the sun, she bears a bright daughter who walks her mother's paths. The Buddha told of seven suns rising one after another until the world burned away, to teach that nothing made lasts. Isaiah heard of new heavens and a new earth. Even the sun will go out, and these tellings hold the end as a turning."
   set: the dread of the end.
   receive: the green that rises after.

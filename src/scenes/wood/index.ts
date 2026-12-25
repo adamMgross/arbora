@@ -1,248 +1,269 @@
-import type { WoodCard, WoodData } from '../../lib/decks';
+import type { Circle, DeckPassage, WoodCard, WoodData } from '../../lib/decks';
+import { pickFrom } from '../../lib/draw';
 import { loadJournal, storeJournal, updateEntry, withEntry, type Journal } from '../../lib/journal';
 import { esc } from '../../lib/svg';
-import {
-  lastKept,
-  lightSpots,
-  pickFrom,
-  POSITION_LABEL,
-  WALKS,
-  WOODS,
-  type Circle,
-  type Slot,
-  type WalkEntry,
-  type WalkMode,
-} from '../../lib/wood-walk';
-import { byId, credit, keepForm, niceDate, passageHtml, question, readData } from '../book';
+import { CIRCLES, dealHand, inPlace, lastKept, POSITION_LABEL, type WoodEntry } from '../../lib/wood-spread';
+import { credit, cropped, find, keepForm, make, niceDate, passageHtml, question, readData, whole } from '../book';
 import type { SceneEnv } from '../env';
-import { reveal, wait } from '../motion';
-import { woodBack, woodFace, woodScene } from './art';
+import { pictureReady, wait } from '../motion';
+import { onKeep, setTable, type Action } from '../table';
 
 const KEY = 'arbora-wood';
-const SLOTS: Slot[] = ['left', 'center', 'right'];
-
-const STAGE = `
-<svg class="wood-bg" id="wood-bg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-<div class="wood-dark" id="wood-dark"></div>
-<div class="wood-hold" id="wood-hold">
-  <p class="q">What do I need to see about this?</p>
-  <div class="actions"><button class="sbtn" id="wood-enter" type="button">Walk in</button></div>
-  <div class="modes" role="radiogroup" aria-label="How to walk">
-    <label><input type="radio" name="wood-mode" id="wood-one" value="one" checked> One light</label>
-    <label><input type="radio" name="wood-mode" id="wood-three" value="three"> Three</label>
-    <label><input type="radio" name="wood-mode" id="wood-table" value="table"> For the table</label>
-  </div>
-</div>
-<div class="wood-play" id="wood-play" hidden role="group" aria-label="Lights among the trees"></div>
-<div class="trip" id="wood-trip" hidden>
-  <figure class="wing"><div id="wood-slot-left" class="slot-empty"></div></figure>
-  <figure><div id="wood-slot-center" class="slot-empty"></div></figure>
-  <figure class="wing"><div id="wood-slot-right" class="slot-empty"></div></figure>
-</div>
-<div class="out" id="wood-out" hidden>
-  <div class="actions"><button class="sbtn" id="wood-open" type="button">Read</button><button class="sbtn quiet" id="wood-again" type="button">Walk again</button></div>
-  <div id="wood-book" class="out"></div>
-</div>
-<div class="actions"><button class="sbtn quiet" id="wood-past" type="button" hidden>The last line you kept</button></div>
-<div id="wood-return"></div>`;
+const FAN_DEGREES = 5.2;
+const LIFT = 46;
+const NEXT_LABEL = ['Draw another', 'Draw a third', 'See all three'];
 
 interface Drawn {
-  slot: Slot;
+  circle: Circle;
   card: WoodCard;
+  passage: DeckPassage;
 }
 
 export function mount(root: HTMLElement, env: SceneEnv): void {
   const data = readData<WoodData>(root);
-  root.insertAdjacentHTML('beforeend', STAGE);
-  const pools: Record<Circle, WoodCard[]> = { Elder: [], Spirit: [], Passage: [] };
-  for (const card of data.cards) pools[card.circle].push(card);
-  const bg = byId(root, 'wood-bg');
-  const dark = byId(root, 'wood-dark');
-  const hold = byId(root, 'wood-hold');
-  const play = byId(root, 'wood-play');
-  const trip = byId(root, 'wood-trip');
-  const out = byId(root, 'wood-out');
-  const openButton = byId<HTMLButtonElement>(root, 'wood-open');
-  const book = byId(root, 'wood-book');
-  const pastButton = byId<HTMLButtonElement>(root, 'wood-past');
-  const returnBox = byId(root, 'wood-return');
+  let forTable = false;
+  const { stage, ask, foot, clearFoot, read } = setTable(root);
+  stage.prepend(
+    make(`<div class="ground">${cropped(data.ground, [22, 50], { width: '100vw', height: '100svh' })}</div>`),
+  );
+  const row = make('<div class="row" role="group" aria-label="Your cards"></div>');
+  stage.append(row);
+  const past = make('<div class="after"></div>');
+  root.append(past);
 
   let journal: Journal = loadJournal(env.storage, KEY);
   const save = (next: Journal) => {
     journal = next;
     storeJournal(env.storage, KEY, journal);
   };
-  let mode: WalkMode = 'one';
-  let step = 0;
-  let drawn: Drawn[] = [];
-  let busy = false;
+  let spread: Drawn[] = [];
 
-  const setScene = (wood: (typeof WOODS)[number]) => {
-    bg.style.opacity = '0';
-    void wait(400).then(() => {
-      bg.innerHTML = woodScene(wood);
-      bg.style.opacity = '1';
-    });
-  };
-  bg.innerHTML = woodScene('coast');
-
-  const slot = (s: Slot) => byId(trip, `wood-slot-${s}`);
-
-  const fillSlot = (s: Slot, card: WoodCard) => {
-    const el = slot(s);
-    el.className = '';
-    const { width, height } = card.picture;
-    el.innerHTML = `<div class="flip arrive" style="--ar:${width}/${height}"><div class="flip-inner"><div class="flip-face">${woodBack()}</div><div class="flip-face flip-front">${woodFace(card)}</div></div></div>`;
-    const flip = el.firstElementChild!;
-    void wait(700).then(() => flip.classList.add('flipped'));
-  };
-
-  const resetSlots = () => {
-    trip.classList.remove('spread');
-    const used = new Set(WALKS[mode].map((s) => s.slot));
-    for (const s of SLOTS) {
-      const el = slot(s);
-      el.className = 'slot-empty';
-      el.innerHTML = '';
-      (el.parentElement as HTMLElement).hidden = !used.has(s);
+  const showRow = (all: boolean) => {
+    row.classList.toggle('all', all);
+    row.replaceChildren(
+      ...(all ? inPlace(spread) : spread).map((drawn) => {
+        const { card, circle } = drawn;
+        const button = make(
+          `<button type="button"><i>${cropped(card.picture, card.focus, { width: '30vw', height: '50vw' })}</i><span>${POSITION_LABEL[circle]}</span><b>${esc(card.name)}</b></button>`,
+        );
+        button.addEventListener('click', () => void look(drawn));
+        return button;
+      }),
+    );
+    if (!all && spread.length) {
+      const gather = make('<button class="gather" type="button">Gather the cards</button>');
+      gather.addEventListener('click', begin);
+      row.append(gather);
     }
-  };
-
-  const lights = (count: number) => {
-    play.innerHTML = lightSpots(step, count)
-      .map(
-        ([x, y], i) =>
-          `<button class="wisp" type="button" style="left:${x}%;top:${y}%;--d:${6 + i * 1.3}s" aria-label="Follow light ${i + 1} of ${count}"></button>`,
-      )
-      .join('');
-    play.querySelectorAll<HTMLButtonElement>('.wisp').forEach((w) => w.addEventListener('click', () => void follow(w)));
   };
 
   const showPast = () => {
-    pastButton.hidden = !lastKept(journal.entries);
-  };
-
-  const showReturn = () => {
     const last = lastKept(journal.entries);
-    if (!last) {
-      returnBox.innerHTML = '';
-      return;
-    }
+    past.replaceChildren();
+    if (!last || forTable) return;
     const { entry, index } = last;
     const outcome = entry.outcome
-      ? `<span class="rq">What came of it: ${esc(entry.outcome)}</span>`
-      : `<span class="rq">What came of it?</span><div class="keep"><label class="sr-only" for="wood-outcome">One line, or leave it</label><input id="wood-outcome" placeholder="One line, or leave it"><div class="actions"><button class="sbtn quiet" id="wood-outcome-save" type="button">Add</button></div></div>`;
-    returnBox.innerHTML = `<div class="return"><span class="rk">Last time you walked in · ${esc(niceDate(entry.iso))}</span><span>“${esc(entry.line)}”</span>${outcome}</div>`;
-    returnBox.querySelector('#wood-outcome-save')?.addEventListener('click', () => {
-      const value = byId<HTMLInputElement>(returnBox, 'wood-outcome').value.trim();
+      ? `<p>What came of it: ${esc(entry.outcome)}</p>`
+      : `<form class="keep"><label>What came of it?<input name="outcome" autocomplete="off"></label><div class="acts"><button>Add</button></div></form>`;
+    const box = make<HTMLDetailsElement>(
+      `<details><summary>The last line you kept</summary><p class="small">${esc(niceDate(entry.iso))}, ${esc(Object.values(entry.cards).join(', '))}</p><p class="big">${esc(entry.line)}</p>${outcome}</details>`,
+    );
+    box.querySelector('form')?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = find<HTMLInputElement>(box, 'input').value.trim();
       if (!value) return;
       save(updateEntry(journal, index, { outcome: value }));
-      showReturn();
+      showPast();
+      find<HTMLDetailsElement>(past, 'details').open = true;
+    });
+    past.append(box);
+  };
+
+  const fan = () => {
+    clearFoot();
+    row.hidden = false;
+    showRow(false);
+    ask(
+      forTable
+        ? 'Choose a card for the table.'
+        : spread.length
+          ? 'Choose one to lay beside it.'
+          : 'Hold your question, and choose a card.',
+    );
+    const hand = dealHand(
+      forTable ? data.cards.filter((c) => c.circle === 'Passage') : data.cards,
+      spread.map((d) => d.circle),
+      env.random,
+    );
+    const middle = (hand.length - 1) / 2;
+    const place = (i: number, up: boolean) =>
+      `rotate(${(i - middle) * FAN_DEGREES}deg) translateY(${up ? -LIFT : 0}px)`;
+    const holder = make(`<div class="fan" role="group" aria-label="${hand.length} cards, face down"></div>`);
+    const backs = hand.map((_, i) => {
+      const back = make<HTMLButtonElement>(
+        `<button type="button" class="back" style="transform:${place(i, false)}" aria-label="Card ${i + 1} of ${hand.length}"></button>`,
+      );
+      back.addEventListener('click', (event) => {
+        if (event.detail === 0) void take(i);
+      });
+      return back;
+    });
+    holder.append(...backs);
+
+    let lifted = -1;
+    let centers: number[] | null = null;
+    let taken = false;
+    const lift = (i: number) => {
+      if (i === lifted) return;
+      backs[lifted]?.classList.remove('up');
+      if (lifted >= 0) backs[lifted]!.style.transform = place(lifted, false);
+      lifted = i;
+      backs[i]?.classList.add('up');
+      if (i >= 0) backs[i]!.style.transform = place(i, true);
+    };
+    const nearest = (x: number) =>
+      centers!.reduce((best, c, i) => (Math.abs(c - x) < Math.abs(centers![best]! - x) ? i : best), 0);
+    const take = async (i: number) => {
+      if (taken) return;
+      taken = true;
+      lift(i);
+      await wait(180);
+      holder.classList.add('gone');
+      void rise(hand[i]!);
+      await wait(450);
+      holder.remove();
+    };
+    holder.addEventListener('pointerdown', (event) => {
+      centers = backs.map((b) => {
+        const { left, width } = b.getBoundingClientRect();
+        return left + width / 2;
+      });
+      holder.setPointerCapture(event.pointerId);
+      lift(nearest(event.clientX));
+    });
+    holder.addEventListener('pointermove', (event) => {
+      if (centers) lift(nearest(event.clientX));
+    });
+    holder.addEventListener('pointerup', (event) => {
+      if (!centers) return;
+      const i = nearest(event.clientX);
+      centers = null;
+      void take(i);
+    });
+    holder.addEventListener('pointercancel', () => {
+      centers = null;
+      if (!taken) lift(-1);
+    });
+    stage.append(holder);
+  };
+
+  const rise = async (card: WoodCard) => {
+    ask('');
+    row.hidden = true;
+    const one = make(
+      `<div class="one"><button class="card back" type="button" aria-label="Turn the card over"></button><p class="hint">Touch it to turn it over</p></div>`,
+    );
+    const button = find<HTMLButtonElement>(one, 'button');
+    const face = make<HTMLImageElement>(cropped(card.picture, card.focus, { width: '100vw', height: '100svh' }));
+    stage.append(one);
+    button.focus({ preventScroll: true });
+    button.addEventListener(
+      'click',
+      async () => {
+        find(one, '.hint').remove();
+        await pictureReady(face);
+        button.classList.add('away');
+        await wait(320);
+        button.classList.remove('back', 'away');
+        button.classList.add('face');
+        button.append(face);
+        button.setAttribute('aria-label', card.name);
+        await wait(1000);
+        const drawn = { circle: card.circle, card, passage: pickFrom(card.passages, env.random) };
+        spread.push(drawn);
+        await look(drawn, true);
+        one.remove();
+      },
+      { once: true },
+    );
+  };
+
+  const look = async (drawn: Drawn, fresh = false) => {
+    const { card } = drawn;
+    row.hidden = true;
+    ask('');
+    stage.querySelector('.fan')?.remove();
+    const full = make(
+      `<div class="full">${cropped(card.picture, card.focus, { width: '100vw', height: '100svh' })}</div>`,
+    );
+    stage.append(full);
+    const leave = (then: () => void) => () => {
+      full.remove();
+      then();
+    };
+    const next: Action[] = fresh
+      ? [
+          ...(forTable
+            ? []
+            : [{ label: NEXT_LABEL[spread.length - 1]!, quiet: true, run: leave(spread.length < 3 ? fan : all) }]),
+          {
+            label: 'Put it back',
+            quiet: true,
+            run: leave(() => {
+              spread.pop();
+              fan();
+            }),
+          },
+        ]
+      : [{ label: 'Back to the cards', quiet: true, run: leave(spread.length < CIRCLES.length ? fan : all) }];
+    foot(card.name, [{ label: 'Read', run: () => open(drawn) }, ...next]);
+    await wait(900);
+  };
+
+  const all = () => {
+    row.hidden = false;
+    showRow(true);
+    foot('', [{ label: 'Gather the cards', run: begin }]);
+  };
+
+  const open = ({ card, passage }: Drawn) => {
+    const asks = forTable ? card.table : card.question;
+    const dialog = read(
+      `${whole(card.picture)}<div class="text"><h2>${esc(card.name)}</h2><p class="small">${esc(card.from)}</p><p>${esc(card.story)}</p>${passageHtml(passage)}${asks ? question(asks) : ''}${forTable ? '<p class="small">Pass the phone, or read it aloud. Nothing is saved from a card for the table.</p>' : keepForm('Keep it', 'Leave it on a branch')}${credit(card.picture)}</div>`,
+      'Back to the card',
+    );
+    if (forTable) return;
+    onKeep(dialog, (line, kept) => {
+      const entry: WoodEntry = {
+        iso: env.now().toISOString(),
+        cards: Object.fromEntries(spread.map((d) => [d.circle, d.card.name])),
+        line,
+        status: kept ? 'kept' : 'branch',
+        outcome: '',
+      };
+      save(withEntry(journal, entry));
+      showPast();
+      if (!kept) return 'Left on a branch. It will not be shown again.';
+      return line ? 'Kept on this device.' : 'Kept, without a line.';
     });
   };
 
-  const toDoor = () => {
-    hold.hidden = false;
-    play.hidden = true;
-    trip.hidden = true;
-    out.hidden = true;
-    book.innerHTML = '';
-    dark.style.opacity = '';
-    if (step > 1) setScene('coast');
-    step = 0;
-    reveal(root);
+  const begin = () => {
+    spread = [];
+    stage.querySelectorAll('.fan, .one, .full').forEach((el) => el.remove());
+    fan();
   };
 
-  const enter = () => {
-    mode = (root.querySelector<HTMLInputElement>('input[name="wood-mode"]:checked')?.value ?? 'one') as WalkMode;
-    step = 0;
-    drawn = [];
-    hold.hidden = true;
-    returnBox.innerHTML = '';
-    trip.hidden = mode !== 'three';
-    resetSlots();
-    play.hidden = false;
-    dark.style.opacity = '0.12';
-    lights(3);
-    reveal(root);
-  };
-
-  async function follow(w: HTMLButtonElement): Promise<void> {
-    if (busy) return;
-    busy = true;
-    play.querySelectorAll('.wisp').forEach((o) => o.classList.add(o === w ? 'chosen' : 'fade'));
-    const { slot: s, circle } = WALKS[mode][step]!;
-    const card = pickFrom(circle ? pools[circle] : data.cards, env.random);
-    drawn.push({ slot: s, card });
-    await wait(800);
-    trip.hidden = false;
-    fillSlot(s, card);
-    step += 1;
-    dark.style.opacity = String(0.12 + step * 0.14);
-    if (step < WALKS[mode].length) {
-      setScene(WOODS[step]!);
-      await wait(1700);
-      lights(3);
-      busy = false;
-      return;
-    }
-    play.hidden = true;
-    trip.classList.add('spread');
-    out.hidden = false;
-    openButton.hidden = false;
-    reveal(trip);
-    busy = false;
-  }
-
-  const entryHtml = ({ card }: Drawn) => {
-    const kicker = [mode === 'three' ? POSITION_LABEL[card.circle] : null, card.circle, card.from]
-      .filter(Boolean)
-      .join(' · ');
-    const passage = card.passages[Math.floor(env.random() * card.passages.length)]!;
-    return `<div class="bk-entry"><p class="bk-kicker">${esc(kicker)}</p><h4 class="bk-title">${esc(card.name)}</h4><p class="bk-teach">${esc(card.story)}</p>${passageHtml(passage)}<p class="bk-note">${esc(card.principle)}</p>${credit(card.picture)}</div>`;
-  };
-
-  const openBook = () => {
-    openButton.hidden = true;
-    const order = [...drawn].sort((a, b) => SLOTS.indexOf(a.slot) - SLOTS.indexOf(b.slot));
-    let h = `<div class="book">${order.map(entryHtml).join('')}`;
-    const passageCard = drawn.find((d) => d.card.circle === 'Passage')?.card;
-    if (mode === 'table') {
-      h += `${question('For the table', passageCard?.table ?? '')}<p class="bk-note">Nothing is saved from a table draw. Pass the phone, or read it aloud.</p></div>`;
-      book.innerHTML = h;
-      reveal(book);
-      return;
-    }
-    if (passageCard?.question) h += question('Sit with', passageCard.question);
-    h += `${keepForm('wood', 'Keep', 'Leave it on a branch', 'One line, in your own words')}</div>`;
-    book.innerHTML = h;
-    reveal(book);
-    byId(book, 'wood-keep').addEventListener('click', () => finish('kept'));
-    byId(book, 'wood-set').addEventListener('click', () => finish('branch'));
-  };
-
-  const finish = (status: 'kept' | 'branch') => {
-    const line = byId<HTMLTextAreaElement>(book, 'wood-line').value.trim();
-    const cards: Partial<Record<Circle, string>> = {};
-    for (const { card } of drawn) cards[card.circle] = card.name;
-    const entry: WalkEntry = { iso: env.now().toISOString(), cards, line, status, outcome: '' };
-    save(withEntry(journal, entry));
-    const note =
-      status === 'kept' ? (line ? 'Kept.' : 'Kept, without a line.') : 'Left on a branch. It will not be shown again.';
-    book.querySelector('.keep')!.innerHTML = `<p class="bk-note">${note}</p>`;
+  const sitDown = () => {
+    forTable = location.hash === '#table';
     showPast();
+    begin();
   };
 
-  if (location.hash === '#table') {
-    byId<HTMLInputElement>(root, 'wood-table').checked = true;
-    reveal(root);
-  }
-  byId(root, 'wood-enter').addEventListener('click', enter);
-  byId(root, 'wood-again').addEventListener('click', toDoor);
-  openButton.addEventListener('click', openBook);
-  pastButton.addEventListener('click', () => {
-    if (returnBox.innerHTML) returnBox.innerHTML = '';
-    else showReturn();
+  stage.style.setProperty('--back', `url("${data.back.src}")`);
+  addEventListener('hashchange', () => {
+    sitDown();
+    stage.scrollIntoView();
   });
-  showPast();
+  sitDown();
 }

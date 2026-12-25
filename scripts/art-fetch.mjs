@@ -5,9 +5,22 @@ import { parse } from 'yaml';
 
 const API = 'https://commons.wikimedia.org/w/api.php';
 const AGENT = 'ArboraArtFetch/1.0 (https://github.com/adamMgross/arbora)';
-const CARD = { source: 2400, width: 1200, height: 1200 };
-const request = () => ({ headers: { 'User-Agent': AGENT }, signal: AbortSignal.timeout(60_000) });
+const MAX_TRIES = 6;
+const DEFAULT_WAIT_S = 10;
+const CARD = { source: 3840, width: 2600, height: 1600 };
 const STAGE = { source: 3840, width: 2600, height: 1600, minWidth: 1200 };
+
+async function politely(url) {
+  for (let tries = 1; ; tries++) {
+    const response = await fetch(url, { headers: { 'User-Agent': AGENT }, signal: AbortSignal.timeout(60_000) });
+    if (response.ok) return response;
+    if (response.status !== 429 || tries === MAX_TRIES)
+      throw new Error(`Download failed (${response.status}) for ${url}`);
+    const seconds = Number(response.headers.get('retry-after')) || DEFAULT_WAIT_S;
+    console.log(`Commons asks us to wait ${seconds} seconds`);
+    await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+  }
+}
 
 export function cropRegion(width, height, trim = {}) {
   const { top = 0, right = 0, bottom = 0, left = 0 } = trim;
@@ -42,7 +55,7 @@ async function sourceUrl(source, sourceWidth) {
     iiurlwidth: String(sourceWidth),
     titles: commonsTitle(source),
   });
-  const response = await fetch(`${API}?${query}`, request());
+  const response = await politely(`${API}?${query}`);
   const page = Object.values((await response.json()).query.pages)[0];
   const info = page.imageinfo?.[0];
   if (!info) throw new Error(`Commons has no file for ${source}`);
@@ -50,8 +63,7 @@ async function sourceUrl(source, sourceWidth) {
 }
 
 async function writeMaster(picture, out, size) {
-  const response = await fetch(await sourceUrl(picture.source, size.source), request());
-  if (!response.ok) throw new Error(`Download failed (${response.status}) for ${picture.source}`);
+  const response = await politely(await sourceUrl(picture.source, size.source));
   const original = sharp(Buffer.from(await response.arrayBuffer())).rotate();
   const { width, height } = await original.metadata();
   const region = cropRegion(width, height, picture.trim);
@@ -79,6 +91,7 @@ function sourceOf(set) {
   if (set === 'stage') {
     return { dir: 'src/assets/stage', size: STAGE, entries: deckPictures('year', read('decks/year')) };
   }
+  if (set === 'year') throw new Error('The Year shows the stage pictures. Run npm run art:fetch stage.');
   if (set === 'paintings') {
     return { dir: 'src/assets/paintings', size: STAGE, entries: paintingPictures(read('paintings')) };
   }

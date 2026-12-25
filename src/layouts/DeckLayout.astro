@@ -11,9 +11,9 @@ interface Props extends Omit<ComponentProps<typeof Base>, 'colors' | 'bodyClass'
 }
 
 const COLORS: Record<DeckName, { ground: string; ink: string }> = {
-  wood: { ground: '#0b1610', ink: '#efe3c4' },
-  sky: { ground: '#0a1033', ink: '#f1dfa6' },
-  year: { ground: '#e6ddca', ink: '#22201d' },
+  wood: { ground: '#17140f', ink: '#eee3cd' },
+  sky: { ground: '#16276a', ink: '#f6ebcd' },
+  year: { ground: '#ece2cf', ink: '#22263a' },
 };
 
 const { deck, heading, line, ...base } = Astro.props;
@@ -21,9 +21,9 @@ const { deck, heading, line, ...base } = Astro.props;
 
 <Base {...base} colors={COLORS[deck]} bodyClass="deck-body">
     <main id="main">
-        <h1 class="deck-name">{heading}</h1>
         <Deck deck={deck} />
         <article class="opening-page prose">
+            <h1>{heading}</h1>
             <p class="opening-line">{line}</p>
             <slot />
         </article>

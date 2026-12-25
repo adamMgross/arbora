@@ -2,10 +2,10 @@
 id: 13
 title: The Sky holds sixty-two plates, and its dome names only the seven heavens
 date: 2026-10-19
-status: accepted
+status: superseded
 decided_by: human
 supersedes: null
-superseded_by: null
+superseded_by: 22
 verified_at: 2026-10-19
 ---
 

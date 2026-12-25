@@ -1,10 +1,10 @@
-import { expect, test, type Page } from './test';
+import { expect, test, type Locator, type Page } from './test';
 
 const SPRING_NIGHT = new Date('2026-04-22T21:00:00-07:00');
 const SPRING_NOON = new Date('2026-04-22T12:00:00-07:00');
-const NEXT_NIGHT = new Date('2026-04-23T21:00:00-07:00');
+const COMMONS = /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/;
 
-async function openDeck(page: Page, path: string, at: Date, seed?: () => void) {
+async function openDeck(page: Page, path: string, at: Date, seed?: Record<string, unknown>) {
   await page.addInitScript(() => {
     let a = 0x9e3779b9;
     Math.random = () => {
@@ -14,458 +14,406 @@ async function openDeck(page: Page, path: string, at: Date, seed?: () => void) {
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   });
-  if (seed) await page.addInitScript(seed);
+  await page.addInitScript((entries) => {
+    for (const [key, value] of Object.entries(entries))
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+  }, seed ?? {});
   await page.clock.install({ time: at });
   await page.goto(path);
   await page.locator('arbora-scene.mounted').waitFor();
 }
 
-const adjustEyes = async (page: Page, ms = 12500) => {
-  await page.locator('#sky-dome').scrollIntoViewIfNeeded();
-  await expect(page.locator('arbora-scene')).toHaveClass(/adapting/);
-  await page.clock.runFor(ms);
-};
-
-async function settle(page: Page) {
-  let last = -1;
-  for (;;) {
-    const y = await page.evaluate(() => scrollY);
-    if (y === last) return;
-    last = y;
-    await page.waitForTimeout(150);
-  }
-}
-
-const journal = (page: Page, key: string) =>
-  page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null') as unknown, key);
-
-test.describe('the hub', () => {
-  test('links to the three decks and loads no deck code on pages without one', async ({ page }) => {
-    const requests: string[] = [];
-    page.on('request', (r) => requests.push(r.url()));
-    await page.goto('oracles.html');
-    await expect(page.locator('.deck-link')).toHaveCount(3);
-    await expect(page.locator('.deck-link .cardsvg')).toHaveCount(3);
-    await page.goto('cosmology.html');
-    await page.waitForLoadState('networkidle');
-    expect(requests.some((u) => /_astro\/(wood|sky|year)\./.test(u))).toBe(false);
-    await page.goto('wood.html');
-    await page.locator('arbora-scene.mounted').waitFor();
-    expect(requests.some((u) => /_astro\/wood\./.test(u))).toBe(true);
-    expect(requests.some((u) => /_astro\/(sky|year)\./.test(u))).toBe(false);
-  });
-});
+const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: true });
+const dialog = (page: Page) => page.getByRole('dialog');
+const cardName = (page: Page) => page.locator('.foot h2');
+const journal = async (page: Page, key: string) =>
+  page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null') as { entries: unknown[] } | null, key);
 
 const readDeck = <T>(page: Page) =>
   page.locator('arbora-scene script[type="application/json"]').evaluate((el) => JSON.parse(el.textContent ?? '') as T);
 
-test.describe('the year', () => {
-  test('shows the window for the date and draws a different companion every time the needle turns', async ({
-    page,
-  }) => {
-    await openDeck(page, 'year.html', SPRING_NOON);
-    await expect(page.locator('[data-today]')).toHaveText('16');
-    const world = page.locator('#year-pair > div').first().locator('.face');
-    await expect(world).toHaveAttribute('aria-label', 'Window 16: Lupine paints the hillsides');
-    await expect(world.locator('figcaption')).toHaveText('16 Lupine paints the hillsides');
-    await expect(world.locator('img')).toHaveAttribute('alt', /\w/);
-    await expect(world.locator('img')).toHaveJSProperty('complete', true);
-    await expect(page.locator('#year-open')).toBeHidden();
-    const yours = page.locator('#year-pair > div').nth(1).locator('.face');
-    for (let i = 0; i < 3; i++) {
-      await page.locator('#year-draw').click();
-      await expect(page.locator('#year-draw')).toBeDisabled();
-      await page.clock.runFor(3000);
-      await expect(yours).toHaveAttribute('aria-label', /^Window \d+: /);
-      expect(await yours.getAttribute('aria-label')).not.toContain('Window 16:');
-      await expect(page.locator('#year-draw')).toBeEnabled();
-      await expect(page.locator('#year-open')).toBeVisible();
-      await expect(page.locator('#year-book')).toBeEmpty();
-    }
-    await page.locator('#year-open').click();
-    await expect(page.locator('#year-book .bk-title')).toBeVisible();
-    await expect(page.locator('#year-book .bk-kicker')).toHaveText(/^Window 16 and window \d+$/);
-    await expect(page.locator('#year-book .bk-pass cite')).not.toBeEmpty();
-    await expect(page.locator('#year-book .bk-credit a')).toHaveCount(2);
-    await page.locator('#year-draw').click();
-    await expect(page.locator('#year-book')).toBeEmpty();
-    await page.reload();
-    await page.locator('arbora-scene.mounted').waitFor();
-    await expect(page.locator('#year-pair > div').nth(1).locator('.face')).toHaveCount(0);
-    await expect(page.locator('#year-draw')).toBeEnabled();
-  });
+async function expectPainted(picture: Locator) {
+  await expect(picture).toHaveAttribute('alt', /\w/);
+  await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeTruthy();
+}
 
-  test('a notebook line lands on the page of the day under its year and is the first thing shown a year later', async ({
-    page,
-  }) => {
-    await openDeck(page, 'year.html', SPRING_NOON);
-    await expect(page.locator('.notebook')).toBeHidden();
-    await page.locator('#year-notes').click();
-    await expect(page.locator('.notebook h4')).toContainText('Window 16');
-    await expect(page.locator('.nb-line.ghost')).toHaveCount(1);
-    await page.locator('#year-note').fill('Goldfields all the way to the levee.');
-    await page.locator('#year-write').click();
-    await expect(page.locator('.nb-line')).toHaveCount(2);
-    await expect(page.locator('.nb-line').nth(1).locator('.seal')).toHaveText('2026');
-    await page.reload();
-    await page.locator('arbora-scene.mounted').waitFor();
-    await page.locator('#year-notes').click();
-    await expect(page.locator('.nb-line').nth(1)).toContainText('Goldfields all the way to the levee.');
-    await page.clock.setSystemTime(new Date('2027-04-22T12:00:00-07:00'));
-    await page.reload();
-    await page.locator('arbora-scene.mounted').waitFor();
-    await page.locator('#year-notes').click();
-    await expect(page.locator('.nb-line').first()).toContainText('Goldfields all the way to the levee.');
-    await expect(page.locator('.nb-line').first().locator('.seal')).toHaveText('2026');
-    await expect(page.locator('#year-note')).toBeVisible();
-  });
+async function expectFits(page: Page) {
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  const small = await page.locator('arbora-scene button, arbora-scene textarea').evaluateAll((all) =>
+    all
+      .filter((el) => !el.classList.contains('back'))
+      .map((el) => [el.textContent || el.className, el.getBoundingClientRect()] as const)
+      .filter(([, r]) => r.width > 0 && (r.height < 44 || r.width < 44))
+      .map(([name, r]) => `${name} ${r.width}x${r.height}`),
+  );
+  expect(small).toEqual([]);
+}
 
-  test('the whole notebook can be copied out as plain text', async ({ page, context }) => {
-    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-    await openDeck(page, 'year.html', SPRING_NOON, () => {
-      if (localStorage.getItem('arbora-year')) return;
-      localStorage.setItem(
-        'arbora-year',
-        JSON.stringify({
-          entries: [
-            { iso: 'a', w: 15, y: 2025, text: 'Levee gold.' },
-            { iso: 'b', w: 2, y: 2026, text: 'Bees in the manzanita.' },
-          ],
-          lastDay: '2026-04-21',
-          draw: { w: 40 },
-        }),
+test('the hub links to the three decks, and a page without a deck loads no deck code', async ({ page }) => {
+  const requests: string[] = [];
+  page.on('request', (r) => requests.push(r.url()));
+  await page.goto('oracles.html');
+  await expect(page.locator('.deck-link')).toHaveCount(3);
+  await page.goto('cosmology.html');
+  await page.waitForLoadState('networkidle');
+  expect(requests.some((u) => /_astro\/(wood|sky|year)\./.test(u))).toBe(false);
+});
+
+test.describe('the wood', () => {
+  async function choose(page: Page, at = 0.5) {
+    await expect(page.locator('.fan:not(.gone)')).toBeVisible();
+    const { x, y, width } = (await page.locator('.fan').boundingBox())!;
+    const back = (await page.locator('.fan .back').nth(6).boundingBox())!;
+    const hit = () =>
+      page.evaluate(
+        ([px, py]) => !!document.elementFromPoint(px!, py!)?.closest('.fan'),
+        [x + width / 2, back.y + back.height / 2],
       );
-    });
-    await page.locator('#year-notes').click();
-    await page.locator('#year-copy').click();
-    await expect(page.locator('#year-copy')).toHaveText('Copied');
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-      '3. Gray whales turn north · 2026: Bees in the manzanita.\n16. Lupine paints the hillsides · 2025: Levee gold.',
-    );
+    await expect.poll(hit).toBe(true);
+    await page.mouse.move(x + width / 2, back.y + back.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(x + width * at, Math.max(y, back.y) + back.height / 2, { steps: 6 });
+    await expect(page.locator('.fan .back.up')).toHaveCount(1);
+    await page.mouse.up();
+  }
+
+  async function draw(page: Page, at?: number) {
+    await choose(page, at);
+    await button(page, 'Turn the card over').click();
+    await expect(cardName(page)).toBeVisible();
+    await expect(page.locator('.one')).toHaveCount(0);
+    return (await cardName(page).textContent())!;
+  }
+
+  test('a card chosen from the fan rises face down, turns over to its picture, and keeps its words until asked', async ({
+    page,
+  }) => {
+    await openDeck(page, 'wood.html', SPRING_NIGHT);
+    await expect(page.locator('.ask')).toHaveText('Hold your question, and choose a card.');
+    await expect(page.locator('.fan .back')).toHaveCount(13);
+    await choose(page, 0.3);
+    await expect(button(page, 'Turn the card over')).toBeVisible();
+    await expect(cardName(page)).toHaveCount(0);
+    await button(page, 'Turn the card over').click();
+    await expect(cardName(page)).toBeVisible();
+    await expectPainted(page.locator('.full img'));
+    await expect(dialog(page)).toHaveCount(0);
+    await expect(page.locator('.foot')).toBeInViewport({ ratio: 1 });
+    await expectFits(page);
+
+    const name = (await cardName(page).textContent())!;
+    await button(page, 'Read').click();
+    await expect(dialog(page).locator('h2')).toHaveText(name);
+    await expect(dialog(page).locator('blockquote cite')).not.toBeEmpty();
+    await expect(dialog(page).getByRole('link').last()).toHaveAttribute('href', COMMONS);
+    await expectPainted(dialog(page).locator('img.whole'));
+    await expectFits(page);
+    await dialog(page).evaluate((el) => el.scrollTo(0, el.scrollHeight));
+    await expect(button(page, 'Close')).toBeInViewport({ ratio: 1 });
+    await dialog(page).getByLabel('One line, in your own words').fill('I have been walking in circles on purpose.');
+    await button(page, 'Keep it').click();
+    await expect(dialog(page).locator('.kept')).toHaveText('Kept on this device.');
+    await button(page, 'Back to the card').click();
+    await expect(dialog(page)).toHaveCount(0);
+    expect((await journal(page, 'arbora-wood'))!.entries).toEqual([
+      expect.objectContaining({ status: 'kept', line: 'I have been walking in circles on purpose.' }),
+    ]);
+    await expect(page.locator('.after summary')).toHaveCount(1);
   });
 
-  test('the review lights the season just ended and lists every one of its windows', async ({ page }) => {
-    await openDeck(page, 'year.html', SPRING_NOON);
-    await page.locator('#year-notes').click();
-    await page.locator('#year-review').click();
-    await expect(page.locator('.notebook h4')).toContainText('The season just ended · Rain');
-    await expect(page.locator('.review .nb-line')).toHaveCount(20);
-    await expect(page.locator('.review .nb-line .seal').first()).toHaveText('53');
-    await page.locator('#year-review').click();
-    await expect(page.locator('.notebook h4')).toContainText('Window 16');
+  test('the spread grows to an elder, a spirit, and a passage, and no more', async ({ page }) => {
+    await openDeck(page, 'wood.html', SPRING_NIGHT);
+    const names = [await draw(page, 0.2)];
+    await button(page, 'Draw another').click();
+    await expect(page.locator('.ask')).toHaveText('Choose one to lay beside it.');
+    await expect(page.locator('.row button b')).toHaveText(names);
+    names.push(await draw(page, 0.8));
+    await button(page, 'Draw a third').click();
+    names.push(await draw(page));
+    await button(page, 'See all three').click();
+    await expect(page.locator('.row.all span')).toHaveText(['Where you stand', 'What meets you', 'What is happening']);
+    expect((await page.locator('.row.all b').allTextContents()).sort()).toEqual([...names].sort());
+    await expectFits(page);
+
+    const { cards } = await readDeck<{ cards: Array<{ name: string; circle: string }> }>(page);
+    const circles = await page.locator('.row.all b').allTextContents();
+    expect(circles.map((n) => cards.find((c) => c.name === n)!.circle)).toEqual(['Elder', 'Spirit', 'Passage']);
+
+    await page.locator('.row.all button').first().click();
+    await expect(cardName(page)).toHaveText(circles[0]!);
+    await button(page, 'Back to the cards').click();
+    await button(page, 'Gather the cards').click();
+    await expect(page.locator('.row button')).toHaveCount(0);
+    await expect(page.locator('.fan .back')).toHaveCount(13);
+  });
+
+  test('a card put back leaves the spread and another can be drawn', async ({ page }) => {
+    await openDeck(page, 'wood.html', SPRING_NIGHT);
+    await draw(page);
+    await button(page, 'Put it back').click();
+    await expect(page.locator('.row button')).toHaveCount(0);
+    await draw(page);
+    await expect(button(page, 'Draw another')).toBeVisible();
+  });
+
+  test('a card can be chosen without a pointer', async ({ page }) => {
+    await openDeck(page, 'wood.html', SPRING_NIGHT);
+    await button(page, 'Card 4 of 13').focus();
+    await page.keyboard.press('Enter');
+    await expect(button(page, 'Turn the card over')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(cardName(page)).toBeVisible();
+  });
+
+  test('the last line kept waits under the deck and takes what came of it', async ({ page }) => {
+    await openDeck(page, 'wood.html', SPRING_NIGHT, {
+      'arbora-wood': {
+        entries: [
+          {
+            iso: '2026-04-20T04:10:00.000Z',
+            cards: { Elder: 'The Aspen', Spirit: 'Kodama', Passage: 'The Nurse Log' },
+            line: 'Let the old job be the log.',
+            status: 'kept',
+            outcome: '',
+          },
+        ],
+      },
+    });
+    await page.locator('.after summary').click();
+    await expect(page.locator('.after')).toContainText('The Aspen, Kodama, The Nurse Log');
+    await expect(page.getByText('Let the old job be the log.')).toBeVisible();
+    await page.getByLabel('What came of it?').fill('It fed the garden.');
+    await button(page, 'Add').click();
+    await page.reload();
+    await page.locator('.after summary').click();
+    await expect(page.getByText('What came of it: It fed the garden.')).toBeVisible();
+  });
+
+  test('a line left on a branch is never shown again', async ({ page }) => {
+    await openDeck(page, 'wood.html', SPRING_NIGHT);
+    await draw(page);
+    await button(page, 'Read').click();
+    await dialog(page).getByRole('textbox').fill('A hard one.');
+    await button(page, 'Leave it on a branch').click();
+    await expect(dialog(page).locator('.kept')).toContainText('It will not be shown again.');
+    await page.reload();
+    await page.locator('.fan').waitFor();
+    await expect(page.locator('.after summary')).toHaveCount(0);
+  });
+
+  test('for the table, the gathering page deals one passage with its prompt and saves nothing', async ({ page }) => {
+    await page.goto('rituals-gathering.html');
+    await page.getByRole('link', { name: 'Draw for the table' }).click();
+    await expect(page.locator('.ask')).toHaveText('Choose a card for the table.');
+    const name = await draw(page);
+    const { cards } = await readDeck<{ cards: Array<{ name: string; circle: string; table?: string }> }>(page);
+    const card = cards.find((c) => c.name === name)!;
+    expect(card.circle).toBe('Passage');
+    await expect(button(page, 'Draw another')).toHaveCount(0);
+    await button(page, 'Read').click();
+    await expect(dialog(page)).toContainText(card.table!);
+    await expect(dialog(page).locator('form')).toHaveCount(0);
+    expect(await journal(page, 'arbora-wood')).toBeNull();
+  });
+
+  test('the link to the table on the deck itself deals the table hand in place', async ({ page }) => {
+    await openDeck(page, 'wood.html', SPRING_NIGHT);
+    await draw(page);
+    await page.getByRole('link', { name: 'Draw for the table' }).click();
+    await expect(page.locator('.ask')).toHaveText('Choose a card for the table.');
+    await expect(page.locator('.ask')).toBeInViewport();
+    await expect(page.locator('.full')).toHaveCount(0);
+    await draw(page);
+    await expect(button(page, 'Draw another')).toHaveCount(0);
   });
 });
 
 test.describe('the sky', () => {
-  const look = async (page: Page, x = 0.5, y = 0.45) => {
-    const svg = page.locator('#sky-dome svg');
-    const box = (await svg.boundingBox())!;
-    await svg.click({ position: { x: box.width * x, y: box.height * y } });
-    await page.clock.runFor(1500);
-  };
-  const plateLabel = (page: Page) => page.locator('#sky-out .face').getAttribute('aria-label');
+  const lights = (page: Page) => page.locator('.light');
 
-  test('opens the heavens after the eyes adjust, draws a plate showing only its name, and draws again as often as asked', async ({
+  async function touchTheDark(page: Page) {
+    const spot = await page.evaluate(() => {
+      for (let y = 160; y < innerHeight * 0.6; y += 12)
+        for (let x = 30; x < innerWidth - 30; x += 12) {
+          const clear = [-20, 0, 20].every((d) => !document.elementFromPoint(x + d, y)?.closest('button, .ask'));
+          if (clear) return { x, y };
+        }
+      return null;
+    });
+    await page.mouse.click(spot!.x, spot!.y);
+  }
+
+  for (const [when, at, words] of [
+    ['by night', SPRING_NIGHT, 'These lights are over California now.'],
+    ['by day, for the night that is coming', SPRING_NOON, 'These lights will stand over California tonight.'],
+  ] as const)
+    test(`opens on a full screen of lights that can be touched at once, ${when}`, async ({ page }) => {
+      await openDeck(page, 'sky.html', at);
+      await expect(page.locator('.ask')).toContainText(words);
+      expect(await lights(page).count()).toBeGreaterThan(5);
+      const screen = page.viewportSize()!;
+      const boxes = await lights(page).evaluateAll((all) => all.map((el) => el.getBoundingClientRect().toJSON()));
+      const inView = boxes.filter((b: DOMRect) => b.left > 0 && b.right < screen.width);
+      expect(inView.length).toBeGreaterThan(1);
+      const heights = boxes.map((b: DOMRect) => b.top);
+      expect(Math.max(...heights) - Math.min(...heights)).toBeGreaterThan(screen.height * 0.3);
+      await expectFits(page);
+    });
+
+  test('a touched light opens its own card, says what to set down and receive, and the sky can be asked again', async ({
     page,
   }) => {
     await openDeck(page, 'sky.html', SPRING_NIGHT);
-    await expect(page.locator('#sky-cue')).toBeEmpty();
-    await expect(page.locator('#sky-dome')).not.toHaveClass(/day/);
-    await page.locator('#sky-dome svg').click({ position: { x: 300, y: 250 }, force: true });
-    await expect(page.locator('#sky-out .face')).toHaveCount(0);
-    await adjustEyes(page);
-    await expect(page.locator('arbora-scene')).toHaveClass(/adapted/);
-    await expect(page.locator('#sky-cue')).toHaveText('Lift your eyes.');
-    await look(page);
-    await expect(page.locator('#sky-cue')).toBeEmpty();
-    const picture = page.locator('#sky-out .face img');
-    await expect(picture).toHaveCount(1);
-    await expect(picture).toHaveAttribute('alt', /\w/);
-    await expect(picture).toHaveJSProperty('complete', true);
-    expect(await picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-    const first = (await plateLabel(page))!;
-    await expect(page.locator('#sky-out .face figcaption')).toHaveText(first.split(', ')[0]!);
-    await expect(page.locator('#sky-book')).toBeEmpty();
-    await page.locator('#sky-open').click();
-    await expect(page.locator('#sky-book .above')).not.toBeEmpty();
-    await expect(page.locator('#sky-book .below p').first()).toContainText('Set down');
-    await expect(page.locator('#sky-book .below p').nth(1)).toContainText('Receive');
-    await expect(page.locator('#sky-book .bk-pass cite')).not.toBeEmpty();
-    await expect(page.locator('#sky-book .bk-credit a')).toHaveAttribute(
-      'href',
-      /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,
-    );
-    await page.locator('#sky-line').fill('Quiet, and the moon low.');
-    await page.locator('#sky-keep').click();
-    await page.locator('#sky-again').click();
-    await expect(page.locator('#sky-out .face')).toHaveCount(0);
-    await expect(page.locator('#sky-cue')).toHaveText('Lift your eyes.');
-    await look(page, 0.3, 0.6);
-    const second = (await plateLabel(page))!;
-    expect(second).not.toBe(first);
-    await page.locator('#sky-open').click();
-    await page.locator('#sky-keep').click();
-    const stored = (await journal(page, 'arbora-sky')) as { entries: Array<Record<string, unknown>> };
-    expect(stored.entries).toHaveLength(2);
-    expect(stored.entries[0]).toMatchObject({ line: 'Quiet, and the moon low.', status: 'kept' });
-    expect(String(stored.entries[0]!.heavens)).toContain('Tonight · The Moon in');
-    await page.reload();
-    await page.locator('arbora-scene.mounted').waitFor();
-    await adjustEyes(page);
-    await look(page);
-    await expect(page.locator('#sky-out .face img')).toHaveCount(1);
-  });
-
-  test('by day draws from the whole deck, not only the Sun', async ({ page }) => {
-    await openDeck(page, 'sky.html', SPRING_NOON);
-    await expect(page.locator('#sky-dome')).toHaveClass(/day/);
-    await expect(page.locator('#sky-dome svg text')).toContainText(['N', 'E', 'S', 'W', 'THE SUN']);
-    await expect(page.locator('#sky-dome svg .beacon')).toHaveCount(0);
-    await adjustEyes(page);
-    const labels = new Set<string>();
-    for (let i = 0; i < 6; i++) {
-      await look(page);
-      labels.add((await plateLabel(page))!);
-      await page.locator('#sky-again').click();
+    const { plates } = await readDeck<{ plates: Array<{ id: string; name: string; set: string }> }>(page);
+    const seen = new Set<string>();
+    for (const i of [0, 1, 2]) {
+      const light = lights(page).nth(i);
+      const id = /light-(\w+)/.exec((await light.getAttribute('class'))!)![1]!;
+      const plate = plates.find((p) => p.id === id)!;
+      await light.scrollIntoViewIfNeeded();
+      await light.click();
+      await expect(cardName(page)).toHaveText(plate.name);
+      await expectPainted(page.locator('.orb img'));
+      await expect(page.locator('.foot')).toBeInViewport({ ratio: 1 });
+      await button(page, 'Read').click();
+      await expect(dialog(page)).toContainText(`Set down ${plate.set.charAt(0).toLowerCase()}${plate.set.slice(1)}`);
+      await expect(dialog(page)).toContainText('Receive ');
+      await expect(dialog(page)).toContainText('tonight');
+      await expect(dialog(page).getByRole('link').last()).toHaveAttribute('href', COMMONS);
+      await expectFits(page);
+      await button(page, 'Back to the card').click();
+      await button(page, 'Look up again').click();
+      await expect(page.locator('.orb')).toHaveCount(0);
+      seen.add(plate.name);
     }
-    expect(labels.size).toBeGreaterThan(1);
+    expect(seen.size).toBe(3);
   });
 
-  test('the book says where the light stands, and a line kept under a plate is the first thing in its book', async ({
-    page,
-  }) => {
+  test('the dark between the lights answers with a mystery, and a different one each time', async ({ page }) => {
     await openDeck(page, 'sky.html', SPRING_NIGHT);
-    const { plates } = await readDeck<{ plates: Array<{ id: string; name: string; alt: string; kind: string }> }>(page);
-    await page.evaluate(
-      (ids) =>
-        localStorage.setItem(
-          'arbora-sky',
-          JSON.stringify({
-            entries: ids.map((plate) => ({
-              iso: '2026-03-01T20:00:00.000Z',
-              plate,
-              heavens: 'x',
-              line: `Kept under ${plate}.`,
-              status: 'kept',
-            })),
-          }),
-        ),
-      plates.map((p) => p.id),
-    );
-    await page.reload();
-    await page.locator('arbora-scene.mounted').waitFor();
-    await adjustEyes(page);
+    const { plates } = await readDeck<{ plates: Array<{ name: string; kind: string }> }>(page);
+    let last = '';
     for (let i = 0; i < 4; i++) {
-      await look(page);
-      const label = await plateLabel(page);
-      const plate = plates.find((p) => `${p.name}, ${p.alt}` === label)!;
-      await page.locator('#sky-open').click();
-      await expect(page.locator('#sky-book .return')).toContainText('last opened for you');
-      await expect(page.locator('#sky-book .return')).toContainText(`Kept under ${plate.id}.`);
-      const where = page.locator('#sky-book .bk-title + .bk-note');
-      if (plate.kind === 'beyond' || plate.id === 'falling') await expect(where).toHaveCount(0);
-      else await expect(where).toHaveText(/ (stands|has risen|have risen|is below|are below) /);
-      await page.locator('#sky-again').click();
+      await touchTheDark(page);
+      const name = (await cardName(page).textContent())!;
+      expect(plates.find((p) => p.name === name)!.kind).toBe('beyond');
+      expect(name).not.toBe(last);
+      last = name;
+      await button(page, 'Look up again').click();
     }
   });
 
-  test('with reduced motion the firmament is open at once', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
+  test('a line kept under a card is the first thing met when that card opens again', async ({ page }) => {
     await openDeck(page, 'sky.html', SPRING_NIGHT);
-    await adjustEyes(page, 50);
-    await expect(page.locator('arbora-scene')).toHaveClass(/adapted/);
-  });
-});
-
-test.describe('the wood', () => {
-  const walk = async (page: Page, lights: number) => {
-    for (let i = 0; i < lights; i++) {
-      await expect(page.locator('.wisp')).toHaveCount(3);
-      await settle(page);
-      await page.locator('.wisp').first().click({ force: true });
-      await expect(page.locator('.wisp.chosen')).toHaveCount(1);
-      await page.clock.runFor(3000);
-    }
-  };
-  const face = (page: Page, slot: string) => page.locator(`#wood-slot-${slot} .flip-front .face`);
-
-  test('one light turns one card showing only its picture and name, the book opens on request with the picture credited, and the wood can be walked again at once', async ({
-    page,
-  }) => {
-    await openDeck(page, 'wood.html', SPRING_NIGHT);
-    await expect(page.locator('#wood-trip')).toBeHidden();
-    await expect(page.locator('#wood-one')).toBeChecked();
-    await page.locator('#wood-enter').click();
-    await expect(page.locator('#wood-hold')).toBeHidden();
-    await walk(page, 1);
-    await expect(page.locator('#wood-trip .flip.flipped')).toHaveCount(1);
-    await expect(page.locator('#wood-slot-left')).toBeHidden();
-    await expect(page.locator('#wood-slot-right')).toBeHidden();
-    const picture = face(page, 'center').locator('img');
-    await expect(picture).toHaveAttribute('alt', /\w/);
-    await expect(picture).toHaveAttribute('width', /^\d+$/);
-    await expect(picture).toHaveAttribute('height', /^\d+$/);
-    await expect(picture).toHaveJSProperty('complete', true);
-    expect(await picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-    await expect(face(page, 'center').locator('figcaption')).toHaveCount(1);
-    const name = (await face(page, 'center').locator('figcaption').textContent())!;
-    await expect(page.locator('#wood-book')).toBeEmpty();
-    await page.locator('#wood-open').click();
-    await expect(page.locator('#wood-book .bk-entry')).toHaveCount(1);
-    await expect(page.locator('#wood-book .bk-title')).toHaveText(name);
-    await expect(page.locator('#wood-book .bk-credit a')).toHaveAttribute(
-      'href',
-      /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,
-    );
-    await page.locator('#wood-line').fill('I have been walking in circles on purpose.');
-    await page.locator('#wood-keep').click();
-    await page.locator('#wood-again').click();
-    await expect(page.locator('#wood-hold')).toBeVisible();
-    await expect(page.locator('#wood-trip')).toBeHidden();
-    await page.locator('#wood-enter').click();
-    await walk(page, 1);
-    await page.locator('#wood-open').click();
-    await page.locator('#wood-set').click();
-    const stored = (await journal(page, 'arbora-wood')) as { entries: Array<Record<string, unknown>> };
-    expect(stored.entries).toHaveLength(2);
-    expect(stored.entries[0]).toMatchObject({ status: 'kept', line: 'I have been walking in circles on purpose.' });
-    expect(Object.values(stored.entries[0]!.cards as Record<string, string>)).toEqual([name]);
-    expect(stored.entries[1]).toMatchObject({ status: 'branch' });
+    const open = async () => {
+      await lights(page).first().scrollIntoViewIfNeeded();
+      await lights(page).first().click();
+      await button(page, 'Read').click();
+    };
+    await open();
+    await dialog(page).getByRole('textbox').fill('Quiet, and the moon low.');
+    await button(page, 'Keep it').click();
     await page.reload();
-    await page.locator('arbora-scene.mounted').waitFor();
-    await expect(page.locator('#wood-enter')).toBeVisible();
+    await page.locator('.light').first().waitFor();
+    await open();
+    await expect(dialog(page).locator('h2 ~ .return')).toContainText('Quiet, and the moon low.');
+    const { entries } = (await journal(page, 'arbora-sky'))!;
+    expect(String((entries[0] as { heavens: string }).heavens)).toContain('Tonight · The Moon in');
   });
 
-  test('three lights fill the triptych with an elder, a spirit, and a passage, and the book reads them in place', async ({
-    page,
-  }) => {
-    await openDeck(page, 'wood.html', SPRING_NIGHT);
-    await page.locator('#wood-three').check();
-    await page.locator('#wood-enter').click();
-    await walk(page, 3);
-    await expect(page.locator('#wood-trip .flip.flipped')).toHaveCount(3);
-    await expect(face(page, 'left')).toHaveAttribute('aria-label', /^Elder: /);
-    await expect(face(page, 'right')).toHaveAttribute('aria-label', /^Spirit: /);
-    await expect(face(page, 'center')).toHaveAttribute('aria-label', /^Passage: /);
-    await page.locator('#wood-open').click();
-    await expect(page.locator('#wood-book .bk-entry')).toHaveCount(3);
-    await expect(page.locator('#wood-book .bk-pass cite')).toHaveCount(3);
-    await expect(page.locator('#wood-book .bk-kicker')).toHaveText([
-      /^Where you stand · Elder · /,
-      /^What is happening · Passage · /,
-      /^What meets you · Spirit · /,
-    ]);
-    await expect(page.locator('#wood-book .bk-q span')).toHaveText('Sit with');
-  });
-
-  test('the last line kept waits under the deck and takes what came of it', async ({ page }) => {
-    await openDeck(page, 'wood.html', NEXT_NIGHT, () => {
-      if (localStorage.getItem('arbora-wood')) return;
-      localStorage.setItem(
-        'arbora-wood',
-        JSON.stringify({
-          entries: [
-            {
-              iso: '2026-04-23T04:10:00.000Z',
-              cards: { Elder: 'The Aspen', Spirit: 'Kodama', Passage: 'The Nurse Log' },
-              line: 'Let the old job be the log.',
-              status: 'kept',
-              outcome: '',
-            },
-          ],
-          lastDay: '2026-04-22',
-          draw: null,
-        }),
-      );
-    });
-    await expect(page.locator('#wood-return .return')).toHaveCount(0);
-    await page.locator('#wood-past').click();
-    await expect(page.locator('#wood-return .return')).toContainText('Let the old job be the log.');
-    await expect(page.locator('#wood-return .return')).toContainText('What came of it?');
-    await page.locator('#wood-outcome').fill('It fed the garden.');
-    await page.locator('#wood-outcome-save').click();
-    await expect(page.locator('#wood-return .return')).toContainText('What came of it: It fed the garden.');
-    await page.reload();
-    await page.locator('arbora-scene.mounted').waitFor();
-    await page.locator('#wood-past').click();
-    await expect(page.locator('#wood-return .return')).toContainText('What came of it: It fed the garden.');
-  });
-
-  test('a line left on a branch is never shown again', async ({ page }) => {
-    await openDeck(page, 'wood.html', NEXT_NIGHT, () => {
-      localStorage.setItem(
-        'arbora-wood',
-        JSON.stringify({
-          entries: [
-            { iso: 'x', cards: { Passage: 'The Dark Wood' }, line: 'A hard one.', status: 'branch', outcome: '' },
-          ],
-        }),
-      );
-    });
-    await expect(page.locator('#wood-past')).toBeHidden();
-    await expect(page.locator('#wood-enter')).toBeVisible();
-  });
-
-  test('for the table, one light draws one passage and nothing is saved', async ({ page }) => {
-    await openDeck(page, 'wood.html', SPRING_NIGHT);
-    await page.locator('#wood-table').check();
-    await page.locator('#wood-enter').click();
-    await walk(page, 1);
-    await expect(page.locator('#wood-trip .flip.flipped')).toHaveCount(1);
-    await expect(face(page, 'center')).toHaveAttribute('aria-label', /^Passage: /);
-    await expect(page.locator('#wood-slot-left')).toBeHidden();
-    await page.locator('#wood-open').click();
-    await expect(page.locator('#wood-book .bk-entry')).toHaveCount(1);
-    await expect(page.locator('#wood-book .bk-q span')).toHaveText('For the table');
-    await expect(page.locator('#wood-keep')).toHaveCount(0);
-    expect(await journal(page, 'arbora-wood')).toBeNull();
-  });
-});
-
-test.describe('the sky over where you are', () => {
-  test('reads the sky over the reader only when asked, keeps a coarse place, and can return to California', async ({
+  test('stands over the reader only when asked, keeps a coarse place, and can return to California', async ({
     page,
     context,
   }) => {
     await context.grantPermissions(['geolocation']);
     await context.setGeolocation({ latitude: -33.86882, longitude: 151.20929 });
     await openDeck(page, 'sky.html', SPRING_NIGHT);
-    const button = page.locator('#sky-place');
-    await expect(button).toHaveText('Read the sky over where you are');
-    await expect(page.locator('#sky-dome svg')).toHaveAttribute('aria-label', /over California/);
-    const labels = () => page.locator('#sky-dome svg text').allTextContents();
-    const californiaLabels = await labels();
-    await button.click();
-    await expect(button).toHaveText('Return to the California sky');
-    await expect(page.locator('#sky-dome svg')).toHaveAttribute('aria-label', /over where you are/);
+    const places = () => lights(page).evaluateAll((all) => all.map((el) => el.outerHTML));
+    const california = await places();
+    await button(page, 'See the sky over where you are').click();
+    await expect(button(page, 'Return to the California sky')).toBeVisible();
+    await expect(page.locator('.ask')).toContainText('over you');
     expect(await page.evaluate(() => localStorage.getItem('arbora-place'))).toBe('{"lat":-33.9,"lon":151.2}');
-    expect(await labels()).not.toEqual(californiaLabels);
+    expect(await places()).not.toEqual(california);
     await page.reload();
-    await page.locator('arbora-scene.mounted').waitFor();
-    await expect(page.locator('#sky-place')).toHaveText('Return to the California sky');
-    await page.locator('#sky-place').click();
-    await expect(page.locator('#sky-place')).toHaveText('Read the sky over where you are');
-    expect(await labels()).toEqual(californiaLabels);
+    await button(page, 'Return to the California sky').click();
+    await expect(page.locator('.ask')).toContainText('California');
   });
 
   test('stays over California when the browser refuses', async ({ page }) => {
     await openDeck(page, 'sky.html', SPRING_NIGHT);
-    await page.locator('#sky-place').click();
-    await expect(page.locator('#sky-place-note')).toHaveText(
-      'Your browser did not share a location, so the sky stays over California.',
+    await button(page, 'See the sky over where you are').click();
+    await expect(page.locator('.after [role="status"]')).toHaveText(
+      'Your browser did not share a place, so the sky stays over California.',
     );
-    await expect(page.locator('#sky-place')).toHaveText('Read the sky over where you are');
   });
 });
 
-test.describe('the table from the rituals page', () => {
-  test('the weekly gathering links to a table draw with the switch already set', async ({ page }) => {
-    await page.goto('rituals-gathering.html');
-    const link = page.locator('a[href="wood.html#table"]');
-    await expect(link).toHaveText('Draw for the table');
-    await page.clock.install({ time: SPRING_NIGHT });
-    await link.click();
-    await page.locator('arbora-scene.mounted').waitFor();
-    await expect(page.locator('#wood-table')).toBeChecked();
+test.describe('the year', () => {
+  const WEEK = 'Lupine paints the hillsides';
+
+  test('opens on the print of this week, and draws it a different companion wherever the year is stopped', async ({
+    page,
+  }) => {
+    await openDeck(page, 'year.html', SPRING_NOON);
+    await expect(cardName(page)).toHaveText(WEEK);
+    await expectPainted(page.locator('.leaf.world img'));
+    await expectFits(page);
+    await button(page, 'Draw its companion').click();
+    for (let i = 0; i < 3; i++) {
+      const running = page.locator('.leaf.yours img');
+      const first = await running.getAttribute('src');
+      await expect.poll(() => running.getAttribute('src')).not.toBe(first);
+      await button(page, 'Touch to stop the year').click();
+      const names = page.locator('.stage .name');
+      await expect(names).toHaveCount(2);
+      await expect(names.first()).toHaveText(WEEK);
+      const companion = (await names.last().textContent())!;
+      expect(companion).not.toBe(WEEK);
+      const stopped = await running.getAttribute('src');
+      await page.waitForTimeout(400);
+      expect(await running.getAttribute('src')).toBe(stopped);
+      await expectPainted(running);
+      await expectFits(page);
+      await button(page, 'Read').click();
+      await expect(dialog(page).locator('h2')).toHaveText(companion);
+      await expect(dialog(page).locator('blockquote cite')).not.toBeEmpty();
+      await expect(dialog(page).getByRole('link').last()).toHaveAttribute('href', COMMONS);
+      await button(page, 'Back to the pair').click();
+      await button(page, 'Draw again').click();
+    }
+    await button(page, 'Touch to stop the year').click();
+    await button(page, 'Put it back').click();
+    await expect(page.locator('.leaf.yours')).toHaveCount(0);
+    await expect(cardName(page)).toHaveText(WEEK);
+  });
+
+  test('a line written on the back of the week is there a year later, above the place for the new one', async ({
+    page,
+  }) => {
+    await openDeck(page, 'year.html', SPRING_NOON);
+    await button(page, 'Turn it over').click();
+    await expect(dialog(page)).toContainText("Japan's old calendar calls it");
+    await dialog(page).evaluate((el) => el.scrollTo(0, el.scrollHeight));
+    await expect(button(page, 'Close')).toBeInViewport({ ratio: 1 });
+    await dialog(page).getByRole('textbox').fill('Goldfields all the way to the levee.');
+    await button(page, 'Write it here').click();
+    await expect(dialog(page).locator('.lines li')).toHaveText(['2026Goldfields all the way to the levee.']);
+    await expectFits(page);
+    await page.clock.setSystemTime(new Date('2027-04-22T12:00:00-07:00'));
+    await page.reload();
+    await button(page, 'Turn it over').click();
+    await expect(dialog(page).locator('.lines li').first()).toHaveText('2026Goldfields all the way to the levee.');
+    await expect(dialog(page).locator('.lines li').last().getByRole('textbox')).toBeVisible();
+  });
+
+  test('with reduced motion the companion is the print that was showing when touched', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openDeck(page, 'year.html', SPRING_NOON);
+    await button(page, 'Draw its companion').click();
+    const showing = await page.locator('.leaf.yours img').getAttribute('src');
+    await button(page, 'Touch to stop the year').click();
+    await expect(page.locator('.stage .name')).toHaveCount(2);
+    expect(await page.locator('.leaf.yours img').getAttribute('src')).toBe(showing);
   });
 });

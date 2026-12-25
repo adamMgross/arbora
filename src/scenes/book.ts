@@ -1,27 +1,32 @@
-import type { CardPicture, DeckPassage } from '../lib/decks';
+import type { CardPicture, DeckPassage, Focus } from '../lib/decks';
 import { esc } from '../lib/svg';
 
 export const passageHtml = (p: DeckPassage): string =>
-  `<blockquote class="bk-pass"><p>${p.html}</p><cite>${p.attributionHtml}</cite></blockquote>`;
+  `<blockquote><p>${p.html}</p><cite>${p.attributionHtml}</cite></blockquote>`;
 
 export const credit = ({ title, artist, year, source }: CardPicture): string =>
-  `<p class="bk-credit">Picture: <a href="${esc(source)}" target="_blank" rel="noopener">${esc(title)}</a>, ${esc(artist)}, ${esc(year)}</p>`;
+  `<p class="small">Picture: <a href="${esc(source)}" target="_blank" rel="noopener">${esc(title)}</a>, ${esc(artist)}, ${esc(year)}</p>`;
 
-export const pictureFace = (p: CardPicture, label: string, caption: string, sizes: string): string =>
-  `<figure class="face" aria-label="${esc(label)}"><img src="${p.src}" srcset="${p.srcset}" sizes="${sizes}" width="${p.width}" height="${p.height}" alt="${esc(p.alt)}" decoding="async"><figcaption>${caption}</figcaption></figure>`;
+const img = (p: CardPicture, sizes: string, rest: string): string =>
+  `<img src="${p.src}" srcset="${p.srcset}" sizes="${sizes}" alt="${esc(p.alt)}" decoding="async" ${rest}>`;
+
+export const cropped = (p: CardPicture, [x, y]: Focus, box: { width: string; height: string }): string =>
+  img(
+    p,
+    `max(${box.width}, calc(${box.height} * ${(p.width / p.height).toFixed(3)}))`,
+    `class="crop" style="object-position:${x}% ${y}%"`,
+  );
+
+export const whole = (p: CardPicture): string =>
+  img(p, '(max-width: 700px) 100vw, 700px', `class="whole" width="${p.width}" height="${p.height}"`);
 
 export const niceDate = (iso: string): string =>
   new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 
-export function keepForm(id: string, keepLabel: string, setLabel: string, placeholder: string): string {
-  return `<div class="keep"><label class="sr-only" for="${id}-line">${esc(placeholder)}</label><textarea id="${id}-line" placeholder="${esc(placeholder)}"></textarea><div class="actions"><button class="sbtn" id="${id}-keep" type="button">${esc(keepLabel)}</button><button class="sbtn quiet" id="${id}-set" type="button">${esc(setLabel)}</button></div></div>`;
-}
+export const keepForm = (keep: string, release: string): string =>
+  `<form class="keep"><label>One line, in your own words<textarea name="line" rows="2"></textarea></label><div class="acts"><button value="keep">${esc(keep)}</button><button class="quiet" value="release">${esc(release)}</button></div></form>`;
 
-export const question = (label: string, text: string): string =>
-  `<p class="bk-q"><span>${esc(label)}</span>${esc(text)}</p>`;
-
-export const svgOpen = (label?: string): string =>
-  `<svg viewBox="0 0 280 480" class="cardsvg" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>`;
+export const question = (text: string): string => `<p class="big">${esc(text)}</p>`;
 
 export function readData<T>(root: HTMLElement): T {
   const script = root.querySelector('script[type="application/json"]');
@@ -29,8 +34,14 @@ export function readData<T>(root: HTMLElement): T {
   return JSON.parse(script.textContent ?? '') as T;
 }
 
-export function byId<T extends HTMLElement = HTMLElement>(root: ParentNode, id: string): T {
-  const el = root.querySelector<T>(`#${id}`);
-  if (!el) throw new Error(`Missing element #${id}`);
+export function find<T extends Element = HTMLElement>(root: ParentNode, selector: string): T {
+  const el = root.querySelector<T>(selector);
+  if (!el) throw new Error(`Missing element ${selector}`);
   return el;
+}
+
+export function make<T extends Element = HTMLElement>(html: string): T {
+  const template = document.createElement('template');
+  template.innerHTML = html.trim();
+  return template.content.firstElementChild as T;
 }

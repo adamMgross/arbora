@@ -157,17 +157,25 @@ const deckPicture = z.strictObject({
     .optional(),
 });
 
-const staging = { ground: color, ink: color, focus: z.number().min(0).max(100) };
+const percent = z.number().min(0).max(100);
+const cardPicture = deckPicture.extend({ focus: z.tuple([percent, percent]) });
+
+const staging = { ground: color, ink: color, focus: percent };
 
 const paintings = defineCollection({
   loader: yamlListLoader('src/content/paintings.yml'),
   schema: deckPicture.extend(staging),
 });
 
+const tables = defineCollection({
+  loader: yamlListLoader('src/content/decks/tables.yml'),
+  schema: deckPicture.omit({ trim: true }).extend({ source: z.url() }),
+});
+
 const woodCard = {
   name: z.string().min(1),
   from: z.string().min(1),
-  picture: deckPicture,
+  picture: cardPicture,
   principle: reference('principles'),
   story: z.string().min(1),
   passages: z.array(deckPassage).min(1),
@@ -190,7 +198,7 @@ const wood = defineCollection({
 const skyPlate = {
   name: z.string().min(1),
   alt: z.string().min(1),
-  picture: deckPicture,
+  picture: cardPicture,
   above: z.string().min(1),
   set: z.string().min(1),
   receive: z.string().min(1),
@@ -239,6 +247,7 @@ const year = defineCollection({
 export const collections = {
   passages,
   paintings,
+  tables,
   portions,
   sheets,
   invocations,

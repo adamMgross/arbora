@@ -26,7 +26,7 @@ A door is a link to another page: its painting, its name, and one line. A long p
 
 ## Words
 
-- **Cormorant Garamond** for titles and quoted passages. **EB Garamond** for everything else. The Wood adds IM Fell English, and the Sky and the Year add Cormorant SC.
+- **Cormorant Garamond** for titles and quoted passages. **EB Garamond** for everything else.
 - A quotation stands large on the page with its source beneath and a Copy button. An invocation is the same, in italics.
 - One column, plain color behind it, no boxes, no cards, no rules except in lists of links.
 
@@ -47,18 +47,23 @@ A page has two colors, `--ground` and `--ink`, set on the body from its painting
 
 ## The three decks
 
-Each deck is a world of its own and fills the screen from the first pixel, with its name and the menu button over it. They carry their own palettes in `src/components/Deck.css`: the Wood is gold line on night green, the Sky is a celestial atlas in lapis and gold, and the Year is ink and one red on washi.
+A deck fills the screen from the first pixel. The first thing on it is the thing to touch, with one line saying so: a fan of backs, a night of lights, this week's print (`docs/decisions/0022`).
+
+- **The Wood** is candlelight: near black, warm cream, and the gray trunks of John Bauer's forest. **The Sky** is manuscript blue and gold, and its cards are round. **The Year** is paper and ink. The palettes are in `src/components/Deck.css`.
+- **The hand does the work.** The reader chooses, turns, and stops the cards. Nothing asks for a setting first, and nothing makes the reader wait.
+- **The picture, then the name, then the words.** The words open on Read, on a sheet of their own, with the picture whole at the top.
+- **At most three buttons,** in the same place on every card. The filled one is Read.
+- **No instruments.** No numbers, dials, compass points, or charts.
 
 ### Deck pictures
 
-A drawn card shows its picture and its name and nothing else (`docs/decisions/0012`), so the picture carries the card. The pictures are public-domain art, not drawings (`docs/decisions/0014`). A tarot card works because the reader steps into the figure on it, so a picture has a person in it wherever the card allows, small against trees, sky, or weather.
+A tarot card works because the reader steps into the figure on it. So a picture has someone in it, or something looking back, and it holds a moment in a story.
 
-- **One source per deck,** so a deck reads as one look. The Wood is American landscape painting of the 1800s. The Sky is Doré's engravings, with Flammarion, Verne, and one NASA painting. The Year is Hokusai and Hiroshige.
-- **The whole picture.** Each card takes its picture's shape, on a mat with the name beneath. Nothing is cropped except text and the scan's margins.
-- **No text in the picture.** Titles, captions, poems, and labels are cropped away by the picture's `trim`. Artists' signatures and seals stay.
-- **Credit.** The book ends with the work's title, artist, year, and a link to its source.
-- **Every card has one.** A card with no fitting picture leaves the deck.
-- **The mat is the deck's.** The Wood's is forest ink with the name in IM Fell small caps. The Sky's is lapis with the name in cream. The Year's is washi, with the window's number on a red seal before its name, and its book credits both the world's print and the drawn one.
-- **The backs stay drawn.** The hub's card backs, the Wood's forest, the Sky's dome, and the Year's ring are SVG from each deck's `art.ts`.
+- **One company of painters per deck.** The Wood is the northern storytellers of about 1900, with a few older masters. The Sky is mostly illuminated books, over the hills of a silk scroll. The Year is Hokusai and Hiroshige.
+- **The first view is cropped** to fill the screen around `focus`. Read shows all of it.
+- **No text in the picture.** Titles, captions, and labels are cropped away by `trim`. Artists' signatures and seals stay.
+- **Credit.** The sheet ends with the work's title, artist, year, and a link to its source.
+- **Every card has one.** A card with no strong picture leaves the deck.
+- **The backs are cloth and tile** from the same world as the faces, recorded in `src/content/decks/tables.yml`.
 
 *This is a living document. Like the canon, it is never closed.*

@@ -4,9 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import {
   formatRange,
-  needleAngle,
-  pickOtherWindow,
-  previousSeason,
+  otherWindows,
   seasonOf,
   windowFor,
   windowRange,
@@ -87,28 +85,21 @@ describe('windowRange', () => {
 });
 
 describe('seasons', () => {
-  it('maps each window to one California season and walks back to the season before', () => {
+  it('maps each window to one California season', () => {
     expect(seasonOf(0, seasons).key).toBe('bloom');
     expect(seasonOf(21, seasons).key).toBe('gold');
     expect(seasonOf(41, seasons).key).toBe('ember');
     expect(seasonOf(52, seasons).key).toBe('rain');
     expect(seasonOf(71, seasons).key).toBe('rain');
-    expect(previousSeason(seasonOf(0, seasons), seasons).key).toBe('rain');
-    expect(previousSeason(seasonOf(30, seasons), seasons).key).toBe('bloom');
   });
 });
 
-describe('the needle', () => {
-  it('points at the middle of a window and the other-window pick never lands on today', () => {
-    expect(needleAngle(27)).toBeCloseTo(2.5);
-    expect(needleAngle(63)).toBeCloseTo(182.5);
-    for (let today = 0; today < 72; today++) {
-      for (let step = 0; step < 71; step++) {
-        const pick = pickOtherWindow(today, () => step / 71);
-        expect(pick).not.toBe(today);
-        expect(pick).toBeGreaterThanOrEqual(0);
-        expect(pick).toBeLessThan(72);
-      }
+describe('the companion', () => {
+  it('can be any week but this one', () => {
+    for (const today of [0, 27, 71]) {
+      const others = otherWindows(today);
+      expect(others).toHaveLength(71);
+      expect(others).not.toContain(today);
     }
   });
 });

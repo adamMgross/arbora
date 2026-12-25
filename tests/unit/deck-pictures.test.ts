@@ -13,7 +13,7 @@ const cardIds = (deck: string, entries: Array<{ id: string; windows?: string[] }
 describe.each(DECKS)('the %s pictures', (deck) => {
   const cards = readFileSync(join(repo, `src/content/decks/${deck}.yml`), 'utf8');
   const entries = deckPictures(deck, cards);
-  const masters = join(repo, 'src/assets/decks', deck);
+  const masters = join(repo, deck === 'year' ? 'src/assets/stage' : `src/assets/decks/${deck}`);
 
   it('cover every card, so no card can ship without its picture', () => {
     expect(entries.map((e) => e.id)).toEqual(cardIds(deck, parse(cards)));

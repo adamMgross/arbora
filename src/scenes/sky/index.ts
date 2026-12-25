@@ -1,205 +1,197 @@
-import type { SkyData, SkyPlate } from '../../lib/decks';
+import type { DeckPassage, SkyData, SkyPlate } from '../../lib/decks';
+import { pickFrom, pickOther } from '../../lib/draw';
 import { loadJournal, storeJournal, withEntry, type Journal, type JournalEntry } from '../../lib/journal';
 import {
   compass,
-  drawPlate,
-  landing,
+  facingFor,
+  fullestView,
+  keepApart,
+  nightOf,
+  nightSky,
+  onScreen,
   ORDINALS,
-  skyState,
   standings,
   type HeavenId,
-  type Landing,
-  type SkyState,
-} from '../../lib/sky-dome';
+  type Horizon,
+  type NightSky,
+} from '../../lib/night-sky';
 import { loadPlace, storePlace } from '../../lib/place';
 import { signOf } from '../../lib/sky-math';
-import { esc, f } from '../../lib/svg';
-import { byId, credit, keepForm, niceDate, passageHtml, question, readData } from '../book';
+import { esc } from '../../lib/svg';
+import { credit, cropped, find, keepForm, make, niceDate, passageHtml, question, readData, whole } from '../book';
 import type { SceneEnv } from '../env';
-import { animate, reducedMotion, reveal, wait } from '../motion';
-import { domeSvg, plateFace } from './art';
+import { pictureReady } from '../motion';
+import { onKeep, setTable } from '../table';
+import { moonGlyph, starfield, starGlyph, sunGlyph } from './art';
 
 const KEY = 'arbora-sky';
-const ADAPT_MS = 12000;
-const PLURAL = new Set(['pleiades', 'twins', 'weaver', 'scales', 'fishes', 'crow']);
-const READY = 'Lift your eyes.';
-const PHONE = '(max-width: 640px)';
+const WIDTH = 1840;
+const TOP = 150;
+const GROUND = 0.8;
+const GAP = 52;
+const STILL_NIGHT_MS = 60000;
 
-interface AscentEntry extends JournalEntry {
+interface SkyEntry extends JournalEntry {
   plate: string;
   heavens: string;
   line: string;
   status: 'kept' | 'set';
 }
 
-const isAscent = (e: JournalEntry): e is AscentEntry =>
+const isSkyEntry = (e: JournalEntry): e is SkyEntry =>
   typeof e.plate === 'string' && typeof e.line === 'string' && (e.status === 'kept' || e.status === 'set');
-
-const STAGE = `
-<div class="stage-top"><p class="stage-cue" id="sky-cue"></p></div>
-<div class="dome" id="sky-dome"><div class="adapt" id="sky-adapt"><div class="adapt-msg">LET YOUR EYES ADJUST</div></div></div>
-<div class="out" id="sky-out"></div>
-<div class="actions place"><button class="sbtn quiet" id="sky-place" type="button"></button><span class="place-note" id="sky-place-note" role="status"></span></div>`;
-
-const fill = (text: string, st: SkyState) => text.replace(/\{sign\}/g, st.sign).replace(/\{phase\}/g, st.moon.name);
 
 export function mount(root: HTMLElement, env: SceneEnv): void {
   const data = readData<SkyData>(root);
-  root.insertAdjacentHTML('beforeend', STAGE);
-  const names = Object.fromEntries(data.plates.map((p) => [p.id, p.name]));
-  const dome = byId(root, 'sky-dome');
-  const adapt = byId(root, 'sky-adapt');
-  const cue = byId(root, 'sky-cue');
-  const out = byId(root, 'sky-out');
+  const plates = new Map(data.plates.map((p) => [p.id, p]));
+  const beyond = data.plates.filter((p) => p.kind === 'beyond');
+  const { stage, ask, foot, clearFoot, read } = setTable(root);
+  const roam = make(
+    '<div class="roam" tabindex="0" role="group" aria-label="The night sky. Slide to look around."></div>',
+  );
+  stage.prepend(roam);
+  const placing = make(
+    '<div class="after"><button class="plain" type="button"></button><p class="small" role="status"></p></div>',
+  );
+  const placeButton = find<HTMLButtonElement>(placing, 'button');
+  const placeNote = find(placing, 'p');
+  root.append(placing);
 
   let journal: Journal = loadJournal(env.storage, KEY);
-  const save = (next: Journal) => {
-    journal = next;
-    storeJournal(env.storage, KEY, journal);
-  };
-  const placeButton = byId<HTMLButtonElement>(root, 'sky-place');
-  const placeNote = byId(root, 'sky-place-note');
   let own = loadPlace(env.storage);
-  const place = () => own ?? data.place;
-  let st = skyState(env.now(), place());
-  let halo: [number, number] = [300, 262];
-  let adapted = false;
-  let busy = false;
-  let current: { plate: SkyPlate; spot: Landing } | null = null;
+  let sky: NightSky;
+  let soon = false;
+  let lastBeyond: string | null = null;
 
-  const heavensText = () =>
-    `Tonight · ${standings(st)
-      .map((s) => `${names[s.id] ?? s.id} in ${s.sign}${s.phase ? `, ${s.phase}` : ''}, ${s.state}`)
+  const invite = () =>
+    ask(
+      `These lights ${soon ? 'will stand' : 'are'} over ${own ? 'you' : 'California'} ${soon ? 'tonight' : 'now'}. Touch one, or the dark between.`,
+    );
+
+  const render = () => {
+    const place = own ?? data.place;
+    const now = env.now();
+    const night = nightOf(now, place);
+    soon = night.getTime() - now.getTime() > STILL_NIGHT_MS;
+    sky = nightSky(night, place);
+    const height = stage.clientHeight;
+    const horizon: Horizon = {
+      width: WIDTH,
+      top: Math.min(TOP, height * 0.3),
+      bottom: height * GROUND,
+      facing: facingFor(place),
+    };
+    const sun = { id: 'sun' as const, alt: 0, az: sky.positions.sun.az };
+    const lights = [...sky.lights, sun].filter(({ id }) => plates.has(id));
+    const spots = keepApart(
+      lights.map((light) => onScreen(light, horizon)),
+      GAP,
+      horizon,
+    );
+    const vault = make(
+      `<div class="vault" style="width:${WIDTH}px">${starfield(sky, horizon, height)}<div class="hills">${cropped(data.ground, [50, 100], { width: `${WIDTH}px`, height: '27svh' })}</div></div>`,
+    );
+    lights.forEach(({ id, az }, i) => {
+      const [x, y] = spots[i]!;
+      const glyph = id === 'moon' ? moonGlyph(sky.moon) : id === 'sun' ? sunGlyph() : starGlyph();
+      const label = id === 'sun' ? `A glow on the ${compass(az)} horizon` : `A light in the ${compass(az)}`;
+      const button = make(
+        `<button type="button" class="light light-${id}" style="left:${Math.round(x)}px;top:${Math.round(y)}px" aria-label="${label}">${glyph}</button>`,
+      );
+      button.addEventListener('click', () => void reveal(plates.get(id)!, x - roam.scrollLeft, y));
+      vault.append(button);
+    });
+    vault.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('button')) return;
+      const plate = pickOther(beyond, lastBeyond, env.random);
+      lastBeyond = plate.id;
+      const box = stage.getBoundingClientRect();
+      void reveal(plate, event.clientX - box.left, event.clientY - box.top);
+    });
+    roam.replaceChildren(vault);
+    roam.scrollLeft = fullestView(
+      spots.map(([x]) => x),
+      stage.clientWidth,
+      WIDTH,
+    );
+    placeButton.textContent = own ? 'Return to the California sky' : 'See the sky over where you are';
+    invite();
+  };
+
+  const reveal = async (plate: SkyPlate, x: number, y: number) => {
+    ask('');
+    const passage = pickFrom(plate.passages, env.random);
+    const from = Math.min(stage.clientWidth, Math.max(0, x));
+    const orb = make(
+      `<div class="orb" style="--x:${Math.round(from)}px;--y:${Math.round(y)}px"><i>${cropped(plate.picture, plate.focus, { width: '92vw', height: '92vw' })}</i></div>`,
+    );
+    const image = find<HTMLImageElement>(orb, 'img');
+    stage.append(orb);
+    await pictureReady(image);
+    orb.classList.add('open');
+    foot(plate.name, [
+      { label: 'Read', run: () => open(plate, passage) },
+      {
+        label: 'Look up again',
+        quiet: true,
+        run: () => {
+          orb.remove();
+          clearFoot();
+          invite();
+        },
+      },
+    ]);
+  };
+
+  const standing = ({ id, kind, n, name }: SkyPlate): string => {
+    if (kind === 'beyond') return '';
+    const light = sky.lights.find((l) => l.id === id);
+    const where = light ? `In the ${compass(light.az)} tonight` : 'Below the horizon tonight';
+    if (kind === 'stars') return `${where}.`;
+    return `${where}, in ${signOf(sky.positions[id as HeavenId].lon)}. ${name === 'The Moon' ? `A ${sky.moon.name}, in the` : 'The'} ${ORDINALS[n ?? 0]} heaven.`;
+  };
+
+  const lastKept = (id: string): SkyEntry | undefined =>
+    journal.entries.filter(isSkyEntry).findLast((e) => e.plate === id && e.status === 'kept' && e.line !== '');
+
+  const heavens = () =>
+    `Tonight · ${standings(sky)
+      .map((s) => `${plates.get(s.id)?.name ?? s.id} in ${s.sign}${s.phase ? `, ${s.phase}` : ''}, ${s.state}`)
       .join(' · ')}`;
 
-  const phone = matchMedia(PHONE);
-  const render = () => {
-    st = skyState(env.now(), place());
-    dome.classList.toggle('day', st.day);
-    dome.querySelector('svg')?.remove();
-    dome.insertAdjacentHTML('afterbegin', domeSvg(st, names, halo, phone.matches ? 15 : 10));
-    const svg = dome.querySelector('svg')!;
-    svg.setAttribute(
-      'aria-label',
-      `The heavens over ${own ? 'where you are' : 'California'} now, drawn as an atlas. Tap to lift your eyes.`,
+  const open = (plate: SkyPlate, passage: DeckPassage) => {
+    const previous = lastKept(plate.id);
+    const above = plate.above.replace(/\{sign\}/g, sky.sign).replace(/\{phase\}/g, `a ${sky.moon.name}`);
+    const where = standing(plate);
+    const dialog = read(
+      `${whole(plate.picture)}<div class="text"><h2>${esc(plate.name)}</h2>${where ? `<p class="small">${esc(where)}</p>` : ''}${previous ? `<p class="return"><span class="small">You kept this line under it, ${esc(niceDate(previous.iso))}</span>${esc(previous.line)}</p>` : ''}<p class="big">Set down ${esc(lowerFirst(plate.set))}</p><p class="big">Receive ${esc(lowerFirst(plate.receive))}</p><p>${esc(above)}</p>${passageHtml(passage)}${question(plate.question)}${keepForm('Keep it', 'Let it set')}${credit(plate.picture)}</div>`,
+      'Back to the card',
     );
-    placeButton.textContent = own ? 'Return to the California sky' : 'Read the sky over where you are';
-    svg.addEventListener('click', (e) => {
-      if (!adapted) return;
-      const pt = svg.createSVGPoint();
-      pt.x = e.clientX;
-      pt.y = e.clientY;
-      const q = pt.matrixTransform(svg.getScreenCTM()!.inverse());
-      void liftEyes(q.x, q.y);
+    onKeep(dialog, (line, kept) => {
+      const entry: SkyEntry = {
+        iso: env.now().toISOString(),
+        plate: plate.id,
+        heavens: heavens(),
+        line,
+        status: kept ? 'kept' : 'set',
+      };
+      journal = withEntry(journal, entry);
+      storeJournal(env.storage, KEY, journal);
+      if (!kept) return 'Let set. It will not be shown again.';
+      return line ? 'Kept on this device. You will meet it when this card opens again.' : 'Kept, without a line.';
     });
   };
 
-  const lastKept = (id: string): AscentEntry | null => {
-    for (let i = journal.entries.length - 1; i >= 0; i--) {
-      const e = journal.entries[i]!;
-      if (isAscent(e) && e.plate === id && e.status === 'kept' && e.line) return e;
-    }
-    return null;
-  };
-
-  const where = (plate: SkyPlate, spot: Landing): string => {
-    if (spot.risen === null) return '';
-    const az = st.places[plate.id as keyof typeof st.places]!.az;
-    if (plate.kind === 'heaven') {
-      const sign = signOf(st.positions[plate.id as HeavenId].lon);
-      const heaven = `in ${sign}, the ${ORDINALS[plate.n ?? 0]} heaven`;
-      if (st.day && plate.id === 'sun') return `By day the Sun stands alone, ${heaven}.`;
-      return spot.risen
-        ? `${plate.name} stands in the ${compass(az)}, ${heaven}.`
-        : `${plate.name} is below the horizon now, ${heaven}.`;
-    }
-    const plural = PLURAL.has(plate.id) || plate.id === 'falling';
-    if (!spot.risen) return `${plate.name} ${plural ? 'are' : 'is'} below the horizon now.`;
-    const verb =
-      plate.id === 'milkyway' ? 'stands' : plate.id === 'falling' ? 'are falling' : plural ? 'have risen' : 'has risen';
-    return `${plate.name} ${verb} in the ${compass(az)}${st.day ? ', hidden by the day' : ''}.`;
-  };
-
-  async function liftEyes(x: number, y: number): Promise<void> {
-    if (busy) return;
-    busy = true;
-    const plate = drawPlate(data.plates, current?.plate.id ?? null, env.random);
-    const spot = landing(st, plate.id, [x, y]);
-    out.innerHTML = '';
-    cue.textContent = '';
-    const haloEl = dome.querySelector<SVGGElement>('[data-halo]');
-    const [x0, y0] = halo;
-    haloEl?.setAttribute('opacity', spot.risen === false ? '.45' : '1');
-    await animate(1100, (p) => {
-      haloEl?.setAttribute(
-        'transform',
-        `translate(${f(x0 + (spot.x - x0) * p)} ${f(y0 + (spot.y - y0) * p)}) scale(${f(1.5 - 0.5 * p)})`,
-      );
-    });
-    halo = [spot.x, spot.y];
-    current = { plate, spot };
-    out.innerHTML = `<div class="drawn"><div class="cardslot" style="--ar:${plate.picture.width}/${plate.picture.height}">${plateFace(plate)}</div><div><div class="actions"><button class="sbtn" type="button" id="sky-open">Read</button><button class="sbtn quiet" type="button" id="sky-again">Look again</button></div><div id="sky-book" class="out"></div></div></div>`;
-    byId(out, 'sky-open').addEventListener('click', openBook);
-    byId(out, 'sky-again').addEventListener('click', lookAgain);
-    reveal(out);
-    busy = false;
-  }
-
-  const lookAgain = () => {
-    out.innerHTML = '';
-    cue.textContent = READY;
-    reveal(dome);
-  };
-
-  const openBook = () => {
-    if (!current) return;
-    const { plate: c, spot } = current;
-    byId(out, 'sky-open').hidden = true;
-    const kicker =
-      c.kind === 'heaven'
-        ? `The ${ORDINALS[c.n ?? 0]} heaven · ${c.name} in ${signOf(st.positions[c.id as HeavenId].lon)}`
-        : c.kind === 'stars'
-          ? `The fixed stars · ${c.alt}`
-          : `Beyond the stars · ${c.alt}`;
-    const standing = where(c, spot);
-    const previous = lastKept(c.id);
-    const remembered = previous
-      ? `<div class="return"><span class="rk">When ${esc(c.name.toLowerCase())} last opened for you · ${esc(niceDate(previous.iso))}</span><span>“${esc(previous.line)}”</span></div>`
-      : '';
-    const passage = c.passages[Math.floor(env.random() * c.passages.length)]!;
-    byId(out, 'sky-book').innerHTML =
-      `<div class="book">${remembered}<p class="bk-kicker">${esc(kicker)}</p><h4 class="bk-title">${esc(c.name)}</h4>${standing ? `<p class="bk-note">${esc(standing)}</p>` : ''}<p class="above">${esc(fill(c.above, st))}</p><div class="below"><p><span>Set down</span>${esc(c.set)}</p><p><span>Receive</span>${esc(c.receive)}</p></div>${passageHtml(passage)}${question('Sit with', c.question)}${credit(c.picture)}${keepForm('sky', 'Keep', 'Let it set', 'One line, in your own words')}</div>`;
-    reveal(byId(out, 'sky-book'));
-    byId(out, 'sky-keep').addEventListener('click', () => finish('kept'));
-    byId(out, 'sky-set').addEventListener('click', () => finish('set'));
-  };
-
-  const finish = (status: 'kept' | 'set') => {
-    if (!current) return;
-    const line = byId<HTMLTextAreaElement>(out, 'sky-line').value.trim();
-    const entry: AscentEntry = {
-      iso: env.now().toISOString(),
-      plate: current.plate.id,
-      heavens: heavensText(),
-      line,
-      status,
-    };
-    save(withEntry(journal, entry));
-    const note =
-      status === 'kept'
-        ? line
-          ? 'Kept, with the heavens as they stood. It will be the first thing you read when this one opens again.'
-          : 'Kept, without a line.'
-        : 'Let set. It will not be shown again.';
-    byId(out, 'sky-book').querySelector('.keep')!.innerHTML = `<p class="bk-note">${note}</p>`;
+  const settle = (note: string) => {
+    placeNote.textContent = note;
+    render();
   };
 
   placeButton.addEventListener('click', () => {
     if (own) {
       own = null;
       storePlace(env.storage, null);
-      placeNote.textContent = '';
-      render();
+      settle('');
       return;
     }
     placeButton.disabled = true;
@@ -209,43 +201,23 @@ export function mount(root: HTMLElement, env: SceneEnv): void {
       .then((found) => {
         storePlace(env.storage, found);
         own = loadPlace(env.storage);
-        placeNote.textContent = 'The sky over where you are, kept on this device only.';
-        render();
+        settle('Your place is rounded, and kept on this device only.');
       })
       .catch(() => {
-        placeNote.textContent = 'Your browser did not share a location, so the sky stays over California.';
+        placeNote.textContent = 'Your browser did not share a place, so the sky stays over California.';
       })
       .finally(() => {
         placeButton.disabled = false;
       });
   });
 
-  render();
-  phone.addEventListener('change', render);
-  let started = false;
-  const startAdapt = () => {
-    if (started) return;
-    started = true;
-    root.classList.add('adapting');
-    if (reducedMotion()) adapt.classList.add('gone-now');
-    else requestAnimationFrame(() => requestAnimationFrame(() => adapt.classList.add('gone')));
-    void wait(ADAPT_MS).then(() => {
-      adapted = true;
-      adapt.remove();
-      root.classList.add('adapted');
-      if (!current) cue.textContent = READY;
-    });
-  };
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          startAdapt();
-          io.disconnect();
-        }
-      },
-      { threshold: 0.3 },
-    );
-    io.observe(dome);
-  } else startAdapt();
+  let drawnAt = '';
+  new ResizeObserver(() => {
+    const size = `${stage.clientWidth} ${stage.clientHeight}`;
+    if (size === drawnAt) return;
+    drawnAt = size;
+    render();
+  }).observe(stage);
 }
+
+const lowerFirst = (text: string): string => text.charAt(0).toLowerCase() + text.slice(1);

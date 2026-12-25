@@ -1,194 +1,135 @@
 import type { YearData } from '../../lib/decks';
+import { pickFrom, shuffled } from '../../lib/draw';
 import { loadJournal, storeJournal, withEntry, type Journal } from '../../lib/journal';
-import { esc, f } from '../../lib/svg';
-import { YEAR_KEY, isNote, notesFor } from '../../lib/year-notes';
-import {
-  formatRange,
-  needleAngle,
-  pickOtherWindow,
-  previousSeason,
-  seasonOf,
-  windowFor,
-  windowRange,
-} from '../../lib/year-windows';
-import { byId, credit, passageHtml, question, readData } from '../book';
+import { esc } from '../../lib/svg';
+import { YEAR_KEY, notesFor } from '../../lib/year-notes';
+import { formatRange, otherWindows, seasonOf, windowFor, windowRange } from '../../lib/year-windows';
+import { credit, cropped, find, make, passageHtml, question, readData, whole } from '../book';
 import type { SceneEnv } from '../env';
-import { reveal, wait } from '../motion';
-import { ringSvg, windowFace, yearBack, type WindowCard } from './art';
+import { pictureReady, reducedMotion, wait } from '../motion';
+import { setTable } from '../table';
 
-const STAGE = `
-<div class="year-layout">
-  <div class="ring" id="year-ring"></div>
-  <div class="actions year-actions"><button class="sbtn" id="year-draw" type="button">Turn the needle</button><button class="sbtn quiet" id="year-open" type="button" hidden>Read</button></div>
-  <div class="pair" id="year-pair"></div>
-</div>
-<div id="year-book" class="out"></div>
-<div class="actions"><button class="sbtn quiet" id="year-notes" type="button" aria-expanded="false">Notebook</button></div>
-<div id="year-notes-box" hidden>
-  <div class="notebook" id="year-notebook"></div>
-  <div class="actions"><button class="sbtn quiet" id="year-review" type="button">Review the season just ended</button><button class="sbtn quiet" id="year-copy" type="button">Copy the whole notebook as text</button></div>
-</div>`;
+const RUN_LENGTH = 16;
+const RUN_MS = 130;
+const CALM_RUN_MS = 1200;
+const SLOWING_MS = [190, 270, 380];
 
 export function mount(root: HTMLElement, env: SceneEnv): void {
   const data = readData<YearData>(root);
-  root.insertAdjacentHTML('beforeend', STAGE);
+  const { stage, foot, clearFoot, read } = setTable(root);
   const now = env.now();
-  const today = windowFor(now, data.terms);
   const year = now.getFullYear();
-  const ring = byId(root, 'year-ring');
-  const pair = byId(root, 'year-pair');
-  const drawButton = byId<HTMLButtonElement>(root, 'year-draw');
-  const openButton = byId<HTMLButtonElement>(root, 'year-open');
-  const notesButton = byId<HTMLButtonElement>(root, 'year-notes');
-  const notesBox = byId(root, 'year-notes-box');
-  const reviewButton = byId<HTMLButtonElement>(root, 'year-review');
-  const book = byId(root, 'year-book');
-  const notebook = byId(root, 'year-notebook');
-
-  const card = (index: number): WindowCard => ({
-    index,
-    name: data.windows[index]!,
-    season: seasonOf(index, data.seasons),
-    picture: data.pictures[index]!,
-  });
+  const today = windowFor(now, data.terms);
+  const others = otherWindows(today);
+  const world = {
+    name: data.windows[today]!,
+    season: seasonOf(today, data.seasons),
+    picture: data.prints[today]!.picture,
+  };
+  const worldPassage = pickFrom(world.season.passages, env.random);
 
   let journal: Journal = loadJournal(env.storage, YEAR_KEY);
-  const save = (next: Journal) => {
-    journal = next;
-    storeJournal(env.storage, YEAR_KEY, journal);
-  };
-  let drawn: number | null = null;
-  let rotation = needleAngle(today);
-  let busy = false;
-  let reviewing = false;
+  let running = 0;
 
-  const setNeedle = () => {
-    const el = ring.querySelector<SVGGElement>('[data-needle]');
-    if (el) el.style.transform = `rotate(${f(rotation)}deg)`;
+  const leaf = (index: number, part: 'world' | 'yours') => {
+    const { picture, focus } = data.prints[index]!;
+    const height = part === 'world' ? '100svh' : '50svh';
+    return make(`<div class="leaf ${part}">${cropped(picture, [focus, 50], { width: '100vw', height })}</div>`);
   };
-  const drawRing = (highlight: string | null) => {
-    ring.innerHTML = ringSvg(today, data.seasons, highlight);
-    setNeedle();
+  const dates = (index: number) => {
+    const range = formatRange(windowRange(index, year, data.terms));
+    return range.charAt(0).toUpperCase() + range.slice(1);
   };
 
-  const renderPair = (fresh: boolean) => {
-    const yours =
-      drawn === null
-        ? `<div class="cardbox">${yearBack()}</div>`
-        : `<div${fresh ? ' class="new"' : ''}>${windowFace(card(drawn))}</div>`;
-    pair.innerHTML = `<div>${windowFace(card(today))}</div><div>${yours}</div>`;
+  const lines = () => {
+    const notes = notesFor(journal, today);
+    const mine = notes.filter((n) => n.y === year);
+    const line = (y: number, text: string) => `<li><small>${y}</small>${esc(text)}</li>`;
+    const earlier = notes.filter((n) => n.y !== year).map((n) => line(n.y, n.text));
+    const written = mine.map((n) => line(n.y, n.text)).join('');
+    const form = `<li><form class="keep"><label><small>${year}</small>What did you see outside today?<textarea name="line" rows="2"></textarea></label><div class="acts"><button>Write it here</button></div></form></li>`;
+    return `<h3>Your lines from this week</h3>${earlier.length ? '' : '<p class="small">What you write here comes back when the year brings this week round again.</p>'}<ul class="lines">${earlier.join('')}${written || form}</ul>`;
   };
 
-  const notes = (w: number) => notesFor(journal, w);
-
-  const notebookText = () =>
-    journal.entries
-      .filter(isNote)
-      .sort((a, b) => a.w - b.w || a.y - b.y)
-      .map((n) => `${n.w + 1}. ${data.windows[n.w]} · ${n.y}: ${n.text}`)
-      .join('\n');
-
-  const renderNotebook = () => {
-    const all = notes(today);
-    const mine = all.find((n) => n.y === year);
-    const others = all.filter((n) => n.y !== year);
-    let h = `<h4>Window ${today + 1} · ${esc(data.windows[today]!)}<span>Notebook · this device</span></h4>`;
-    if (others.length) {
-      for (const n of others)
-        h += `<div class="nb-line"><span class="seal">${n.y}</span><span>${esc(n.text)}</span></div>`;
-    } else {
-      h += `<div class="nb-line ghost"><span class="seal">${year - 1}</span><span>Nothing written here in other years yet. Next year, whatever you write today is the first thing you will see in this window.</span></div>`;
-    }
-    if (mine) h += `<div class="nb-line"><span class="seal">${year}</span><span>${esc(mine.text)}</span></div>`;
-    else
-      h += `<div class="nb-line"><span class="seal">${year}</span><div class="keep"><label class="sr-only" for="year-note">One line. What did you see outside today?</label><textarea id="year-note" placeholder="One line. What did you see outside today?"></textarea><div class="actions"><button class="sbtn" id="year-write" type="button">Write it on the page</button></div></div></div>`;
-    notebook.innerHTML = h;
-    notebook.querySelector('#year-write')?.addEventListener('click', () => {
-      const text = byId<HTMLTextAreaElement>(notebook, 'year-note').value.trim();
+  const turnOver = () => {
+    const dialog = read(
+      `<div class="text"><h2>${esc(world.name)}</h2><p class="small">${esc(dates(today))}. Japan's old calendar calls it “${esc(data.ko[today]!)}.”</p>${passageHtml(worldPassage)}<div class="notes">${lines()}</div>${credit(world.picture)}</div>`,
+      'Turn it back',
+    );
+    dialog.classList.add('verso');
+    const notes = find(dialog, '.notes');
+    notes.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const text = find<HTMLTextAreaElement>(notes, 'textarea').value.trim();
       if (!text) return;
-      save(withEntry(journal, { iso: env.now().toISOString(), w: today, y: year, text }));
-      renderNotebook();
+      journal = withEntry(journal, { iso: env.now().toISOString(), w: today, y: year, text });
+      storeJournal(env.storage, YEAR_KEY, journal);
+      notes.innerHTML = lines();
     });
   };
 
-  const openBook = () => {
-    if (drawn === null) return;
-    openButton.hidden = true;
-    const yours = card(drawn);
-    const world = card(today);
-    const others = notes(today).filter((n) => n.y !== year);
-    const passage = yours.season.passages[Math.floor(env.random() * yours.season.passages.length)]!;
-    let h = `<div class="book"><p class="bk-kicker">Window ${today + 1} and window ${drawn + 1}</p><h4 class="bk-title">${esc(yours.name)}</h4>`;
-    h += `<p class="bk-teach">The world is in ${esc(world.season.name.toLowerCase())}: ${esc(world.name.toLowerCase())}. You drew a window in ${esc(yours.season.name.toLowerCase())}, ${esc(formatRange(windowRange(drawn, year, data.terms)))}. Hold the two together for a moment before deciding what they mean.</p>`;
-    h += passageHtml(passage);
-    h += `<p class="bk-note">In Japan's old calendar, the world's window is called “${esc(data.ko[today]!)}.”${others.length ? ` A year ago in this window you wrote: “${esc(others[others.length - 1]!.text)}”` : ''}</p>`;
-    h += question('Sit with', 'What in you belongs to the window you drew, while the world moves through this one?');
-    h += credit(world.picture) + credit(yours.picture);
-    book.innerHTML = `${h}</div>`;
-    reveal(book);
+  const begin = () => {
+    stage.classList.remove('pair');
+    stage.querySelectorAll('.leaf, .name').forEach((el) => el.remove());
+    stage.append(leaf(today, 'world'));
+    foot(world.name, [
+      { label: 'Turn it over', run: turnOver },
+      { label: 'Draw its companion', quiet: true, run },
+    ]);
   };
 
-  const turn = () => {
-    if (busy) return;
-    busy = true;
-    drawButton.disabled = true;
-    openButton.hidden = true;
-    book.innerHTML = '';
-    const pick = pickOtherWindow(today, env.random);
-    const current = ((rotation % 360) + 360) % 360;
-    const delta = (((needleAngle(pick) - current) % 360) + 360) % 360;
-    rotation += 720 + delta;
-    setNeedle();
-    reveal(ring);
-    void wait(2900).then(() => {
-      drawn = pick;
-      renderPair(true);
-      openButton.hidden = false;
-      drawButton.disabled = false;
-      busy = false;
-      reveal(pair.lastElementChild!, 'nearest');
+  const run = () => {
+    clearInterval(running);
+    clearFoot();
+    stage.querySelectorAll('.yours, .name').forEach((el) => el.remove());
+    stage.classList.add('pair');
+    const passing = shuffled(others, env.random)
+      .slice(0, RUN_LENGTH)
+      .map((index) => ({ index, image: find<HTMLImageElement>(leaf(index, 'yours'), 'img') }));
+    const yours = make('<div class="leaf yours"></div>');
+    const stop = make('<button class="stop" type="button"><span>Touch to stop the year</span></button>');
+    yours.append(passing[0]!.image, stop);
+    stage.append(make(`<p class="name">${esc(world.name)}</p>`), yours);
+    let at = 0;
+    const step = () => {
+      for (let tries = 0; tries < passing.length; tries++) {
+        at = (at + 1) % passing.length;
+        if (passing[at]!.image.complete) break;
+      }
+      yours.firstElementChild!.replaceWith(passing[at]!.image);
+    };
+    for (const { image } of passing) image.loading = 'eager';
+    running = window.setInterval(step, reducedMotion() ? CALM_RUN_MS : RUN_MS);
+    stop.addEventListener('click', async () => {
+      clearInterval(running);
+      stop.remove();
+      if (!reducedMotion())
+        for (const pause of SLOWING_MS) {
+          step();
+          await wait(pause);
+        }
+      const { index, image } = passing[at]!;
+      await pictureReady(image);
+      yours.append(make(`<p class="name">${esc(data.windows[index]!)}</p>`));
+      const passage = pickFrom(seasonOf(index, data.seasons).passages, env.random);
+      foot('', [
+        { label: 'Read', run: () => open(index, passage) },
+        { label: 'Draw again', quiet: true, run },
+        { label: 'Put it back', quiet: true, run: begin },
+      ]);
     });
+    stop.focus({ preventScroll: true });
   };
 
-  const toggleNotes = () => {
-    const open = notesBox.hidden;
-    notesBox.hidden = !open;
-    notesButton.setAttribute('aria-expanded', String(open));
-    if (open) reveal(notesBox, 'nearest');
+  const open = (index: number, passage: (typeof world.season.passages)[number]) => {
+    const { picture } = data.prints[index]!;
+    const name = data.windows[index]!;
+    const season = seasonOf(index, data.seasons).name.toLowerCase();
+    read(
+      `${whole(picture)}<div class="text"><h2>${esc(name)}</h2><p class="small">${esc(dates(index))}</p><p>The world is in ${esc(world.season.name.toLowerCase())}: ${esc(world.name.toLowerCase())}. You drew a week in ${esc(season)}. Hold the two together for a moment before deciding what they mean.</p>${passageHtml(passage)}${question('What in you belongs to the week you drew, while the world moves through this one?')}${credit(picture)}</div>`,
+      'Back to the pair',
+    );
   };
 
-  const review = () => {
-    reviewing = !reviewing;
-    reviewButton.textContent = reviewing ? 'Close the review' : 'Review the season just ended';
-    if (!reviewing) {
-      drawRing(null);
-      renderNotebook();
-      return;
-    }
-    const ended = previousSeason(seasonOf(today, data.seasons), data.seasons);
-    drawRing(ended.key);
-    let h = `<h4>The season just ended · ${esc(ended.name)}<span>Feast-day review</span></h4><div class="review">`;
-    for (let w = ended.from; w <= ended.to; w++) {
-      const ns = notes(w);
-      h += `<div class="nb-line${ns.length ? '' : ' ghost'}"><span class="seal">${w + 1}</span><span><b>${esc(data.windows[w]!)}.</b> ${ns.length ? ns.map((n) => `${n.y}: ${esc(n.text)}`).join(' · ') : 'nothing written yet'}</span></div>`;
-    }
-    h += `</div><p class="bk-note">At the equinox or solstice that closes a season, the ring lights it and the notebook opens every page of it.</p>${passageHtml(ended.passages[0]!)}`;
-    notebook.innerHTML = h;
-    reveal(notebook);
-  };
-
-  drawRing(null);
-  renderPair(false);
-  renderNotebook();
-  const copyButton = byId<HTMLButtonElement>(root, 'year-copy');
-  copyButton.addEventListener('click', () => {
-    void navigator.clipboard.writeText(notebookText()).then(() => {
-      copyButton.textContent = 'Copied';
-      setTimeout(() => (copyButton.textContent = 'Copy the whole notebook as text'), 1500);
-    });
-  });
-  drawButton.addEventListener('click', turn);
-  openButton.addEventListener('click', openBook);
-  notesButton.addEventListener('click', toggleNotes);
-  reviewButton.addEventListener('click', review);
+  begin();
 }

@@ -13,12 +13,3 @@ export function rng(seed: number): () => number {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-
-let counter = 0;
-
-export const uid = (prefix: string): string => `${prefix}${++counter}`;
-
-export const polar = (cx: number, cy: number, deg: number, r: number): [number, number] => {
-  const a = (deg * Math.PI) / 180;
-  return [f(cx + Math.sin(a) * r), f(cy - Math.cos(a) * r)];
-};

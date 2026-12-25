@@ -16,7 +16,8 @@ export const picture = (page: Page) =>
   });
 
 export const wholeAt = (page: Page) =>
-  page.evaluate(() => {
+  page.evaluate(async () => {
+    await document.fonts.ready;
     const image = document.querySelector<HTMLImageElement>('.opening-stage img')!;
     const stage = document.querySelector('.opening-stage')!;
     return Math.ceil(stage.clientHeight - (stage.clientWidth * image.height) / image.width);

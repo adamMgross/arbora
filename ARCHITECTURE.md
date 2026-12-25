@@ -6,13 +6,13 @@ A static site built by Astro from validated content files. Facts live in YAML an
  src/content/            canon/*.mdx  pages/*.mdx  chapters/*.mdx  passages/*.yml
                          paintings.yml  invocations.yml  principles.yml
                          today.yml  portions.yml  sheets.yml
-                         decks/{wood,sky,year}.yml
+                         decks/{wood,sky,year,tables}.yml
         |   src/content.config.ts: Zod schemas, yamlListLoader, reference() checks
         v
  src/lib/                routes.ts  canon.ts  pages.ts  sitemap.ts  hour.ts  stage.ts
         |                portions.ts  today-view.ts  sheet.ts  pictures.ts
         |                chapters.ts  paintings.ts  windows.ts
-        |                sky-math.ts  sky-dome.ts  year-windows.ts  journal.ts  wood-walk.ts
+        |                sky-math.ts  night-sky.ts  year-windows.ts  journal.ts  wood-spread.ts  draw.ts
         |                (pure: values in, values out)
         v
  src/layouts + components   Base -> PaintedLayout (a painting opens the page)
@@ -30,8 +30,8 @@ A static site built by Astro from validated content files. Facts live in YAML an
  src/styles/index.css  <- one file per owner  src/scripts/main.ts <- one module per concern
  (one explicit import order)                 (reads src/lib, touches the DOM)
                                              src/scripts/scenes.ts -> import('../scenes/<deck>')
-                                             src/scenes/<deck>/{art,index}.ts  (markup, drawing, behavior)
-                                             src/assets/decks/<deck>/<id>.jpg -> astro:assets -> _astro/*.webp
+                                             src/scenes/<deck>/index.ts  (markup, behavior)
+                                             src/assets/{decks,stage} -> astro:assets -> _astro/*.webp
 
  GitHub push or PR to main -> .github/workflows/ci.yml -> test root and subpath builds
  servr ship arbora -> push and deploy selected revision -> Astro build -> Nginx -> Tailscale Funnel
@@ -56,11 +56,11 @@ A static site built by Astro from validated content files. Facts live in YAML an
 | `src/lib/pictures.ts` | Sizing a committed master, for cards and for Today's opening. | Which page asked. |
 | `src/lib/year-notes.ts` | The shape of a notebook line, shared by the Year and Today. | Storage, the DOM. |
 | `src/lib/sitemap.ts`, `pages.ts` | Sitemap and robots text, the list of built pages. | The filesystem. |
-| `src/lib/sky-math.ts`, `sky-dome.ts` | Approximate positions of the Sun, Moon, and planets, their altitude over a place, and the dome's state: which lights are up, where every plate's light stands, where a drawn plate lands, and the heavens line kept with a saved entry. | The DOM, the clock (callers pass `Date`), drawing. |
-| `src/lib/year-windows.ts`, `wood-walk.ts` | The 72-window calendar math and the walk's rules: order of positions, the last kept line, light positions. | The DOM, content. |
+| `src/lib/sky-math.ts`, `night-sky.ts` | Approximate positions of the Sun, Moon, and planets, the night a deck opens on, which lights stand over a place, where they fall on the screen and far enough apart for a thumb, and the heavens line kept with a saved entry. | The DOM, the clock (callers pass `Date`), drawing. |
+| `src/lib/year-windows.ts`, `wood-spread.ts`, `draw.ts` | The 72-window calendar math, the hand the Wood deals and the order of its spread, and drawing at random without repeats. | The DOM, content. |
 | `src/lib/journal.ts` | The one storage shape every deck keeps, its tolerant parser, and the one-draw-a-day rule. | Which deck is writing. |
-| `src/lib/decks.ts` | The data contract between `Deck.astro` and the scenes, and the art enums the schemas validate against. | Rendering. |
-| `src/scenes/` | One directory per deck with `art.ts` (pure card faces, backs, and scenery as markup strings) and `index.ts` (markup and behavior, mounted with a clock, a random source, and a storage), plus the shared `motion.ts`, `book.ts`, and `env.ts`. | Astro, the content layer, and the other decks. |
+| `src/lib/decks.ts` | The data contract between `Deck.astro` and the scenes. | Rendering. |
+| `src/scenes/` | One directory per deck with `index.ts` (markup and behavior, mounted with a clock, a random source, and a storage), the Sky's `art.ts` (stars and glyphs as SVG strings), and what the decks share: `table.ts` (the stage, the buttons at its foot, the sheet that opens on Read), `book.ts` (pieces of markup), `motion.ts`, and `env.ts`. | Astro, the content layer, and the other decks. |
 | `src/layouts/` | The page shell: head, nav, footer, and the two ways a page opens, a painting or a deck. | Where content comes from. |
 | `src/components/` | One piece of markup each, with a stylesheet of the same name where it has one. | Other components' internals. |
 | `src/pages/` | Routes. `[slug].astro` serves every canon, prose, chapter, and deck page. | Prose. |
@@ -71,7 +71,7 @@ A static site built by Astro from validated content files. Facts live in YAML an
 
 ## Data flow
 
-Raw bytes become typed values at two boundaries. At build time `yamlListLoader` and Astro's `glob` loader parse YAML and MDX frontmatter, and the Zod schemas in `src/content.config.ts` validate every field. An unknown field, a duplicate id, a dangling `reference()`, or a deck card naming art that is not drawn, or a picture record with a source outside Commons or a license other than public domain or CC0, fails the build. `Deck.astro` fails the build when a card's master is missing from `src/assets/decks`. `Deck.astro` resolves a card's passage references against the canon and fails the build on a missing one. In the browser, `parseSaved` in `src/lib/saved-readings.ts` and `parseJournal` in `src/lib/journal.ts` validate what `localStorage` returns before anything uses it. Today's pools and each deck's cards arrive as one JSON script element that the page's script parses once.
+Raw bytes become typed values at two boundaries. At build time `yamlListLoader` and Astro's `glob` loader parse YAML and MDX frontmatter, and the Zod schemas in `src/content.config.ts` validate every field. An unknown field, a duplicate id, a dangling `reference()`, or a picture record with a source outside Commons or a license other than public domain or CC0, fails the build. `Deck.astro` fails the build when a card's master is missing. `Deck.astro` resolves a card's passage references against the canon and fails the build on a missing one. In the browser, `parseSaved` in `src/lib/saved-readings.ts` and `parseJournal` in `src/lib/journal.ts` validate what `localStorage` returns before anything uses it. Today's pools and each deck's cards arrive as one JSON script element that the page's script parses once.
 
 Typed values become wire format in four places: HTML (rendered by components), the Today and deck JSON in their pages, the saved-readings array in `localStorage`, and the three deck journals in `localStorage`.
 
@@ -82,7 +82,7 @@ Typed values become wire format in four places: HTML (rendered by components), t
 | GitHub Actions | Runs `npm run ci` on pushes and pull requests | read-only repo token | test command verified locally | n/a |
 | servr on iMac | Deploys the Nginx container and exposes it through Tailscale Funnel | pushes to `main`, public HTTPS reads | public routes and assets verified 2026-12-15 | n/a |
 | Browser geolocation | The Sky's optional reading of the sky over the reader, asked only on a tap | browser permission | 2026-10-18, through Playwright's emulated geolocation | n/a |
-| Google Fonts | Cormorant Garamond, EB Garamond, loaded by the browser at runtime. The deck pages add Cormorant SC (Sky, Year) and IM Fell English (Wood) through a link `Deck.astro` renders | none | 2026-10-18, recorded in the parity HAR | SIL OFL |
+| Google Fonts | Cormorant Garamond, EB Garamond, loaded by the browser at runtime. | none | 2026-10-18, recorded in the parity HAR | SIL OFL |
 
 The fonts are not self-hosted yet, so a page read offline can fall back to Georgia (`arb-7r1s`).
 
@@ -91,10 +91,10 @@ The fonts are not self-hosted yet, so a page read offline can fall back to Georg
 | Data | Where | Rule |
 |---|---|---|
 | Saved readings | `localStorage` key `arbora-saved-readings`, JSON array | Entries are `{text, source}` and may carry more fields. The reader accepts the original shape and keeps unknown fields. A new field is added beside the old ones. |
-| The Wood's walks | `localStorage` key `arbora-wood`, one journal object | Entries are `{iso, cards, line, status, outcome}` with `status` kept or branch. |
-| The Sky's ascents | `localStorage` key `arbora-sky`, one journal object | Entries are `{iso, plate, heavens, line, status}` with `status` kept or set. |
-| The reader's place | `localStorage` key `arbora-place`, `{lat, lon}` | Written only when the reader taps "Read the sky over where you are", rounded to a tenth of a degree. An empty value means the California default (`docs/decisions/0010`). |
-| The Year's notebook | `localStorage` key `arbora-year`, one journal object | Entries are `{iso, w, y, text}`, one line per window per year. The Year and Today both write it. |
+| The Wood's readings | `localStorage` key `arbora-wood`, one journal object | Entries are `{iso, cards, line, status, outcome}` with `status` kept or branch. |
+| The Sky's readings | `localStorage` key `arbora-sky`, one journal object | Entries are `{iso, plate, heavens, line, status}` with `status` kept or set. |
+| The reader's place | `localStorage` key `arbora-place`, `{lat, lon}` | Written only when the reader taps "See the sky over where you are", rounded to a tenth of a degree. An empty value means the California default (`docs/decisions/0010`). |
+| The Year's lines | `localStorage` key `arbora-year`, one journal object | Entries are `{iso, w, y, text}`, one line per window per year. The Year and Today both write it. |
 | Offline cache | Cache Storage, one cache named `arbora-<10 hex>` | Replaced when the build changes. The worker only deletes older caches starting with `arbora-`. |
 
 A journal is `{entries}`. Journals written before `docs/decisions/0012` also carry `lastDay` and `draw`, which are read and dropped. `parseJournal` keeps every field an entry carries, reads a missing field as null, and returns an empty journal for anything it cannot read, so a new field is added beside the old ones and an older page still reads a newer record.
@@ -117,11 +117,11 @@ The three decks are the first scenes, and they set the shape (`docs/decisions/00
 - A scene is a custom element (`<arbora-scene data-scene="...">`) defined once in `src/scripts/scenes.ts`. It imports its module from `src/scenes/<name>/index.ts` and calls `mount(root, env)`. Pages without a scene ship none of the scene code, and each scene is its own chunk.
 - A scene reads its content from the JSON script `Deck.astro` renders inside the element, and builds its own markup. Astro renders no deck markup beyond the element and a `<noscript>` line.
 - `env` carries the clock, the random source, the storage, and the location lookup. Nothing in a scene calls `new Date()`, `Math.random`, or `localStorage` directly, so the end-to-end tests install a clock and a seeded random.
-- Colors are CSS custom properties referenced with `var()` inside the SVG strings and defined per deck in `Deck.css`. Script never carries a color.
-- Motion respects `prefers-reduced-motion` through `src/scenes/motion.ts` (`wait`, `animate`, `reducedMotion`). CSS animations for the decks are switched off under the same query in `Deck.css`.
-- Phones are the design target and the desktop layout is the variant (`docs/decisions/0011`). The phone rules sit in the 640 px query at the end of `Deck.css`. After each tap a scene brings what it produced into view with `reveal` from `motion.ts`, which scrolls only when the element is off screen.
-- Drawing is pure: `art.ts` turns values into markup strings and is also imported at build time by `DeckBacks.astro` to render the card backs on the hub.
-- Pictures are values. `npm run art:fetch <deck>` turns each card's picture record into a committed master, and `Deck.astro` sizes the master into WebP at three widths and hands the scene `src`, `srcset`, `width`, and `height`. The service worker precaches no WebP, so a picture is cached on its first view (`docs/decisions/0014`).
+- Colors live in `Deck.css`, per deck. Script never carries a color.
+- Motion respects `prefers-reduced-motion` through `src/scenes/motion.ts` (`wait`, `reducedMotion`) and the same query in `Deck.css`.
+- Phones are the design target (`docs/decisions/0011`). A scene is one `.stage` that fills the screen, so nothing it produces lands out of view. The Sky measures its stage with a `ResizeObserver`, because WebKit can run the script before the stylesheet applies.
+- Card backs and scenery are pictures from `src/content/decks/tables.yml`. `DeckBacks.astro` shows the backs on the hub.
+- Pictures are values. `npm run art:fetch <deck>` turns each card's picture record into a committed master, and `Deck.astro` sizes it into WebP and hands the scene `src`, `srcset`, `width`, and `height`. The Year shows the masters Today uses, in `src/assets/stage`. The service worker precaches no WebP, so a picture is cached on its first view (`docs/decisions/0014`).
 
 ## Shape
 
@@ -140,8 +140,8 @@ Invariants a reviewer can check. Where the code does not hold one yet, the ticke
 11. **Scenes load only where they are used.** A page without an `<arbora-scene>` requests no scene chunk, and a deck page requests only its own. Pinned by the hub test in `tests/e2e/decks.spec.ts`.
 12. **Journals accrete.** `parseJournal` keeps unknown fields and reads missing ones as null. Pinned by `tests/unit/journal.test.ts`.
 13. **A card's art and quotations exist.** The art enum and the passage references are validated at build time. Pinned by `tests/integration/content-integrity.test.ts`.
-14. **The picture first, and no limit on draws.** Until the reader asks, a drawn card shows its picture and its name and no other text, the book opens only on Read, and every deck can be drawn again at once, any number of times a day (`docs/decisions/0012`). Pinned by `tests/e2e/decks.spec.ts`.
-15. **The decks work on a phone.** At an iPhone 15 viewport every deck runs edge to edge with no side scroll, touch targets are at least 44 px, and the result of each tap comes into view. Pinned by the `phone` project, which runs `tests/e2e/decks.spec.ts` and `tests/e2e/phone.spec.ts`.
+14. **The picture first, and no limit on draws.** Until the reader asks, a drawn card shows its picture and its name and no other text, the words open only on Read, and every deck can be drawn again at once, any number of times a day (`docs/decisions/0012`, `0022`). Pinned by `tests/e2e/decks.spec.ts`.
+15. **The decks work on a phone.** At an iPhone 15 viewport every deck runs edge to edge with no side scroll, touch targets are at least 44 px, and the result of each tap is on the screen. Pinned by `tests/e2e/decks.spec.ts`, run in Chromium and WebKit, and `tests/e2e/phone.spec.ts`.
 16. **Every page runs under one strict policy.** `deploy/nginx.conf` holds the security headers, no script is inline, and no page breaks the policy (`docs/decisions/0016`). Pinned by `tests/e2e/security.spec.ts` and by the fixture in `tests/e2e/test.ts`, which fails any browser test that sees a violation.
 17. **Every quotation was checked.** Passages in the canon's traditions, on Today, in a portion, and on a printed sheet carry `checked` (`docs/decisions/0018`). Pinned by `tests/unit/sources.test.ts`, `readings.test.ts`, and `portions.test.ts`.
 18. **Every page but the decks opens on a painting that then shows whole.** The foot of the picture meets the text at every scroll position, and each painting's ink passes AAA on its ground (`docs/decisions/0017`, `0020`). Pinned by `tests/unit/stage.test.ts`, `paintings.test.ts`, `tests/e2e/opening.spec.ts`, and `today.spec.ts`.

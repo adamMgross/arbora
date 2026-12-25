@@ -108,6 +108,7 @@ describe('content integrity', () => {
         '    source: https://commons.wikimedia.org/wiki/File:Ghost.jpg',
         '    license: public domain',
         '    alt: Nothing at all.',
+        '    focus: [50, 50]',
         '  principle: principle-1',
         '  story: A card that quotes nothing.',
         '  passages:',
@@ -115,7 +116,7 @@ describe('content integrity', () => {
         '',
       ].join('\n'),
     );
-    cpSync(join(dir, 'src/assets/decks/wood/wood-kodama.jpg'), join(dir, 'src/assets/decks/wood/wood-ghost.jpg'));
+    cpSync(join(dir, 'src/assets/decks/wood/wood-the-dryads.jpg'), join(dir, 'src/assets/decks/wood/wood-ghost.jpg'));
     const { ok, output } = build(dir);
     rmSync(dir, { recursive: true, force: true });
     expect(ok).toBe(false);
@@ -124,11 +125,11 @@ describe('content integrity', () => {
 
   it('fails the build when a deck card has no picture master, naming the command that makes one', () => {
     const dir = freshCopy();
-    rmSync(join(dir, 'src/assets/decks/wood/wood-kodama.jpg'));
+    rmSync(join(dir, 'src/assets/decks/wood/wood-the-dryads.jpg'));
     const { ok, output } = build(dir);
     rmSync(dir, { recursive: true, force: true });
     expect(ok).toBe(false);
-    expect(output).toContain('No picture for wood card "wood-kodama". Run npm run art:fetch wood.');
+    expect(output).toContain('No picture for wood card "wood-the-dryads". Run npm run art:fetch wood.');
   }, 120_000);
 
   it('fails the build when a chapter has no painting, or no page opens it', () => {

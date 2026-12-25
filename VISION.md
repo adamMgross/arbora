@@ -12,13 +12,13 @@ The owner, reading mostly on a phone in the spare minutes of an ordinary day, an
 
 ## Utility goals
 
-1. Every page is readable and navigable on a phone. Touch targets are at least 44 px and typography holds at mobile sizes. The oracle decks are opened almost only on phones, in Safari and Chrome on iOS, so they are designed for the phone first (`docs/decisions/0011`). Pinned for the decks by the `phone` project in `playwright.config.ts`, not yet for the other pages.
+1. Every page is readable and navigable on a phone. Touch targets are at least 44 px and typography holds at mobile sizes. The oracle decks are opened almost only on phones, in Safari and Chrome on iOS, so they are designed for the phone first (`docs/decisions/0011`). Pinned for the decks by the `phone` and `iphone` projects in `playwright.config.ts`, not yet for the other pages.
 2. Today opens inside the painting for this five-day window, then gives one ancient text and an answer from another tradition. Everyone reads the same page, and a text can be saved or sent. A window with no pair yet shows the reading for the day. Pinned by `tests/e2e/today.spec.ts`.
 3. The site works offline after the first visit. Pinned by `tests/e2e/pwa.spec.ts`.
 4. The iMac serves the site as static files through servr. `npm run ci` verifies the root-path build and exercises subpath support.
 5. Every page path that existed before the restructure still works on the current origin. Pinned by the route check in `npm run parity`.
 6. The canon never closes, but stays lean: three tiers, curated not invented, ancient traditions primary. Reviewed by the owner, not by a test.
-7. Three reflection decks, the Wood, the Sky, and the Year, each drawn in the browser, each showing a picture and a name first with its book opened only on request, each drawable as often as the reader likes, each keeping what the reader writes on the device and returning it later. Pinned by `tests/e2e/decks.spec.ts` and the unit tests for the sky math, the window calendar, and the journal.
+7. Three reflection decks, the Wood, the Sky, and the Year, each drawn in the browser, each showing a picture and a name first with its words opened only on request, each drawable as often as the reader likes, each keeping what the reader writes on the device and returning it later. Pinned by `tests/e2e/decks.spec.ts` and the unit tests for the sky math, the window calendar, and the journal.
 
 ## Craft goals
 

@@ -255,20 +255,20 @@
       ground: '#e7e4d0'
       ink: '#2a2712'
       focus: 50
-    - title: Poppies, from Large Flowers
+    - title: Fine Wind, Clear Morning, from Thirty-six Views of Mount Fuji
       artist: Katsushika Hokusai
-      year: c. 1833-34
-      source: https://commons.wikimedia.org/wiki/File:MET_DP141274.jpg
-      license: CC0
-      alt: Red poppies and buds bend on their prickly stems against a plain brown ground.
+      year: c. 1830-32
+      source: https://commons.wikimedia.org/wiki/File:Katsushika_Hokusai_-_Fine_Wind,_Clear_Morning_(Gaifū_kaisei)_-_Google_Art_Project.jpg
+      license: public domain
+      alt: Mount Fuji glows red in the dawn, with streaks of snow at its peak and small white clouds across a deep blue sky.
       trim:
-        top: 2
-        right: 6.3
-        bottom: 2.7
-        left: 1.1
-      ground: '#f9dec1'
-      ink: '#322313'
-      focus: 50
+        top: 4
+        right: 1.5
+        bottom: 1.5
+        left: 13.5
+      ground: "#28497a"
+      ink: "#f7ecd8"
+      focus: 70
     - title: Swallows and Peach Blossoms under the Full Moon
       artist: Utagawa Hiroshige
       year: c. 1850
@@ -359,19 +359,19 @@
       ground: '#e6e3da'
       ink: '#2c2612'
       focus: 50
-    - title: Viewing Cherry Blossoms at Gotenyama
-      artist: Katsushika Hokusai
-      year: c. 1808-12
-      source: https://commons.wikimedia.org/wiki/File:Bewonderen_van_de_kersenbloesem_bij_Gotenyama,_RP-P-1952-184.jpg
-      license: CC0
-      alt: A woman in a striped kimono stands at the crest of a blossoming hill with her companions, looking out over the bay toward a small Mount Fuji while picnickers rest beneath cherry trees around them.
+    - title: Horikiri Iris Garden, from One Hundred Famous Views of Edo
+      artist: Utagawa Hiroshige
+      year: "1857"
+      source: https://commons.wikimedia.org/wiki/File:Hiroshige,_Horikiri_iris_garden,_1857.jpg
+      license: public domain
+      alt: Tall irises stand close by the water, and past their leaves small visitors walk through the purple garden at sunset.
       trim:
-        top: 0.5
-        right: 2.9
-        bottom: 0.8
-        left: 0.3
-      ground: '#ebe2ce'
-      ink: '#2e2511'
+        top: 26
+        right: 4
+        bottom: 3.5
+        left: 6.8
+      ground: "#d6e6ec"
+      ink: "#2b1a26"
       focus: 50
     - title: Seba, from Sixty-nine Stations of the Kisokaidō
       artist: Utagawa Hiroshige
@@ -1115,19 +1115,19 @@
       ground: '#0e2340'
       ink: '#e8e8dc'
       focus: 50
-    - title: Lake Suwa in Shinano Province, from Thirty-six Views of Mount Fuji
-      artist: Katsushika Hokusai
-      year: c. 1830
-      source: https://commons.wikimedia.org/wiki/File:冨嶽三十六景_信州諏訪湖-Lake_Suwa_in_Shinano_Province_(Shinshū_Suwako),_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanjūrokkei)_MET_DP140970.jpg
-      license: CC0
-      alt: A boatman poles a small boat across wide Lake Suwa below two tall pines and a thatched shrine, with Mount Fuji small on the far shore.
+    - title: Jumantsubo Plain at Fukagawa Susaki, from One Hundred Famous Views of Edo
+      artist: Utagawa Hiroshige
+      year: "1857"
+      source: https://commons.wikimedia.org/wiki/File:100_views_edo_107.jpg
+      license: public domain
+      alt: An eagle bends down out of a grey sky over a frozen marsh, with white mountains far off across the water.
       trim:
-        top: 4.6
-        right: 2.6
-        bottom: 3
-        left: 12.2
-      ground: '#17334f'
-      ink: '#eceadd'
+        top: 20
+        right: 0.6
+        bottom: 0.6
+        left: 0.5
+      ground: "#3c4650"
+      ink: "#f3ecdc"
       focus: 50
     - title: Temple Gardens in Nippori, from One Hundred Famous Views of Edo
       artist: Utagawa Hiroshige

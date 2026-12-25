@@ -15,6 +15,8 @@ export interface CardPicture {
   source: string;
 }
 
+export type Focus = [x: number, y: number];
+
 export type Circle = 'Elder' | 'Spirit' | 'Passage';
 
 export interface WoodCard {
@@ -22,6 +24,7 @@ export interface WoodCard {
   name: string;
   from: string;
   picture: CardPicture;
+  focus: Focus;
   principle: string;
   story: string;
   passages: DeckPassage[];
@@ -31,6 +34,8 @@ export interface WoodCard {
 
 export interface WoodData {
   cards: WoodCard[];
+  ground: CardPicture;
+  back: CardPicture;
 }
 
 export type PlateKind = 'heaven' | 'stars' | 'beyond';
@@ -42,6 +47,7 @@ export interface SkyPlate {
   name: string;
   alt: string;
   picture: CardPicture;
+  focus: Focus;
   above: string;
   set: string;
   receive: string;
@@ -51,6 +57,7 @@ export interface SkyPlate {
 
 export interface SkyData {
   plates: SkyPlate[];
+  ground: CardPicture;
   place: { lat: number; lon: number };
 }
 
@@ -62,11 +69,16 @@ export interface YearSeasonData {
   passages: DeckPassage[];
 }
 
+export interface YearPrint {
+  picture: CardPicture;
+  focus: number;
+}
+
 export interface YearData {
   terms: Array<{ name: string; month: number; day: number }>;
   windows: string[];
   ko: string[];
-  pictures: CardPicture[];
+  prints: YearPrint[];
   seasons: YearSeasonData[];
 }
 

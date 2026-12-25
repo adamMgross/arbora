@@ -1,0 +1,35 @@
+- id: wood-back
+  title: Kennet
+  artist: William Morris
+  year: c. 1920
+  source: https://clevelandart.org/art/1937.698
+  license: CC0
+  alt: Gold flowers and leaves on dark blue cloth
+- id: wood-ground
+  title: Humpe in the Woods
+  artist: John Bauer
+  year: '1913'
+  source: https://commons.wikimedia.org/wiki/File:Humpe_in_the_woods_by_John_Bauer_1913.jpg
+  license: public domain
+  alt: A small figure in red sitting at the foot of tall gray trees
+- id: sky-back
+  title: Twelve-Point Star Tile
+  artist: Unknown artist, Timurid Iran
+  year: late 15th century
+  source: https://www.artic.edu/artworks/86467
+  license: CC0
+  alt: A star of interlaced leaves in white, gold, and blue
+- id: sky-ground
+  title: A Thousand Li of Rivers and Mountains
+  artist: Wang Ximeng
+  year: '1113'
+  source: https://commons.wikimedia.org/wiki/File:Wang_Ximeng._A_Thousand_Li_of_Rivers_and_Mountains._(Complete,_51,3x1191,5_cm)._1113._Palace_museum,_Beijing.jpg
+  license: public domain
+  alt: Blue and green mountains, lakes, and a long bridge, one after another
+- id: year-back
+  title: Woman's Aigi (Inner Robe)
+  artist: Unknown maker, Japan
+  year: late 1700s
+  source: https://www.artic.edu/artworks/150960
+  license: CC0
+  alt: Pale blossoms scattered over red waves

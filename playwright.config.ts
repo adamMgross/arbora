@@ -20,8 +20,8 @@ export default defineConfig({
     reuseExistingServer: false,
   },
   projects: [
-    { name: 'e2e', testIgnore: /(phone|today)\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
-    { name: 'iphone', testMatch: /(opening|today)\.spec\.ts/, use: { ...devices['iPhone 15'] } },
+    { name: 'e2e', testIgnore: /(decks|phone|today)\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
+    { name: 'iphone', testMatch: /(decks|opening|today)\.spec\.ts/, use: { ...devices['iPhone 15'] } },
     {
       name: 'phone',
       testMatch: /(decks|opening|phone|today)\.spec\.ts/,
