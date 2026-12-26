@@ -1,15 +1,7 @@
 {
-  "branches": [
-    "main"
-  ],
-  "checks": [
-    "npm run format:check",
-    "npm run check",
-    "npm test"
-  ],
-  "after": [
-    "npm run ci"
-  ],
+  "branches": ["main"],
+  "checks": ["npm run format:check", "npm run check", "npm test"],
+  "after": ["npm run ci"],
   "ignore": [
     "STATE.md",
     "README.md",
